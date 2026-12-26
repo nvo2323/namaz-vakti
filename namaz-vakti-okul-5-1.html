@@ -1,0 +1,1065 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092e27">
+<title>Namaz Vakti Okul 5.1 | Namaz, Kıble ve İbadet Rehberi</title>
+<meta name="description" content="Namaz vakitlerini yaklaşık astronomik hesapla görüntüle, kıble yönünü bul, duaları ve ibadet bilgilerini keşfet.">
+<style>
+:root{
+  --bg:#071e1a;--panel:#10352d;--panel2:#164338;
+  --green:#1b6a50;--gold:#e6c77b;--text:#f4f2e9;
+  --muted:#b5c9bd;--line:#2b5749;--danger:#ffaaa0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:
+  radial-gradient(ellipse at 80% 0%,#1a4a3b 0%,transparent 38%),
+  linear-gradient(145deg,#061b17,#0b2b24 60%,#071e1a);
+  color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
+}
+button,select,input{font:inherit}
+button{cursor:pointer}
+header{
+  padding:22px max(5%,calc((100% - 1150px)/2));
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  background:#071e1acc;position:sticky;top:0;z-index:5;backdrop-filter:blur(15px);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:45px;height:45px;border:1px solid var(--gold);border-radius:15px;
+  display:grid;place-items:center;color:var(--gold);font-size:24px;
+}
+.brand h1{font-size:19px;margin:0}
+.brand small{color:var(--muted);display:block;margin-top:4px}
+.header-date{color:var(--gold);font-size:13px;text-align:right}
+main{max-width:1150px;margin:auto;padding:28px 18px 60px}
+.hero{
+  border:1px solid #52715b;border-radius:24px;padding:28px;
+  background:linear-gradient(120deg,#164638,#0d3028 65%,#183e32);
+  position:relative;overflow:hidden;margin-bottom:22px;
+}
+.hero:after{
+  content:"☾";position:absolute;right:35px;top:-45px;
+  font-size:180px;color:#e6c77b12;pointer-events:none;
+}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.hero h2{font-size:clamp(25px,4vw,38px);margin:12px 0}
+.hero p{color:var(--muted);max-width:600px;line-height:1.6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tab{
+  border:1px solid var(--line);background:#0c2a23;color:var(--muted);
+  border-radius:12px;padding:11px 15px;
+}
+.tab.active,.tab:hover{background:var(--green);border-color:var(--gold);color:white}
+.page{display:none}
+.page.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{
+  background:linear-gradient(145deg,#12382e,#0d2c25);
+  border:1px solid var(--line);border-radius:19px;padding:20px;
+  min-width:0;
+}
+.panel h3{margin:0 0 15px;font-size:18px}
+.panel p{color:var(--muted);line-height:1.6}
+.full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+label{font-size:13px;color:var(--muted)}
+select,input{
+  background:#09251f;color:var(--text);border:1px solid #416453;
+  border-radius:10px;padding:12px;width:100%;outline:none;
+}
+select:focus,input:focus{border-color:var(--gold)}
+.btn{
+  border:1px solid #56806a;background:var(--green);color:white;
+  border-radius:11px;padding:11px 15px;font-weight:bold;
+}
+.btn.gold{background:#d9b968;color:#17271d;border-color:#f0d99b}
+.btn.secondary{background:#0a2922}
+.btn.danger{background:#66352f;border-color:#98554c}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
+.status.error{color:var(--danger)}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.prayer{
+  background:#0a2922;border:1px solid var(--line);border-radius:14px;
+  padding:15px;text-align:center;
+}
+.prayer span{display:block;color:var(--muted);font-size:13px}
+.prayer strong{display:block;font-size:22px;margin-top:9px;color:var(--gold)}
+.prayer.next{border-color:var(--gold);background:#254a38;box-shadow:0 0 0 1px #e6c77b33}
+.countdown{
+  background:#08251e;border:1px solid #806c3c;border-radius:17px;
+  padding:20px;margin-top:16px;text-align:center;
+}
+.countdown small{color:var(--gold)}
+.countdown strong{display:block;font-size:clamp(30px,6vw,48px);margin:8px 0;font-variant-numeric:tabular-nums}
+.countdown p{margin:0;color:var(--muted)}
+.big-number{font-size:52px;color:var(--gold);font-weight:bold;text-align:center;margin:12px}
+.center{text-align:center}
+.article{
+  background:#0b2a23;border:1px solid var(--line);border-radius:15px;
+  padding:18px;margin:12px 0;
+}
+.article h4{color:var(--gold);margin:0 0 12px}
+.arabic{font-size:25px;line-height:2;text-align:right;direction:rtl;color:#f4dfaa}
+.meaning{line-height:1.8;color:#e0e9df}
+.source{font-size:12px;color:var(--gold);margin-top:10px}
+.list{padding-left:20px;color:var(--muted);line-height:1.9}
+.mosque-item{padding:13px 0;border-bottom:1px solid var(--line)}
+.mosque-item:last-child{border:0}
+.mosque-item a{color:var(--gold)}
+.muted{color:var(--muted)}
+footer{text-align:center;color:#829d8e;font-size:12px;padding:25px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:700px){
+ header{padding:14px 16px}.header-date{font-size:11px}
+ main{padding:18px 12px 45px}.hero{padding:21px}
+ .grid{grid-template-columns:1fr}.full{grid-column:auto}
+ .prayer-grid{grid-template-columns:repeat(2,1fr)}
+ .tab{flex:1 1 28%;padding:10px 7px;font-size:12px}
+}
+
+/* Üst başlıkta, uygulama adının hemen solunda açılır menü */
+.tabs{display:none}
+header{position:sticky;top:0;z-index:40;overflow:visible;gap:14px}
+.brand{min-width:0;flex:1}
+.menu-wrap{position:relative;left:auto;top:auto;z-index:50;width:auto;max-height:none;overflow:visible;border:0;border-radius:0;background:transparent;padding:0;box-shadow:none;flex:0 0 auto}
+.menu-toggle{width:46px;height:45px;display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(110deg,#164638,#0c2a23);color:var(--text);border:1px solid #52715b;border-radius:13px;padding:0 10px;font-weight:bold;font-size:21px}
+.menu-toggle .menu-hint{display:none}
+.menu-options{position:absolute;top:calc(100% + 10px);left:0;width:min(245px,calc(100vw - 24px));display:flex;flex-direction:column;gap:6px;margin:0;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;padding:10px;background:#0a2923;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px #0008}
+.menu-option{width:100%;min-height:42px;background:#0d3028;border:1px solid var(--line);border-radius:11px;color:var(--muted);padding:9px 11px;text-align:left;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:11px}
+.menu-option .menu-icon{width:24px;flex:0 0 24px;text-align:center;font-size:18px;color:var(--gold)}
+.menu-option strong{font-size:13px;font-weight:600}
+.menu-option:hover,.menu-option.active{background:#1b6a50;border-color:var(--gold);color:#fff}
+.menu-option.active .menu-icon{color:#fff}
+.menu-options[hidden]{display:none}
+@media(max-width:700px){header{padding:12px 14px;gap:10px}.header-date{font-size:10px;max-width:92px}.brand h1{font-size:16px}.brand small{font-size:11px}.logo{width:39px;height:39px;border-radius:12px;font-size:21px}}
+@media(max-width:420px){header{gap:8px}.brand{gap:8px}.brand h1{font-size:14px}.brand small{font-size:10px}.logo{width:35px;height:35px}.menu-toggle{width:41px;height:41px}}
+.compass{width:min(290px,75vw);aspect-ratio:1;border-radius:50%;margin:18px auto;background:radial-gradient(circle,#164638 0 55%,#0a2923 56% 67%,#d9b968 68% 69%,#0b2b24 70%);border:2px solid var(--gold);position:relative;display:grid;place-items:center;box-shadow:0 0 0 7px #e6c77b12}
+.compass:before{content:"N";position:absolute;top:11px;color:var(--gold);font-weight:bold}
+.compass:after{content:"S";position:absolute;bottom:11px;color:var(--muted);font-size:12px}
+.compass-east,.compass-west{position:absolute;color:var(--muted);font-size:12px;top:50%;transform:translateY(-50%)}
+.compass-east{right:12px}.compass-west{left:12px}
+.compass-needle{width:8px;height:43%;position:absolute;left:calc(50% - 4px);top:7%;transform-origin:50% 100%;transform:rotate(0deg);transition:transform .2s ease}
+.compass-needle:before{content:"";position:absolute;top:0;left:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:42px solid var(--gold);filter:drop-shadow(0 1px 3px #000)}
+.compass-center{width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid #09251f;z-index:2}
+.angle-value{font-size:34px;color:var(--gold);font-weight:bold;text-align:center}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-weekday{text-align:center;color:var(--gold);font-size:12px;padding:7px 0}
+.calendar-day{min-height:60px;background:#0a2922;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:6px 3px;text-align:center}
+.calendar-day small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.calendar-day.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px #e6c77b55}
+.calendar-day.selected{background:#1b6a50;border-color:var(--gold)}
+.calendar-day:disabled{opacity:.28;cursor:default}
+.preference-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 0;border-bottom:1px solid var(--line)}
+.preference-row:last-child{border-bottom:0}
+.preference-row input{width:auto;accent-color:var(--gold)}
+.credit-line{font-size:13px;line-height:1.6;color:var(--muted);margin-top:12px}
+.credit-line a,.credits a{color:var(--gold);text-underline-offset:3px}
+@media(max-width:480px){.calendar-day{min-height:52px}}
+
+
+/* 5.0: Tema ve Ramazan süslemeleri */
+html[data-theme="light"]{color-scheme:light;--bg:#f7f3e8;--panel:#fffdf6;--panel2:#e6f1e7;--green:#23674e;--gold:#79551b;--text:#18352b;--muted:#456052;--line:#c2d5c5;--danger:#962d24}
+html[data-theme="light"] body{background:linear-gradient(145deg,#f7f3e8,#e6f1e7);color:var(--text)}
+html[data-theme="light"] header{background:#fffdf4f2}
+html[data-theme="light"] .hero,html[data-theme="light"] .panel,html[data-theme="light"] .card{background:linear-gradient(135deg,#fffdf6,#e6f1e7);border-color:var(--line)}
+html[data-theme="light"] .menu-options,html[data-theme="light"] .menu-option,html[data-theme="light"] .menu-toggle,html[data-theme="light"] .tab,html[data-theme="light"] .btn.secondary,html[data-theme="light"] .prayer,html[data-theme="light"] .countdown,html[data-theme="light"] .calendar-day,html[data-theme="light"] select,html[data-theme="light"] input:not([type=checkbox]){background:#f7f8ed;color:var(--text);border-color:var(--line)}
+html[data-theme="light"] .menu-option.active,html[data-theme="light"] .tab.active,html[data-theme="light"] .calendar-day.selected,html[data-theme="light"] .btn:not(.secondary):not(.gold):not(.danger){background:#23674e;color:white}
+html[data-theme="light"] .prayer.next{background:#d9ead9;border-color:#94712c}
+html[data-theme="light"] .arabic,html[data-theme="light"] .meaning{color:#294c38}
+html[data-theme="light"] .hero:after{color:#94712c20}
+html[data-theme="light"] .btn.gold{color:#17271d;background:#e5c878}
+html[data-theme="light"] .btn.danger{color:white}
+.ramadan-art{display:block;width:min(100%,480px);height:auto;max-height:170px;margin:8px auto 0;pointer-events:none;position:relative}
+.hero .ramadan-art{margin-right:0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* Yeni araçlar ve özel cuma görünümü */
+:root[data-theme="friday"]{--bg:#101b35;--panel:#1b2b50;--panel2:#263b63;--green:#31558a;--gold:#e8cf8c;--text:#f6f3e8;--muted:#c3cce0;--line:#405781}
+:root[data-theme="friday"] body{background:radial-gradient(ellipse at 80% 0%,#344d79 0%,transparent 40%),linear-gradient(145deg,#101b35,#172746 60%,#101b35)}
+:root[data-theme="friday"] header{background:#101b35e8}
+:root[data-theme="friday"] .hero{background:linear-gradient(120deg,#263e68,#172746 65%,#344b72);border-color:#7188ad}
+.table-wrap{overflow-x:auto}.weekly-table{border-collapse:collapse;width:100%;min-width:650px;font-size:13px}.weekly-table th,.weekly-table td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}.weekly-table th{color:var(--gold)}.weekly-table td:first-child,.weekly-table th:first-child{text-align:left}.tracker-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}.tracker-item{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b2a23}.tracker-item input{width:20px;height:20px;accent-color:var(--green)}.friday-panel{border-color:#8b9fc5}.friday-panel h3{color:var(--gold)}
+
+</style>
+</head>
+<body>
+<header>
+  <section class="menu-wrap" aria-label="Uygulama menüsü">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuOptions" aria-label="Menüyü aç">
+      <span aria-hidden="true">☰</span><span class="menu-hint" id="menuHint">Menü</span>
+    </button>
+    <div class="menu-options" id="menuOptions" hidden>
+      <button type="button" class="menu-option active" data-page="home"><span class="menu-icon">⌂</span><strong>Ana Sayfa</strong></button>
+      <button type="button" class="menu-option" data-page="prayers"><span class="menu-icon">◷</span><strong>Namaz Vakitleri</strong></button>
+      <button type="button" class="menu-option" data-page="qibla"><span class="menu-icon">🧭</span><strong>Kıble Bul</strong></button>
+      <button type="button" class="menu-option" data-page="ramadan"><span class="menu-icon">☾</span><strong>Ramazan</strong></button>
+      <button type="button" class="menu-option" data-page="calendar"><span class="menu-icon">▦</span><strong>Takvim</strong></button>
+      <button type="button" class="menu-option" data-page="learn"><span class="menu-icon">✦</span><strong>Öğrenme Köşesi</strong></button>
+      <button type="button" class="menu-option" data-page="duas"><span class="menu-icon">🤲</span><strong>Dualar</strong></button>
+      <button type="button" class="menu-option" data-page="tasbih"><span class="menu-icon">◉</span><strong>Tesbih</strong></button>
+      <button type="button" class="menu-option" data-page="weekly"><span class="menu-icon">▦</span><strong>Haftalık Vakitler</strong></button>
+      <button type="button" class="menu-option" data-page="tracker"><span class="menu-icon">✓</span><strong>Namaz Takibi</strong></button>
+      <button type="button" class="menu-option" data-page="friday"><span class="menu-icon">☪</span><strong>Cuma Köşesi</strong></button>
+      <button type="button" class="menu-option" data-page="threemonths"><span class="menu-icon">🌙</span><strong>Üç Aylar</strong></button>
+      <button type="button" class="menu-option" data-page="mosques"><span class="menu-icon">🕌</span><strong>Camiler</strong></button>
+      <button type="button" class="menu-option" data-page="settings"><span class="menu-icon">⚙</span><strong>Ayarlar</strong></button>
+    </div>
+  </section>
+  <div class="brand">
+    <div class="logo">☾</div>
+    <div><h1>Namaz Vakti Okul</h1><small>İbadet ve öğrenme alanı</small></div>
+  </div>
+  <div class="header-date" id="headerDate">Tarih yükleniyor</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">Huzur • Bilgi • İbadet</div>
+    <h2>Namaz Vakti Okul'a Hoş Geldin</h2>
+    <p>Namaz vakitlerini takip et, duaları öğren, Kur'an'dan ayetler oku ve ibadet bilgilerini keşfet.</p>
+<svg class="ramadan-art" viewBox="0 0 480 150" role="img" aria-label="Ramazan fenerleri ve cami silüeti" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="lanternGlow" x2="0" y2="1"><stop stop-color="#fff2ad"/><stop offset="1" stop-color="#d89838"/></linearGradient></defs>
+<g stroke="#d5a84e" stroke-width="2" fill="none"><path d="M0 5 Q240 43 480 5"/><path d="M42 13v27 M102 21v33 M378 21v33 M438 13v27"/></g>
+<g fill="url(#lanternGlow)" stroke="#b67e29" stroke-width="2">
+<path d="M32 44l10-7 10 7-3 24-7 8-7-8z M92 58l10-7 10 7-3 24-7 8-7-8z M368 58l10-7 10 7-3 24-7 8-7-8z M428 44l10-7 10 7-3 24-7 8-7-8z"/></g>
+<g fill="#c69a48"><path d="M144 140v-47h5V58l5-15 5 15v35h5v47z M316 140v-47h5V58l5-15 5 15v35h5v47z M164 140v-31h23q2-31 43-42 41 11 43 42h43v31z M187 109h86v31h-86z M230 67v-10h3v10z"/><path d="M228 50a9 9 0 1 0 10 11 8 8 0 0 1-10-11z"/></g>
+<g fill="#6d5129"><path d="M219 140v-15q11-16 22 0v15z M173 117h8v13h-8z M279 117h8v13h-8z"/></g>
+<path d="M125 141h230" stroke="#d5a84e" stroke-width="3"/>
+</svg>
+  </section>
+
+
+
+
+  <nav class="tabs">
+    <button class="tab active" data-page="home">⌂ Ana Sayfa</button>
+    <button class="tab" data-page="prayers">◷ Namaz</button>
+    <button class="tab" data-page="learn">✦ Öğrenme</button>
+    <button class="tab" data-page="tasbih">◉ Tesbih</button>
+    <button class="tab" data-page="mosques">⌂ Camiler</button>
+  </nav>
+
+  <section class="page active" id="home">
+    <div class="grid">
+      <div class="panel">
+        <h3>📍 Konumunu seç</h3>
+        <p>İl ve ilçeni seçerek bulunduğun bölgenin namaz vakitlerini görüntüle.</p>
+        <div class="field">
+          <label for="province">İl</label>
+          <select id="province"><option value="">İller yükleniyor...</option></select>
+        </div>
+        <div class="field">
+          <label for="district">İlçe</label>
+          <select id="district" disabled><option value="">Önce il seç</option></select>
+        </div>
+        <button class="btn gold" id="loadTimes">Namaz Vakitlerini Getir</button>
+        <button class="btn secondary" id="locate" style="margin-left:5px">Konumumu Bul</button>
+        <div class="status" id="locationStatus">İlçe koordinat listesi yükleniyor...</div>
+        <div class="credit-line">İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Uygulamada ilçe seçimi için alanlar dönüştürülmüştür. Harita verisi ayrıca OSM lisansına tabidir.</div>
+      </div>
+
+      <div class="panel">
+        <h3>🕰️ Sıradaki Namaz</h3>
+        <p id="timesTitle">Konum seçildiğinde vakitler burada görünür.</p>
+        <div class="countdown">
+          <small id="nextName">Sıradaki namaz</small>
+          <strong id="remaining">--:--:--</strong>
+          <p id="nextHint">Vakit bilgisi bekleniyor.</p>
+        </div>
+        <div class="status" id="timesStatus">Henüz vakit verisi alınmadı.</div>
+      </div>
+
+      <div class="panel full">
+        <h3>Bugünün Namaz Vakitleri</h3>
+        <p id="timesDate">Tarih bekleniyor</p>
+        <div class="prayer-grid" id="prayerGrid">
+          <div class="prayer"><span>İmsak</span><strong>--:--</strong></div>
+          <div class="prayer"><span>Güneş</span><strong>--:--</strong></div>
+          <div class="prayer"><span>Öğle</span><strong>--:--</strong></div>
+          <div class="prayer"><span>İkindi</span><strong>--:--</strong></div>
+          <div class="prayer"><span>Akşam</span><strong>--:--</strong></div>
+          <div class="prayer"><span>Yatsı</span><strong>--:--</strong></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🌙 Ramazan Takvimi</h3>
+        <div class="big-number" id="ramadanCount">--</div>
+        <p class="center" id="ramadanText">Ramazan tarihi hesaplanıyor.</p>
+      </div>
+      <div class="panel">
+        <h3>📖 Günün Hatırlatması</h3>
+        <p>Bakara 153, sabır ve namazla yardım istemeyi ve sabredenlerin Allah'ın rahmet ve desteğiyle birlikte olduğunu hatırlatır.</p>
+        <div class="source">Özgün anlam özeti · Bakara Suresi, 153</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="prayers">
+    <div class="panel">
+      <h3>Namaz Vakitleri</h3>
+      <p>Vakitler seçtiğin konumun koordinatlarında Türkiye için kullanılan astronomik ayarlarla yaklaşık hesaplanır. İkindi hesabında Asr-ı evvel (gölge katsayısı 1) kullanılır; sonuçlar resmî Diyanet tablosunun yerine geçmez. Resmî saatleri <a href="https://namazvakitleri.diyanet.gov.tr/tr-TR" target="_blank" rel="noopener noreferrer">Diyanet Namaz Vakitleri</a> sayfasından karşılaştırabilirsin.</p>
+      <div class="prayer-grid" id="prayerGrid2">
+        <div class="prayer"><span>İmsak</span><strong>--:--</strong></div>
+        <div class="prayer"><span>Güneş</span><strong>--:--</strong></div>
+        <div class="prayer"><span>Öğle</span><strong>--:--</strong></div>
+        <div class="prayer"><span>İkindi</span><strong>--:--</strong></div>
+        <div class="prayer"><span>Akşam</span><strong>--:--</strong></div>
+        <div class="prayer"><span>Yatsı</span><strong>--:--</strong></div>
+      </div>
+      <hr>
+      <h3>Beş Vakit Namaz</h3>
+      <ul class="list">
+        <li><b>Sabah:</b> İmsak vaktinden güneş doğuşuna kadar.</li>
+        <li><b>Öğle:</b> Güneşin tepe noktasını geçmesinden sonra.</li>
+        <li><b>İkindi:</b> Öğle vaktinden sonra giren namaz vakti.</li>
+        <li><b>Akşam:</b> Güneş battıktan sonra giren vakit.</li>
+        <li><b>Yatsı:</b> Akşam vaktinden sonra giren vakit.</li>
+      </ul>
+      <p class="muted">Namaz vakitlerinin başlangıç ve bitiş hükümleri için güvenilir ilmihal bilgilerine başvur.</p>
+    </div>
+  </section>
+
+  <section class="page" id="learn">
+    <div class="panel">
+      <h3>📚 Öğrenme Köşesi</h3>
+      <p>Temel dini bilgileri başlıkları açarak inceleyebilirsin.</p>
+
+      <details class="article">
+        <summary><b>📖 Ayetler</b></summary>
+        <div class="article">
+          <h4>Bakara Suresi, 153</h4>
+          <div class="arabic">يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ</div>
+          <p class="meaning">Anlam özeti: İnananlara sabır ve namaz yoluyla Allah'tan yardım dilemeleri öğütlenir; sabredenlerin Allah'ın desteğiyle olduğu bildirilir.</p>
+          <div class="source">Özgün anlam özeti · Bakara Suresi, 153</div>
+        </div>
+        <div class="article">
+          <h4>İnşirah Suresi, 5-6</h4>
+          <div class="arabic">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+          <p class="meaning">Anlam özeti: Bu ayetlerde güçlükle birlikte kolaylığın da bulunduğu art arda vurgulanır.</p>
+          <div class="source">Özgün anlam özeti · İnşirah Suresi, 5-6</div>
+        </div>
+        <div class="article">
+          <h4>Bakara Suresi, 286</h4>
+          <div class="arabic">لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا</div>
+          <p class="meaning">Anlam özeti: Allah'ın hiç kimseye kapasitesini aşan bir sorumluluk yüklemeyeceği bildirilir.</p>
+          <div class="source">Özgün anlam özeti · Bakara Suresi, 286</div>
+        </div>
+      </details>
+
+      <details class="article">
+        <summary><b>🌿 Hadisler</b></summary>
+        <div class="article">
+          <p class="meaning">Anlam özeti: İnsanlara kolaylık göstermenin, işleri gereksiz yere zorlaştırmamanın ve umut veren bir üslup kullanmanın önemi vurgulanır.</p>
+          <div class="source">Hadis kaynakları: Buhârî, İlim, 11; Müslim, Cihâd, 6 · Özgün anlam özeti</div>
+        </div>
+        <div class="article">
+          <p class="meaning">Anlam özeti: Az miktarda olsa bile düzenli ve devamlı yapılan iyiliklerin değeri hatırlatılır.</p>
+          <div class="source">Hadis kaynakları: Buhârî, Rikāk, 18; Müslim, Müsâfirîn, 216 · Özgün anlam özeti</div>
+        </div>
+      </details>
+
+      <details class="article">
+        <summary><b>🤲 Dualar</b></summary>
+        <div class="article">
+          <h4>Rabbena Âtinâ Duası</h4>
+          <div class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+          <p class="meaning">Anlam özeti: Bu dua, dünya ve ahiret için iyilik istemeyi ve azaptan korunmayı bir arada dile getirir.</p>
+          <div class="source">Özgün anlam özeti · Bakara Suresi, 201</div>
+        </div>
+        <div class="article">
+          <h4>İstiğfar</h4>
+          <div class="arabic">أَسْتَغْفِرُ اللَّهَ</div>
+          <p class="meaning">Anlamı: Allah'tan bağışlanma dilerim.</p>
+        </div>
+        <div class="article">
+          <h4>Yemek Duası</h4>
+          <div class="arabic">الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِينَ</div>
+          <p class="meaning">Anlamı: Bizi yediren, içiren ve Müslümanlardan kılan Allah'a hamdolsun.</p>
+        </div>
+      </details>
+
+      <details class="article">
+        <summary><b>🕌 Namazın Temelleri</b></summary>
+        <h4>Namazın temel bölümleri</h4>
+        <ol class="list">
+          <li>Niyet etmek.</li>
+          <li>İftitah tekbiri almak.</li>
+          <li>Ayakta kıraat etmek.</li>
+          <li>Rükûya gitmek.</li>
+          <li>Secde etmek.</li>
+          <li>Son oturuşu yapmak.</li>
+          <li>Selam vermek.</li>
+        </ol>
+        <p>Bu liste temel bir bilgilendirmedir. Namazın farzları ve uygulama ayrıntıları mezhep ve ilmihal kaynaklarına göre ayrıca öğrenilmelidir.</p>
+      </details>
+
+      <details class="article">
+        <summary><b>🕋 İslam'ın Beş Şartı</b></summary>
+        <ol class="list">
+          <li>Kelime-i şehadet getirmek.</li>
+          <li>Namaz kılmak.</li>
+          <li>Ramazan orucunu tutmak.</li>
+          <li>Zekât vermek.</li>
+          <li>Gücü yetenin hacca gitmesi.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="page" id="tasbih">
+    <div class="grid">
+      <div class="panel center">
+        <h3>📿 Dijital Tesbih</h3>
+        <p>Sayacını kullanarak zikirlerini takip edebilirsin.</p>
+        <div class="big-number" id="tasbihCount">0</div>
+        <button class="btn gold" id="tasbihPlus" style="width:100%;padding:20px">+1 SAY</button>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn secondary" id="tasbihReset" style="flex:1">Sıfırla</button>
+          <button class="btn secondary" id="tasbihTarget" style="flex:1">Hedef: 33</button>
+        </div>
+        <p class="status" id="tasbihProgress">Hedef: 33</p>
+      </div>
+      <div class="panel">
+        <h3>Hatırlatma</h3>
+        <p>Subhanallah: Allah'ı her türlü eksiklikten tenzih ederim.</p>
+        <p>Elhamdülillah: Hamd Allah'a mahsustur.</p>
+        <p>Allahu ekber: Allah en büyüktür.</p>
+        <p>Estağfirullah: Allah'tan bağışlanma dilerim.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="mosques">
+    <div class="panel">
+      <h3>🕌 Yakındaki Camiler</h3>
+      <p>Yakınındaki camileri haritada inceleyebilirsin. “Haritada göster” düğmesine bastığında tarayıcıdan konum izni istenir. Konum bu cihazda yaklaşık konuma (2 ondalık basamak) yuvarlanır; OpenStreetMap'e yalnızca aşağıdaki harita bağlantısını açtığında aktarılır. Bu uygulama sürümü doğrudan Overpass API sorgusu göndermez.</p>
+      <button class="btn gold" id="findMosques">Yakınımdaki Camileri Haritada Gör</button>
+      <div class="status" id="mosqueStatus">Henüz harita bağlantısı oluşturulmadı.</div>
+      <div id="mosqueResults"></div>
+      <div class="credit-line" style="font-size:13px;line-height:1.6;color:var(--muted)">Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">Open Database License (ODbL 1.0)</a>. Konum bağlantısı yaklaşık koordinat kullanır.</div>
+    </div>
+  </section>
+
+  <section class="page" id="qibla">
+    <div class="grid">
+      <div class="panel center">
+        <h3>🧭 Kıble Bulucu</h3>
+        <p>Kıble yönünü hesaplamak için önce konumunu belirle. Pusula sensörü desteklenmiyorsa derece bilgisi gösterilir.</p>
+        <div class="compass" aria-label="Kıble yön göstergesi">
+          <span class="compass-east">D</span><span class="compass-west">B</span>
+          <div class="compass-needle" id="qiblaNeedle"></div><div class="compass-center"></div>
+        </div>
+        <div class="angle-value" id="qiblaAngle">—°</div>
+        <p class="status" id="qiblaStatus">Konum bekleniyor.</p>
+        <button class="btn gold" id="qiblaLocate">Konumumu Kullan</button>
+        <button class="btn secondary" id="enableCompass" style="margin-left:5px">Pusulayı Etkinleştir</button>
+      </div>
+      <div class="panel">
+        <h3>Nasıl kullanılır?</h3>
+        <p>Kâbe'nin koordinatları kullanılarak bulunduğun konumdan kıbleye olan coğrafi yön açısı hesaplanır.</p>
+        <p>Telefonunda yön sensörü varsa pusulayı etkinleştir. Sensör izni veya desteği yoksa dereceyi kullanarak yönünü belirleyebilirsin.</p>
+        <div class="article"><h4>Bilgi</h4><p class="meaning">Kıble açısı kuzeyden saat yönünde ölçülür. GPS koordinatı bu cihazda işlenir ve kıble hesaplamak için harici bir konum servisine gönderilmez.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="ramadan">
+    <div class="grid">
+      <div class="panel center">
+        <h3>🌙 Ramazan Takvimi</h3>
+        <div class="big-number" id="ramadanCountPage">—</div>
+        <p id="ramadanTextPage">Hicrî takvim hesaplanıyor.</p>
+      </div>
+      <div class="panel">
+        <h3>İftar ve imsak bilgisi</h3>
+        <p>Seçtiğin konum için cihazda hesaplanan yaklaşık imsak ve akşam saatleri burada gösterilir. Ramazan başlangıcı ve dinî günler resmî takvimle kontrol edilmelidir.</p>
+        <div class="prayer-grid" style="grid-template-columns:repeat(2,1fr)">
+          <div class="prayer"><span>İmsak</span><strong id="ramadanImsak">--:--</strong></div>
+          <div class="prayer"><span>İftar (Akşam)</span><strong id="ramadanIftar">--:--</strong></div>
+        </div>
+        <p class="status">Ramazan başlangıç ve bayram tarihleri resmî takvimde ilan edilen tarihlerle kontrol edilmelidir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="calendar">
+    <div class="panel">
+      <h3>▦ Takvim</h3>
+      <p>Bir güne dokunarak seçili tarihin yaklaşık vakitlerini görebilirsin. Hesaplamada seçili konumun koordinatları ve Türkiye için ayarlanmış astronomik yöntem kullanılır.</p>
+      <div class="calendar-head">
+        <button class="btn secondary" id="calendarPrev" aria-label="Önceki ay">‹</button>
+        <strong id="calendarMonthLabel">Takvim</strong>
+        <button class="btn secondary" id="calendarNext" aria-label="Sonraki ay">›</button>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+      <div class="article" id="calendarDayInfo"><h4>Gün seç</h4><p class="meaning">Takvimden bir tarih seç.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="duas">
+    <div class="panel">
+      <h3>🤲 Dualar</h3>
+      <p>Günlük hayatta okunabilecek bazı dualar ve anlamları.</p>
+      <div class="article"><h4>Rabbena Âtinâ</h4><div class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div><p class="meaning">Anlam özeti: Dünya ve ahiret iyiliğini birlikte istemeyi ve azaptan korunmayı içeren dua.</p><div class="source">Özgün anlam özeti · Bakara Suresi, 201</div></div>
+      <div class="article"><h4>İstiğfar</h4><div class="arabic">أَسْتَغْفِرُ اللَّهَ</div><p class="meaning">Allah'tan bağışlanma dilerim.</p></div>
+      <div class="article"><h4>Yemek Duası</h4><div class="arabic">الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِينَ</div><p class="meaning">Bizi yediren, içiren ve Müslümanlardan kılan Allah'a hamdolsun.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="weekly">
+    <div class="panel"><h3>🗓️ Haftalık Namaz Vakitleri</h3><p>Seçtiğin ilçe için önümüzdeki yedi günün yaklaşık vakitleri.</p><div class="table-wrap"><table class="weekly-table"><thead><tr><th>Tarih</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam</th><th>Yatsı</th></tr></thead><tbody id="weeklyRows"><tr><td colspan="7">Önce il ve ilçe seçerek vakitleri yükle.</td></tr></tbody></table></div><p class="status" id="weeklyStatus">Vakitler seçilen konumun yaklaşık astronomik hesabından üretilir.</p></div>
+  </section>
+  <section class="page" id="tracker">
+    <div class="panel"><h3>✓ Günlük Namaz Takip Çizelgesi</h3><p>Bugün kıldığın namazları işaretleyebilirsin. İşaretler bu tarayıcıda saklanır.</p><div id="prayerTracker" class="tracker-list"></div><p class="status" id="trackerProgress">Henüz işaretleme yapılmadı.</p><button class="btn secondary" id="trackerReset" type="button">Bugünkü işaretleri sıfırla</button></div>
+  </section>
+  <section class="page" id="friday">
+    <div class="panel friday-panel"><h3>🕌 Cuma Köşesi</h3><p>Cuma günü, Müslümanlar için haftalık bir araya gelme, dua, hatırlama ve dayanışma vaktidir.</p><div class="article"><h4>Cuma günü için hatırlatmalar</h4><ul class="list"><li>Cuma namazı için bulunduğun yerdeki resmî vakti kontrol et.</li><li>Temizliğe ve camiye zamanında gitmeye özen göster.</li><li>Salavat, dua ve Kur’an okumaya vakit ayır.</li><li>Yakınlarınla ve ihtiyaç sahipleriyle dayanışmayı hatırla.</li></ul></div><div class="article"><h4>Kehf Suresi</h4><p class="meaning">Kehf Suresi'ni okumak, cuma günüyle ilişkilendirilen güzel ameller arasında anılır. Okuma ve anlamını öğrenme için güvenilir bir mushaf veya meal kullanabilirsin.</p></div><p class="status">Cuma teması her cuma günü otomatik olarak etkinleşir; diğer günlerde seçtiğin açık/koyu tema kullanılır.</p></div>
+  </section>
+  <section class="page" id="threemonths">
+    <div class="panel"><h3>🌙 Mübarek Üç Aylar</h3><p>Recep, Şaban ve Ramazan aylarını tanı, önemli günleri takip et ve kendine güzel hedefler belirle.</p><div class="article"><h4 id="hijriMonthNow">Hicrî ay bilgisi</h4><p id="hijriMonthMessage" class="meaning">Hicrî tarih bilgisi yükleniyor.</p></div><div class="grid"><div class="article"><h4>🌿 Recep</h4><p class="meaning">Manevî hazırlık, dua ve iyilikleri artırmak için bir fırsat. Regaib ve Miraç geceleri bu ayla ilişkilendirilir; tarihleri resmî takvimden kontrol et.</p></div><div class="article"><h4>🤍 Şaban</h4><p class="meaning">Ramazan'a hazırlık ayı. İbadet düzenini gözden geçirmek, Kur'an okumaya ve yardımlaşmaya zaman ayırmak için değerlendirilebilir. Berat gecesi bu ayda yer alır.</p></div><div class="article"><h4>🌙 Ramazan</h4><p class="meaning">Oruç, Kur'an, dua, paylaşma ve dayanışma ayı. İmsak ve iftar saatlerini bulunduğun yerin resmî takviminden doğrula.</p></div></div><div class="article"><h4>Küçük hedefler</h4><ul class="list"><li>Her gün kısa bir Kur'an okuma zamanı ayır.</li><li>Düzenli dua ve zikir alışkanlığı oluştur.</li><li>İhtiyaç sahiplerine yardım et ve güzel davranışları çoğalt.</li><li>Önemli dinî günlerin tarihlerini resmî takvimden kontrol et.</li></ul></div><p class="status">Hicrî ay başlangıçları hilal gözlemi ve resmî takvimlere göre değişebilir.</p></div>
+  </section>
+
+  <section class="page" id="settings">
+    <div class="grid">
+      <div class="panel">
+        <h3>⚙ Ayarlar</h3><p class="muted">Gizlilik açıklaması, telif hakları ve üçüncü taraf kaynakların kullanım koşulları bu sayfanın alt bölümündedir.</p>
+        <div class="preference-row"><label for="themeSelect">Görünüm</label><select id="themeSelect"><option value="dark">Koyu tema</option><option value="light">Açık tema</option></select></div>
+        <div class="preference-row"><span>Sıradaki vakit sayacında saniyeleri göster</span><input type="checkbox" id="showSeconds" checked></div>
+        <div class="preference-row"><span>Kaydedilmiş konum</span><strong id="savedLocationLabel">Seçilmedi</strong></div>
+        <div class="preference-row"><span>Konum izni durumu</span><strong id="permissionLabel">Kontrol ediliyor</strong></div>
+        <button class="btn gold" id="settingsLocate" style="margin-top:14px">Konum İznini Kontrol Et</button>
+      </div>
+      <div class="panel">
+        <h3>Bağlantı ve veriler</h3>
+        <p>İl ve ilçe adları ile yaklaşık merkez koordinatları açık veri kaynağından indirilir ve bu tarayıcıda önbelleğe alınır. Namaz vakitleri hiçbir namaz vakti API'sinden alınmaz; bu cihazda özgün astronomik hesaplama koduyla üretilir.</p>
+        <button class="btn secondary" id="retryData">Koordinat listesini yenile</button>
+        <button class="btn danger" id="clearAppCache" style="margin-left:5px">Liste Önbelleğini Temizle</button>
+        <div class="status" id="settingsStatus">Open Admin Data koordinat listesi henüz kontrol edilmedi.</div>
+        <hr>
+        <p class="muted">Namaz Vakti Okul · Sürüm 5.1 · Üç aylar, cuma teması ve ibadet takip araçları</p>
+        <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
+        <div class="policy-note">
+          <h3>Kaynaklar ve lisanslar</h3>
+          <div class="credits">
+            <p><b>Namaz vakti hesaplaması:</b> Bu sürüm herhangi bir namaz vakti API'sinden veri çekmez. Vakit saatleri cihazda hesaplanır. İmsak için güneşin ufuk altında 18°, yatsı için 17° olması ve ikindi için Asr-ı evvel (gölge katsayısı 1) yaklaşımı esas alınır. Hesaplamaya ayrıca güneş -7 dk, öğle +5 dk, ikindi +4 dk ve akşam +7 dk düzeltmeleri uygulanır. Bunlar Diyanet takvimleriyle karşılaştırmayı iyileştiren yaklaşık ayarlardır; bu uygulama resmî Diyanet verisi kullanmaz ve resmî takvimin yerine geçmez. Resmî takvim: <a href="https://namazvakitleri.diyanet.gov.tr/tr-TR" target="_blank" rel="noopener noreferrer">namazvakitleri.diyanet.gov.tr</a>.</p>
+            <p><b>İl/ilçe koordinat veri kümesi:</b> Uygulama, <a href="https://openadmindata.org/tr/" target="_blank" rel="noopener noreferrer">Open Admin Data Türkiye sayfasında</a> yayımlanan <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Turkey Administrative Divisions</a> veri kümesini kullanır. Yayıncı veri kümesini <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 International (CC BY 4.0)</a> lisansıyla sunar. Yayıncı sayfasında veri kümesinin son güncelleme tarihi 19 Haziran 2026 olarak belirtilmiştir. Veri kümesi 81 il ve 973 ilçe kaydını koordinatlarıyla birlikte içerir; uygulama yalnızca il/ilçe adlarını ve yaklaşık merkez koordinatlarını seçme, eşleştirme ve hesaplama amacıyla kullanır. <b>Atıf:</b> Open Admin Data, “Turkey Administrative Divisions” dataset, CC BY 4.0, <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">kaynak depo</a>. Uygulama alan adlarını kendi ilçe seçimi yapısına dönüştürür; bu değişiklik veri kümesinin uygulamaya ait olduğu anlamına gelmez.</p>
+            <p><b>Veri kümesinin üst kaynakları:</b> Open Admin Data Türkiye için kaynak olarak <a href="https://data.humdata.org/dataset/cod-ab-tur" target="_blank" rel="noopener noreferrer">OCHA COD-AB (HDX)</a> ve <a href="https://github.com/isubas/iller_ve_ilceler" target="_blank" rel="noopener noreferrer">isubas/iller_ve_ilceler</a> kaynaklarını listeler. Open Admin Data, kendi yayımladığı birleştirilmiş Türkiye veri kümesi için CC BY 4.0 lisansını ilan eder. Bu uygulama, yalnızca Open Admin Data'nın yayımladığı bu veri kümesini kullanır; üst kaynakların ayrı materyallerini bağımsız olarak kopyalamaz. Kaynak zinciri ve lisans bilgileri için <a href="https://openadmindata.org/about/" target="_blank" rel="noopener noreferrer">Open Admin Data kaynak açıklaması</a> ve <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">veri kümesi deposu</a> esas alınır.</p>
+            <p><b>CC BY 4.0 atıf koşulları:</b> Veri yeniden kullanılırken kaynak, lisans bağlantısı ve değişiklik yapıldıysa bunun açıklanması gerekir. Bu uygulama, veri alanlarını il/ilçe seçimine uygun biçime dönüştürür ve yaklaşık merkez koordinatlarını kullanır. Lisans, uygun atıf koşuluyla paylaşma ve uyarlamaya izin verir. Tam metin: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Bu lisans yalnızca Open Admin Data tarafından bu veri kümesi için ilan edilen kapsamda uygulanır; başka üçüncü taraf materyallerin lisanslarını değiştirmez.</p>
+            <p><b>OpenStreetMap ve yakındaki camiler:</b> Cami bölümü doğrudan Overpass API sorgusu göndermez. Kullanıcı konum iznini verdikten sonra yaklaşık koordinatla bir <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> harita bağlantısı oluşturulur; koordinat yalnızca kullanıcı bağlantıyı açtığında OpenStreetMap'e iletilir. OpenStreetMap harita verileri <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a> koşullarına tabidir. Harita alanında © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> atfı gösterilir. OSM'nin ODbL lisansı, Open Admin Data koordinat veri kümesinin CC BY 4.0 lisansından ayrı bir lisans katmanıdır.</p>
+            <p><b>Uygulamaya ait özgün içerikler:</b> Namaz Vakti Okul'un kendine ait özgün HTML/CSS/JavaScript kodu, arayüz düzeni, görsel kimliği ve özgün metinleri proje sahibinin hakları kapsamındadır. Bu hak bildirimi Open Admin Data veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf materyallerini kapsamaz.</p>
+          </div>
+        </div>
+        <div class="policy-note">
+          <h3>Gizlilik açıklaması</h3>
+          <div class="credits">
+            <p>Üyelik, reklam ve uygulama içi analiz aracı kullanılmaz. Seçilen il/ilçe, indirilen koordinat listesi ve tesbih sayacı tarayıcının yerel depolamasında saklanabilir. Namaz vakitleri cihazda hesaplandığı için namaz vakti API'sine konum veya ilçe isteği gönderilmez.</p>
+            <p>İl/ilçe koordinat listesi ilk olarak Open Admin Data'nın CORS destekli JSON API'sinden indirilir; API kullanılamazsa aynı veri kümesinin GitHub Raw üzerindeki CSV kopyası yedek olarak denenir. Bu hizmetlerin sağlayıcıları ve altyapı/CDN katmanları bağlantı sırasında IP adresi, istek zamanı ve tarayıcıya ilişkin olağan teknik verileri görebilir. Veri daha sonra bu tarayıcıda yerel önbellekten kullanılabilir. Kaynaklar: <a href="https://openadmindata.org/api/" target="_blank" rel="noopener noreferrer">Open Admin Data API belgeleri</a> ve <a href="https://github.com/open-admin-data/turkey-administrative-divisions/blob/main/data/all-flat.csv" target="_blank" rel="noopener noreferrer">yedek CSV dosyası</a>.</p>
+            <p>“Konumumu Bul” seçildiğinde tarayıcı yeni GPS ölçümü ister. Koordinatlar kıble ve yaklaşık namaz vakti hesabı için bu cihazda işlenir; ters coğrafi kodlama servisine gönderilmez ve uygulamanın kendi sunucusuna yüklenmez.</p>
+            <p>“Yakınımdaki Camileri Haritada Gör” düğmesi konumu bu cihazda alır ve iki ondalık basamağa yuvarlayarak bir OpenStreetMap bağlantısı hazırlar. Koordinat, yalnızca ekranda oluşan harita bağlantısını sen açtığında OpenStreetMap sitesine gider. OSM sayfasını açtığında OpenStreetMap sağlayıcısı IP adresi, tarayıcı ve istek zamanı gibi olağan bağlantı verilerini kendi sistemlerinde işleyebilir. Bu uygulama doğrudan Overpass API sorgusu göndermez ve cami sonuçlarını kendi önbelleğine kaydetmez.</p>
+            <p>Konum izni isteğe bağlıdır. Konum iznini tarayıcının site ayarlarından her zaman kapatabilirsin. İl/ilçe listesi indirilirken Open Admin Data API sağlayıcısı ve altyapı sağlayıcıları; harita bağlantısı açıldığında ise OpenStreetMap kendi gizlilik ve kullanım koşullarına göre olağan bağlantı verilerini işleyebilir.</p>
+          </div>
+        </div>
+        <div class="policy-note" id="rightsNotice">
+          <h3>© Telif hakları ve izinsiz dağıtım yasağı</h3>
+          <div class="credits">
+            <p><strong>© 2026 Namaz Vakti Okul. Tüm hakları saklıdır (üçüncü taraf unsurlar hariç).</strong> Bu bildirim yalnızca Namaz Vakti Okul için oluşturulmuş özgün kaynak kodu, özgün arayüz düzeni, görsel kimlik, projeye özgü grafik/tasarım öğeleri ve özgün metinler gibi hak sahibi tarafından kontrol edilen unsurları kapsar. Open Admin Data koordinat veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf lisanslarıyla sunulan içerikleri kapsamaz.</p>
+            <p><strong>Önceden alınmış açık ve yazılı izin olmadan</strong> Namaz Vakti Okul'a ait ve telif hakkı proje sahibi tarafından kontrol edilen özgün bölümlerin kopyalanması, çoğaltılması, değiştirilerek yeniden yayımlanması, başka bir siteye veya uygulamaya yüklenmesi, üçüncü kişilere dağıtılması, dosya/kaynak kodu olarak paylaşılması, satılması veya ticari ürüne dönüştürülmesi yasaktır. Bu kısıtlama, CC BY 4.0 ve ODbL gibi üçüncü taraf açık lisanslarının kendi şartlarıyla verdiği hakları sınırlamaz. Uygulamanın dosyasına erişim, yalnızca proje sahibine ait özgün unsurlar bakımından yeniden dağıtım izni verildiği anlamına gelmez.</p>
+            <p>Bu bildirim, yürürlükteki mevzuatın izin verdiği zorunlu istisnaları ortadan kaldırmaz. Kullanım, alıntı, yeniden yayınlama veya dağıtım izni için uygulamanın sahibi/yayıncısından önceden yazılı izin alınmalıdır. Üçüncü taraf açık lisansları kapsamındaki bileşenler için ise ilgili lisansın verdiği haklar ve şartlar geçerlidir.</p>
+            <p><strong>Önemli:</strong> Bu telif bildirimi Namaz Vakti Okul'a ait özgün unsurları korumayı amaçlar; tek başına üçüncü taraf kaynakların lisans koşullarına uyulduğunu, her türlü kullanıma izin verildiğini veya sıfır hukuki risk bulunduğunu garanti etmez.</p>
+            <p><strong>Üçüncü taraf hakları ve açık lisans istisnası:</strong> Open Admin Data tarafından yayımlanan il/ilçe koordinat veri kümesi CC BY 4.0; OpenStreetMap harita verileri ODbL 1.0 koşullarına tabidir. İl/ilçe verisi için Open Admin Data atfı, harita için OpenStreetMap atfı ayrı ayrı gösterilir. Uygulamanın bu kaynaklara yaptığı istekler ilgili servislerin kendi şartlarına tabidir. Namaz Vakti Okul'un özgün unsurları üzerindeki hak iddiası bu üçüncü taraf unsurlara genişletilmez. Üçüncü taraf materyalleri yalnızca kendilerine uygulanan lisansların verdiği haklar ve şartlar ölçüsünde kullanılabilir. CC BY 4.0 atfı il/ilçe koordinat verisinin yanında; OSM atfı ve ODbL bağlantısı ise harita içeriğinin yanında görünür tutulur.</p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Namaz Vakti Okul · Sürüm 5.1 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+
+<script>
+"use strict";
+
+// Namaz vakti API'leri kullanılmaz; saatler bu cihazda Türkiye ayarlarıyla yaklaşık astronomik yöntemle hesaplanır. İkindi Asr-ı evvel katsayısı 1'dir.
+// İl/ilçe koordinatları Open Admin Data tarafından CC BY 4.0 ile yayımlanan veri kümesinden alınır.
+// API belgeleri CORS erişimini belirtir; yedek olarak aynı veri kümesinin ham CSV dosyası kullanılır.
+const GEO_DATA_URL = "https://api.openadmindata.org/api/v1/countries/tr.json";
+const GEO_DATA_CSV_URL = "https://raw.githubusercontent.com/open-admin-data/turkey-administrative-divisions/main/data/all-flat.csv";
+const GEO_DATA_CACHE_KEY = "namazGeoDirectoryOpenAdminDataCCBY4V1";
+const $ = id => document.getElementById(id);
+const province = $("province");
+const district = $("district");
+let cities = [], districts = [], geoRows = [], prayerRecords = [];
+let countdownTimer = null, currentPosition = null, qiblaBearing = null;
+let locationName = "", menuOpen = false, calendarYear, calendarMonth, selectedCalendarDate = null;
+let compassHeading = null, showSeconds = true;
+let cityLoadToken = 0, districtLoadToken = 0, prayerLoadToken = 0;
+const prayerList = [["İmsak","Imsak"],["Güneş","Gunes"],["Öğle","Ogle"],["İkindi","Ikindi"],["Akşam","Aksam"],["Yatsı","Yatsi"]];
+const countdownPrayers = [["İmsak","Imsak"],["Öğle","Ogle"],["İkindi","Ikindi"],["Akşam","Aksam"],["Yatsı","Yatsi"]];
+const CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
+const GEO_CACHE_TTL = 30 * 24 * 60 * 60 * 1000; // Open Admin Data listesini en fazla 30 gün yerel önbellekte tut
+// Veri sunucusuna erişilemiyorsa il seçimi menüsü yine boş kalmasın.
+const CITY_FALLBACK = [
+  "Adana","Adıyaman","Afyonkarahisar","Ağrı","Aksaray","Amasya","Ankara","Antalya","Ardahan","Artvin","Aydın","Balıkesir","Bartın","Batman","Bayburt","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Düzce","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkâri","Hatay","Iğdır","Isparta","İstanbul","İzmir","Kahramanmaraş","Karabük","Karaman","Kars","Kastamonu","Kayseri","Kilis","Kırıkkale","Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Mardin","Mersin","Muğla","Muş","Nevşehir","Niğde","Ordu","Osmaniye","Rize","Sakarya","Samsun","Şanlıurfa","Siirt","Sinop","Şırnak","Sivas","Tekirdağ","Tokat","Trabzon","Tunceli","Uşak","Van","Yalova","Yozgat","Zonguldak"
+].map(name=>({SehirAdi:name,SehirID:"city:"+name}));
+
+function safeGet(key){try{return localStorage.getItem(key)}catch{return null}}
+function safeSet(key,value){try{localStorage.setItem(key,value)}catch{}}
+function safeRemove(key){try{localStorage.removeItem(key)}catch{}}
+function cacheRead(key,maxAge=CACHE_TTL){
+  try{const raw=safeGet(key);if(!raw)return null;const item=JSON.parse(raw);if(!item||Date.now()-item.savedAt>maxAge)return null;return item.data}catch{return null}
+}
+function cacheWrite(key,data){safeSet(key,JSON.stringify({savedAt:Date.now(),data}))}
+function setStatus(message,error=false){const el=$("locationStatus");if(!el)return;el.textContent=message;el.classList.toggle("error",error)}
+function setTimeStatus(message,error=false){const el=$("timesStatus");if(!el)return;el.textContent=message;el.classList.toggle("error",error)}
+function normalize(value){return String(value||"").toLocaleUpperCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/İ/g,"I").trim().replace(/\s+/g," ")}
+function addOption(select,value,label){const option=document.createElement("option");option.value=String(value);option.textContent=label;select.appendChild(option)}
+
+function cleanGeoName(value){
+  return String(value??"").replace(/i\u0307/g,"i").normalize("NFC").trim();
+}
+function geoName(item){
+  const value=item?.name_local??item?.name?.local??item?.name?.tr??item?.local_name??item?.name_en??item?.name?.en??item?.name??"";
+  return cleanGeoName(typeof value==="object"?"":value);
+}
+function geoId(item){return String(item?.id??item?.code?.id??item?.code_id??"").trim()}
+function geoLat(item){return Number(item?.lat??item?.geo?.lat??item?.latitude)}
+function geoLon(item){return Number(item?.lon??item?.geo?.lon??item?.longitude)}
+function normalizeGeoRows(input){
+  // Yerel önbellekte API yanıtı değil, daha önce doğrulanmış {il, ilce, lat, lon} satırları saklanır.
+  if(Array.isArray(input)&&input.length&&input[0]?.il&&input[0]?.ilce){
+    const cachedRows=input.map(row=>({il:cleanGeoName(row.il),ilce:cleanGeoName(row.ilce),bolge:String(row.bolge??""),lat:Number(row.lat),lon:Number(row.lon)}))
+      .filter(row=>row.il&&row.ilce&&Number.isFinite(row.lat)&&Number.isFinite(row.lon)&&Math.abs(row.lat)<=90&&Math.abs(row.lon)<=180);
+    const cachedProvinceCount=new Set(cachedRows.map(row=>normalize(row.il))).size;
+    if(cachedRows.length<900||cachedProvinceCount<80)throw new Error("Önbellekteki koordinat listesi eksik.");
+    return cachedRows;
+  }
+  const root=input?.data??input;
+  let provinceItems=[],districtItems=[];
+  if(Array.isArray(root)){
+    provinceItems=root.filter(x=>Number(x?.level)===1||normalize(x?.level_name?.local)==="IL");
+    districtItems=root.filter(x=>Number(x?.level)===2||normalize(x?.level_name?.local)==="ILCE");
+  }else if(root&&typeof root==="object"){
+    provinceItems=root.province??root.provinces??root.il??[];
+    districtItems=root.district??root.districts??root.ilce??[];
+  }
+  if(!Array.isArray(provinceItems)||!Array.isArray(districtItems)||!provinceItems.length||!districtItems.length){
+    throw new Error("Open Admin Data yanıtında il ve ilçe listeleri bulunamadı.");
+  }
+  const provinceById=new Map();
+  const provinceByName=new Map();
+  for(const item of provinceItems){
+    const id=geoId(item),name=geoName(item);
+    if(id&&name){provinceById.set(id,name);provinceByName.set(normalize(name),name)}
+  }
+  const rows=districtItems.map(item=>{
+    const id=geoId(item),parent=item?.parent??item?.ancestors?.[0]??null;
+    let parentId=String(item?.parent_id??item?.parentId??(typeof parent==="string"?parent:(parent?.id??parent?.code?.id??""))).trim();
+    let cityName=cleanGeoName(item?.parent_name_local??item?.parent?.name_local??item?.parent?.name?.local??item?.parent?.name?.tr??(typeof item?.parent?.name==="string"?item.parent.name:"")??"");
+    if(!cityName&&parentId)cityName=provinceById.get(parentId)||"";
+    if(!cityName&&/^TUR\d{3}/.test(id))cityName=provinceById.get(id.slice(0,6))||"";
+    if(!cityName){
+      const parentText=String(item?.parent_name??item?.parent_name_en??"").trim();
+      if(parentText)cityName=provinceByName.get(normalize(parentText))||cleanGeoName(parentText);
+    }
+    return {il:cityName,ilce:geoName(item),bolge:"",lat:geoLat(item),lon:geoLon(item)};
+  }).filter(row=>row.il&&row.ilce&&Number.isFinite(row.lat)&&Number.isFinite(row.lon)&&Math.abs(row.lat)<=90&&Math.abs(row.lon)<=180);
+  const provinceCount=new Set(rows.map(row=>normalize(row.il))).size;
+  if(rows.length<900||provinceCount<80)throw new Error(`Koordinat veri kümesi eksik görünüyor (${provinceCount} il, ${rows.length} ilçe kaydı).`);
+  return rows;
+}
+function parseCsvLine(line){
+  const cells=[];let value="",quoted=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==='"'){
+      if(quoted&&line[i+1]==='"'){value+='"';i++}else quoted=!quoted;
+    }else if(ch===","&&!quoted){cells.push(value);value=""}else value+=ch;
+  }
+  cells.push(value);return cells;
+}
+function normalizeGeoCsv(csvText){
+  const lines=String(csvText??"").replace(/^\uFEFF/,"").split(/\r?\n/).filter(line=>line.trim()&&!line.trimStart().startsWith("#"));
+  if(lines.length<900)throw new Error("Yedek CSV dosyası boş veya eksik.");
+  const headers=parseCsvLine(lines.shift()).map(x=>x.trim());
+  const index=name=>headers.indexOf(name);
+  const get=(cells,name)=>{const i=index(name);return i<0?"":cells[i]??""};
+  const provinces=[],districts=[];
+  for(const line of lines){
+    const cells=parseCsvLine(line),level=Number(get(cells,"level"));
+    if(level===1)provinces.push({id:get(cells,"id"),name_local:get(cells,"name.local"),lat:get(cells,"geo.lat"),lon:get(cells,"geo.lon")});
+    else if(level===2)districts.push({id:get(cells,"id"),name_local:get(cells,"name.local"),parent_id:get(cells,"parent.id"),parent_name_local:get(cells,"parent.name.local"),lat:get(cells,"geo.lat"),lon:get(cells,"geo.lon")});
+  }
+  return normalizeGeoRows({data:{province:provinces,district:districts}});
+}
+async function fetchTextWithTimeout(url,accept){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+  try{
+    const response=await fetch(url,{method:"GET",headers:{Accept:accept},signal:controller.signal,cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    return await response.text();
+  }finally{clearTimeout(timer)}
+}
+async function loadGeoRows(force=false){
+  const cached=cacheRead(GEO_DATA_CACHE_KEY,GEO_CACHE_TTL);
+  if(cached&&!force){
+    try{geoRows=normalizeGeoRows(cached);return {source:"Open Admin Data · yerel önbellek",cached:true}}
+    catch{safeRemove(GEO_DATA_CACHE_KEY)}
+  }
+  let lastError=null;
+  try{
+    const text=await fetchTextWithTimeout(GEO_DATA_URL,"application/json");
+    const rows=normalizeGeoRows(JSON.parse(text.replace(/^\uFEFF/,"")));
+    geoRows=rows;cacheWrite(GEO_DATA_CACHE_KEY,rows);
+    return {source:"Open Admin Data API · CC BY 4.0",cached:false};
+  }catch(error){lastError=error}
+  try{
+    const csv=await fetchTextWithTimeout(GEO_DATA_CSV_URL,"text/csv,*/*");
+    const rows=normalizeGeoCsv(csv);
+    geoRows=rows;cacheWrite(GEO_DATA_CACHE_KEY,rows);
+    return {source:"Open Admin Data CSV yedeği · CC BY 4.0",cached:false};
+  }catch(error){lastError=error}
+  if(cached){geoRows=normalizeGeoRows(cached);return {source:"Open Admin Data · yerel önbellek",cached:true,error:lastError}}
+  throw new Error(lastError?.name==="AbortError"?"İlçe koordinat listesi zamanında indirilemedi. İnternet bağlantısını kontrol et.":"Open Admin Data koordinat listesi indirilemedi. İnternet bağlantısını kontrol et. "+(lastError?.message||""));
+}
+function provinceId(name){return "city:"+normalize(name)}
+function districtId(city,name){return "district:"+normalize(city)+":"+normalize(name)}
+function findByName(list,names,nameKey){const wanted=(Array.isArray(names)?names:[names]).map(normalize).filter(Boolean);for(const n of wanted){const found=list.find(x=>normalize(x[nameKey])===n);if(found)return found}return null}
+function haversineKm(a,b){const rad=x=>x*Math.PI/180;const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);const x=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))}
+function nearestDistrict(pos){let best=null;for(const row of geoRows){const distance=haversineKm(pos,row);if(!best||distance<best.distance)best={...row,distance}}return best}
+
+function todayISOInTurkey(){
+  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const get=type=>parts.find(p=>p.type===type)?.value;
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+function todayInTurkey(){const iso=todayISOInTurkey();const [year,month,day]=iso.split("-");return `${day}.${month}.${year}`}
+function parseDateKey(value){
+  if(value===undefined||value===null)return null;
+  const text=String(value).trim();if(!text)return null;
+  let m=text.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+  if(m)return `${m[1]}-${m[2].padStart(2,"0")}-${m[3].padStart(2,"0")}`;
+  m=text.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})/);
+  if(m)return `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+  const months={OCAK:"01",SUBAT:"02",MART:"03",NISAN:"04",MAYIS:"05",HAZIRAN:"06",TEMMUZ:"07",AGUSTOS:"08",EYLUL:"09",EKIM:"10",KASIM:"11",ARALIK:"12"};
+  const normalized=normalize(text);m=normalized.match(/^(\d{1,2})\s+([A-ZÇĞİÖŞÜ]+)\s+(\d{4})/);
+  if(m&&months[m[2]])return `${m[3]}-${months[m[2]]}-${m[1].padStart(2,"0")}`;
+  return null;
+}
+function recordDateISO(record){
+  const candidates=[record?.MiladiTarihUzunIso8601,record?.MiladiTarihKisaIso8601,record?.MiladiTarihKisa,record?.MiladiTarihUzun,record?.date,record?.Date,record?.tarih,record?.Tarih];
+  for(const value of candidates){const key=parseDateKey(value);if(key)return key}
+  return null;
+}
+function recordDate(record){const iso=recordDateISO(record);if(!iso)return null;const [year,month,day]=iso.split("-");return `${day}.${month}.${year}`}
+function findToday(records){const today=todayISOInTurkey();return records.find(r=>recordDateISO(r)===today)||null}
+function prayerDateTime(record,time){const iso=recordDateISO(record);if(!iso||!/^\d{1,2}:\d{2}$/.test(String(time||"")))return null;return new Date(`${iso}T${time}:00+03:00`)}
+function setPrayerCards(gridId,day){const grid=$(gridId);if(!grid)return;grid.innerHTML=prayerList.map(([label,key])=>`<div class="prayer" data-prayer="${key}"><span>${label}</span><strong>${escapeHtml(day?.[key]||"--:--")}</strong></div>`).join("")}
+function renderPrayerGrid(day){setPrayerCards("prayerGrid",day);setPrayerCards("prayerGrid2",day)}
+function updateCountdown(){
+  if(!prayerRecords.length)return;
+  const now=Date.now();let upcoming=null;
+  const records=[...prayerRecords].sort((a,b)=>(recordDateISO(a)||"").localeCompare(recordDateISO(b)||""));
+  for(const record of records){for(const [name,key] of countdownPrayers){const date=prayerDateTime(record,record[key]);if(date&&date.getTime()>now){upcoming={name,key,date,record};break}}if(upcoming)break}
+  if(!upcoming){$("nextName").textContent="Vakit verisi sona erdi";$("remaining").textContent="--:--:--";$("nextHint").textContent="Yeni vakit verisi henüz bulunamadı.";return}
+  const diff=Math.max(0,upcoming.date.getTime()-now);const hours=Math.floor(diff/3600000),minutes=Math.floor((diff%3600000)/60000),seconds=Math.floor((diff%60000)/1000);
+  $("nextName").textContent="Sıradaki: "+upcoming.name;
+  $("remaining").textContent=String(hours).padStart(2,"0")+":"+String(minutes).padStart(2,"0")+(showSeconds?":"+String(seconds).padStart(2,"0"):"");
+  $("nextHint").textContent=recordDate(upcoming.record)!==todayInTurkey()?"Bir sonraki günün ilk namaz vakti.":"Vaktin başlamasına kalan süre.";
+  document.querySelectorAll(".prayer[data-prayer]").forEach(card=>card.classList.toggle("next",card.dataset.prayer===upcoming.key));
+}
+function saveLocation(){if(province.value&&district.value)safeSet("namazLocation",JSON.stringify({city:String(province.value),district:String(district.value),cityName:province.options[province.selectedIndex]?.textContent,districtName:district.options[district.selectedIndex]?.textContent}))}
+function refreshSavedLocationLabel(){const saved=safeGet("namazLocation");let label="Seçilmedi";try{const p=JSON.parse(saved||"null");if(p)label=(p.districtName||"")+(p.cityName?", "+p.cityName:"")}catch{};if($("savedLocationLabel"))$("savedLocationLabel").textContent=label}
+
+function formatPrayerMinute(value){if(!Number.isFinite(value))return "--:--";const total=((Math.round(value)%1440)+1440)%1440;return String(Math.floor(total/60)).padStart(2,"0")+":"+String(total%60).padStart(2,"0")}
+function solarTerms(year,monthIndex,day){
+  const dayOfYear=Math.floor((Date.UTC(year,monthIndex,day)-Date.UTC(year,0,0))/86400000);
+  const daysThisYear=(year%4===0&&(year%100!==0||year%400===0))?366:365;
+  const gamma=2*Math.PI/daysThisYear*(dayOfYear-1);
+  const eqTime=229.18*(0.000075+0.001868*Math.cos(gamma)-0.032077*Math.sin(gamma)-0.014615*Math.cos(2*gamma)-0.040849*Math.sin(2*gamma));
+  const decl=0.006918-0.399912*Math.cos(gamma)+0.070257*Math.sin(gamma)-0.006758*Math.cos(2*gamma)+0.000907*Math.sin(2*gamma)-0.002697*Math.cos(3*gamma)+0.00148*Math.sin(3*gamma);
+  return {dayOfYear,eqTime,decl};
+}
+function solarHourAngle(altitudeDegrees,latitudeRadians,declinationRadians){
+  const rad=altitudeDegrees*Math.PI/180;
+  const denominator=Math.cos(latitudeRadians)*Math.cos(declinationRadians);
+  if(Math.abs(denominator)<1e-9)return null;
+  const cosH=(Math.sin(rad)-Math.sin(latitudeRadians)*Math.sin(declinationRadians))/denominator;
+  if(cosH < -1 || cosH > 1)return null;
+  return Math.acos(Math.min(1,Math.max(-1,cosH)))*180/Math.PI;
+}
+function calculatePrayerRecord(year,monthIndex,day,latitude,longitude){
+  const {eqTime,decl}=solarTerms(year,monthIndex,day);
+  const lat=latitude*Math.PI/180;
+  const solarNoon=720-4*longitude-eqTime+180; // Türkiye sabit UTC+3
+  const fajrAngle=solarHourAngle(-18,lat,decl);
+  const sunriseAngle=solarHourAngle(-0.833,lat,decl);
+  const sunsetAngle=sunriseAngle;
+  const ishaAngle=solarHourAngle(-17,lat,decl);
+  const asrAltitude=Math.atan(1/(1+Math.tan(Math.abs(lat-decl))))*180/Math.PI; // Asr-ı evvel: fey-i zeval hariç gölge katsayısı 1
+  const asrAngle=solarHourAngle(asrAltitude,lat,decl);
+  const dateKey=year+"-"+String(monthIndex+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+  const dateObject=new Date(Date.UTC(year,monthIndex,day,12));
+  return {
+    date:dateKey,
+    Imsak:fajrAngle===null?"--:--":formatPrayerMinute(solarNoon-fajrAngle*4),
+    Gunes:sunriseAngle===null?"--:--":formatPrayerMinute(solarNoon-sunriseAngle*4-7), // güneş vakti düzeltmesi: -7 dk
+    Ogle:formatPrayerMinute(solarNoon+5), // öğle vakti düzeltmesi: +5 dk
+    Ikindi:asrAngle===null?"--:--":formatPrayerMinute(solarNoon+asrAngle*4+4), // Asr-ı evvel + 4 dk
+    Aksam:sunsetAngle===null?"--:--":formatPrayerMinute(solarNoon+sunsetAngle*4+7), // akşam vakti düzeltmesi: +7 dk
+    Yatsi:ishaAngle===null?"--:--":formatPrayerMinute(solarNoon+ishaAngle*4),
+    MiladiTarihUzun:new Intl.DateTimeFormat("tr-TR",{dateStyle:"long",timeZone:"UTC"}).format(dateObject)
+  };
+}
+function calculatePrayerRange(latitude,longitude){
+  const currentYear=Number(todayISOInTurkey().slice(0,4));const records=[];
+  for(let year=currentYear-1;year<=currentYear+1;year++){
+    const daysInYear=(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/86400000;
+    for(let offset=0;offset<daysInYear;offset++){
+      const date=new Date(Date.UTC(year,0,1+offset));
+      records.push(calculatePrayerRecord(year,date.getUTCMonth(),date.getUTCDate(),latitude,longitude));
+    }
+  }
+  return records;
+}
+async function loadPrayerTimes(){
+  if(!district.value){setTimeStatus("Önce il ve ilçe seçmelisin.",true);return}
+  const requestToken=++prayerLoadToken;
+  const chosen=districts.find(item=>String(item.IlceID)===String(district.value));
+  if(!chosen){setTimeStatus("Seçilen ilçe için koordinat bulunamadı. İlçeyi yeniden seç.",true);return}
+  const coords=currentPosition&&Number.isFinite(currentPosition.lat)&&Number.isFinite(currentPosition.lon)?currentPosition:{lat:chosen.lat,lon:chosen.lon};
+  setTimeStatus("Namaz vakitleri bu cihazda astronomik olarak hesaplanıyor...");
+  try{
+    const calculated=calculatePrayerRange(coords.lat,coords.lon);
+    if(requestToken!==prayerLoadToken||String(district.value)!==String(chosen.IlceID))return;
+    const today=findToday(calculated);
+    if(!today)throw new Error("Cihazın tarih bilgisi okunamadı; bugünün vakitleri hesaplanamadı.");
+    prayerRecords=calculated;
+    renderPrayerGrid(today);renderWeekly();
+    const cityName=province.options[province.selectedIndex]?.textContent||"";
+    const districtName=district.options[district.selectedIndex]?.textContent||"";
+    locationName=districtName+", "+cityName;
+    $("timesTitle").textContent=locationName;
+    $("timesDate").textContent=(today.MiladiTarihUzun||todayInTurkey())+" · yerel astronomik hesap";
+    $("ramadanImsak").textContent=today.Imsak||"--:--";
+    $("ramadanIftar").textContent=today.Aksam||"--:--";
+    setTimeStatus("Yaklaşık vakitler bu cihazda hesaplandı. Resmî Diyanet vakitleriyle birebir aynı olmayabilir; ibadet için yerel resmî takvimi de kontrol et.");
+    updateCountdown();
+    if(countdownTimer)clearInterval(countdownTimer);
+    countdownTimer=setInterval(updateCountdown,1000);
+    saveLocation();refreshSavedLocationLabel();renderCalendar();
+  }catch(error){
+    if(requestToken!==prayerLoadToken)return;
+    prayerRecords=[];renderPrayerGrid(null);renderWeekly();
+    if(countdownTimer)clearInterval(countdownTimer);countdownTimer=null;
+    $("nextName").textContent="Sıradaki namaz";$("remaining").textContent="--:--:--";
+    $("nextHint").textContent="Vakitler hesaplanamadı.";
+    setTimeStatus(error.message,true);
+  }
+}
+
+async function loadDistricts(preferredName=null,autoLoad=true){
+  const token=++districtLoadToken;
+  const cityId=String(province.value||"");
+  const cityName=province.options[province.selectedIndex]?.textContent||"";
+  district.disabled=true;district.innerHTML="";
+  addOption(district,"",cityId?"İlçeler yükleniyor...":"Önce il seç");
+  districts=[];
+  if(!cityId)return;
+  if(!geoRows.length){district.innerHTML="";addOption(district,"","İlçe listesi için internet gerekli");setStatus("İlçe koordinat listesi henüz indirilemedi. İnternet bağlantısını kontrol edip açık koordinat listesini yenile.",true);return}
+  const rows=geoRows.filter(row=>normalize(row.il)===normalize(cityName));
+  districts=rows.map(row=>({IlceID:districtId(row.il,row.ilce),IlceAdi:row.ilce,SehirAdi:row.il,lat:row.lat,lon:row.lon,bolge:row.bolge})).sort((a,b)=>a.IlceAdi.localeCompare(b.IlceAdi,"tr"));
+  if(token!==districtLoadToken||cityId!==String(province.value))return;
+  district.innerHTML="";addOption(district,"",districts.length?"İlçe seç":"İlçeler bulunamadı");
+  for(const item of districts)addOption(district,item.IlceID,item.IlceAdi);
+  district.disabled=districts.length===0;
+  let preferred="";
+  if(preferredName){const match=districts.find(item=>String(item.IlceID)===String(preferredName)||normalize(item.IlceAdi)===normalize(preferredName));if(match)preferred=match.IlceID}
+  if(!preferred){try{const saved=JSON.parse(safeGet("namazLocation")||"null");if(saved&&normalize(saved.cityName)===normalize(cityName)){const match=districts.find(item=>normalize(item.IlceAdi)===normalize(saved.districtName));if(match)preferred=match.IlceID}}catch{}}
+  if(preferred)district.value=preferred;
+  if(districts.length){setStatus(`${cities.length} il ve ${geoRows.length} ilçe koordinatı hazır · Open Admin Data CC BY 4.0.`);if(preferred&&autoLoad)await loadPrayerTimes()}
+  else setStatus("Seçilen il için ilçe kaydı bulunamadı.",true);
+}
+
+async function loadProvinces(force=false){
+  const token=++cityLoadToken;
+  province.disabled=true;province.innerHTML="";addOption(province,"","İller yükleniyor...");
+  setStatus("81 il ve ilçe koordinatları Open Admin Data kaynağından hazırlanıyor...");
+  let sourceInfo=null;
+  try{sourceInfo=await loadGeoRows(force)}
+  catch(error){geoRows=[];setStatus(error.message+" İl listesi yedek adlardan gösterilecek; ilçe seçimi için ilk indirme gerekir.",true)}
+  if(token!==cityLoadToken)return;
+  if(geoRows.length){
+    const unique=new Map();for(const row of geoRows)if(!unique.has(normalize(row.il)))unique.set(normalize(row.il),row.il);
+    cities=[...unique.values()].sort((a,b)=>a.localeCompare(b,"tr")).map(name=>({SehirAdi:name,SehirID:provinceId(name)}));
+  }else cities=CITY_FALLBACK.slice().sort((a,b)=>a.SehirAdi.localeCompare(b.SehirAdi,"tr"));
+  province.innerHTML="";addOption(province,"","İl seç");
+  cities.forEach(city=>addOption(province,city.SehirID,city.SehirAdi));
+  province.disabled=cities.length===0;
+  let saved=null;try{saved=JSON.parse(safeGet("namazLocation")||"null")}catch{}
+  const byName=saved?.cityName?cities.find(city=>normalize(city.SehirAdi)===normalize(saved.cityName)):null;
+  const preferred=byName?byName.SehirID:"";
+  const manisa=cities.find(city=>normalize(city.SehirAdi)==="MANISA");
+  province.value=preferred||(manisa?manisa.SehirID:"");
+  if(province.value)await loadDistricts(saved&&normalize(saved.cityName)===normalize(province.options[province.selectedIndex]?.textContent)?saved.districtName:null);
+  if(sourceInfo)setStatus(`${cities.length} il ve ${geoRows.length} ilçe koordinatı hazır${sourceInfo.cached?" · yerel önbellek":" · açık veri kaynağı"}.`);
+  refreshSavedLocationLabel();
+}
+
+province.addEventListener("change",()=>{
+  currentPosition=null;
+  prayerLoadToken++;
+  prayerRecords=[];
+  if(countdownTimer)clearInterval(countdownTimer);
+  renderPrayerGrid(null);
+  $("timesTitle").textContent="İlçe seçildiğinde vakitler burada görünür.";
+  $("timesDate").textContent="Tarih bekleniyor";
+  $("nextName").textContent="Sıradaki namaz";
+  $("remaining").textContent="--:--:--";
+  $("nextHint").textContent="Vakit bilgisi bekleniyor.";
+  loadDistricts();
+});
+district.addEventListener("change",()=>{currentPosition=null;const selected=districts.find(item=>String(item.IlceID)===String(district.value));if(selected)updateQibla({lat:selected.lat,lon:selected.lon,accuracy:0});if(district.value)loadPrayerTimes()});
+$("loadTimes").addEventListener("click",loadPrayerTimes);
+
+function findLocation(){return new Promise((resolve,reject)=>{
+  if(!window.isSecureContext){reject(new Error("Tarayıcı konum iznini yalnızca güvenli bağlantıda açar. Dosyayı HTTPS üzerinden yayınlanan adresinden veya localhost üzerinden aç."));return}
+  if(!navigator.geolocation){reject(new Error("Bu tarayıcı konum özelliğini desteklemiyor."));return}
+  navigator.geolocation.getCurrentPosition(pos=>resolve({lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:pos.coords.accuracy}),err=>reject(new Error(err.code===1?"Konum izni reddedildi. Adres çubuğundaki site izinlerinden Konum'u İzin ver olarak değiştir.":err.code===2?"Cihaz konumu belirleyemedi. Konum servislerini kontrol et.":"Konum isteği zaman aşımına uğradı. Yeniden dene.")),{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+})}
+async function locateUser(){
+  setStatus("Tarayıcıdan yeni konum izni isteniyor...");
+  try{
+    const pos=await findLocation();
+    currentPosition=pos;updateQibla(pos);
+    const nearest=nearestDistrict(pos);
+    if(!nearest)throw new Error("Konum alındı fakat ilçe koordinat listesi hazır değil. İnternet bağlantısını kontrol et.");
+    const city=cities.find(item=>normalize(item.SehirAdi)===normalize(nearest.il));
+    if(!city)throw new Error("Yakın il adı koordinat listesinde bulunamadı. İli ve ilçeyi elle seçebilirsin.");
+    province.value=city.SehirID;
+    await loadDistricts(nearest.ilce,false);
+    const found=districts.find(item=>normalize(item.IlceAdi)===normalize(nearest.ilce));
+    if(!found)throw new Error("En yakın ilçe listede eşleştirilemedi. İlçeni elle seçebilirsin.");
+    district.value=found.IlceID;
+    await loadPrayerTimes();
+    setStatus(`Konum en yakın ilçe merkeziyle eşleştirildi: ${found.IlceAdi}, ${city.SehirAdi} · yaklaşık ${nearest.distance.toFixed(1)} km. Vakit hesabında GPS koordinatın kullanılıyor.`);
+  }catch(error){setStatus(error.message,true);if($("qiblaStatus"))$("qiblaStatus").textContent=error.message}
+}
+$("locate").addEventListener("click",locateUser);
+$("qiblaLocate").addEventListener("click",locateUser);
+$("settingsLocate").addEventListener("click",async()=>{try{const p=await findLocation();currentPosition=p;updateQibla(p);setStatus("Konum izni çalışıyor.");updatePermissionLabel()}catch(e){setStatus(e.message,true);updatePermissionLabel()}});
+
+/* Kıble: büyük daire yön açısı coğrafi kuzeye göre hesaplanır. */
+function calculateQibla(lat,lon){const rad=x=>x*Math.PI/180;const phi1=rad(lat),phi2=rad(21.422487),dl=rad(39.826206-lon);const y=Math.sin(dl),x=Math.cos(phi1)*Math.tan(phi2)-Math.sin(phi1)*Math.cos(dl);return (Math.atan2(y,x)*180/Math.PI+360)%360}
+function updateQibla(pos){qiblaBearing=calculateQibla(pos.lat,pos.lon);$("qiblaAngle").textContent=qiblaBearing.toFixed(1)+"°";$("qiblaStatus").textContent="Kıble açısı kuzeyden saat yönünde ölçülür. GPS doğruluğu: yaklaşık "+Math.round(pos.accuracy||0)+" m.";rotateQiblaNeedle()}
+function rotateQiblaNeedle(){if(qiblaBearing===null)return;const relative=compassHeading===null?qiblaBearing:(qiblaBearing-compassHeading+360)%360;$("qiblaNeedle").style.transform=`rotate(${relative}deg)`}
+async function enableCompass(){try{if(typeof DeviceOrientationEvent==="undefined")throw new Error("Bu cihazda yön sensörü bulunmuyor. Kıble açısını derece olarak kullanabilirsin.");if(typeof DeviceOrientationEvent.requestPermission==="function"){const permission=await DeviceOrientationEvent.requestPermission();if(permission!=="granted")throw new Error("Pusula sensörü izni verilmedi.")}window.addEventListener("deviceorientationabsolute",handleOrientation,true);window.addEventListener("deviceorientation",handleOrientation,true);$("qiblaStatus").textContent="Pusula sensörü bekleniyor..."}catch(e){$("qiblaStatus").textContent=e.message}}
+function handleOrientation(e){let heading=null;if(typeof e.webkitCompassHeading==="number")heading=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==="number")heading=(360-e.alpha)%360;if(heading!==null){compassHeading=heading;rotateQiblaNeedle();$("qiblaStatus").textContent="Pusula etkin. Kıble yön oku telefon yönüne göre hareket eder."}}
+$("enableCompass").addEventListener("click",enableCompass);
+
+/* Ramazan sayacı */
+function hijriParts(date){const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{timeZone:"Europe/Istanbul",month:"numeric",day:"numeric",year:"numeric"});const o={};f.formatToParts(date).forEach(p=>o[p.type]=p.value);return o}
+function updateRamadan(){try{const current=hijriParts(new Date()),month=Number(current.month),day=Number(current.day);let count,text;if(month===9){count=day+". Gün";text="Ramazan ayındayız. Hayırlı Ramazanlar."}else{const start=new Date();start.setHours(12,0,0,0);let target=null;for(let i=1;i<=370;i++){const d=new Date(start);d.setDate(start.getDate()+i);const parts=hijriParts(d);if(Number(parts.month)===9&&Number(parts.day)===1){target=d;break}}if(target){count=String(Math.ceil((target-start)/86400000));text="Ramazan ayına yaklaşık kalan gün."}else{count="—";text="Takvim bilgisi alınamadı."}}$("ramadanCount").textContent=count;$("ramadanText").textContent=text;$("ramadanCountPage").textContent=count;$("ramadanTextPage").textContent=text}catch{$("ramadanCount").textContent="—";$("ramadanText").textContent="Tarayıcı Hicrî takvimi desteklemiyor.";$("ramadanCountPage").textContent="—";$("ramadanTextPage").textContent="Tarayıcı Hicrî takvimi desteklemiyor."}}
+
+/* Takvim: seçilen tarihin vakti yalnızca servis kaydında varsa gösterilir. */
+function renderCalendar(){const grid=$("calendarGrid");if(!grid)return;const first=new Date(calendarYear,calendarMonth,1),last=new Date(calendarYear,calendarMonth+1,0);$("calendarMonthLabel").textContent=new Intl.DateTimeFormat("tr-TR",{month:"long",year:"numeric"}).format(first);grid.innerHTML="";["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].forEach(d=>{const el=document.createElement("div");el.className="calendar-weekday";el.textContent=d;grid.appendChild(el)});const offset=(first.getDay()+6)%7;for(let i=0;i<offset;i++){const blank=document.createElement("div");grid.appendChild(blank)}const todayKey=todayISOInTurkey();for(let day=1;day<=last.getDate();day++){const date=new Date(calendarYear,calendarMonth,day),key=`${calendarYear}-${String(calendarMonth+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;const btn=document.createElement("button");btn.type="button";btn.className="calendar-day"+(key===todayKey?" today":"")+(key===selectedCalendarDate?" selected":"");const hijri=hijriParts(date);btn.innerHTML=`${day}<small>${hijri.day||""} H</small>`;btn.addEventListener("click",()=>showCalendarDay(key));grid.appendChild(btn)} }
+function showCalendarDay(key){selectedCalendarDate=key;renderCalendar();const record=prayerRecords.find(r=>recordDateISO(r)===key);const date=new Date(key+"T12:00:00");const label=new Intl.DateTimeFormat("tr-TR",{dateStyle:"full",timeZone:"Europe/Istanbul"}).format(date);if(!record){$("calendarDayInfo").innerHTML=`<h4>${escapeHtml(label)}</h4><p class="meaning">Bu tarih için henüz hesaplanmış vakit bulunamadı. Önce il ve ilçe seçerek yerel hesaplamayı başlat.</p>`;return}$("calendarDayInfo").innerHTML=`<h4>${escapeHtml(label)}</h4><div class="prayer-grid">${prayerList.map(([name,key])=>`<div class="prayer"><span>${name}</span><strong>${escapeHtml(record[key]||"--:--")}</strong></div>`).join("")}</div>`}
+$("calendarPrev").addEventListener("click",()=>{calendarMonth--;if(calendarMonth<0){calendarMonth=11;calendarYear--}renderCalendar()});
+$("calendarNext").addEventListener("click",()=>{calendarMonth++;if(calendarMonth>11){calendarMonth=0;calendarYear++}renderCalendar()});
+
+/* Tesbih sayacı */
+let tasbihCount=Math.max(0,Number(safeGet("tasbihCount")||0)||0),tasbihTarget=33;
+function renderTasbih(){$("tasbihCount").textContent=tasbihCount;$("tasbihProgress").textContent="Hedef: "+tasbihTarget+" · "+(tasbihCount%tasbihTarget)+" / "+tasbihTarget;safeSet("tasbihCount",String(tasbihCount))}
+$("tasbihPlus").addEventListener("click",()=>{tasbihCount++;renderTasbih()});
+$("tasbihReset").addEventListener("click",()=>{if(confirm("Tesbih sayacı sıfırlansın mı?")){tasbihCount=0;renderTasbih()}});
+$("tasbihTarget").addEventListener("click",()=>{tasbihTarget=tasbihTarget===33?99:tasbihTarget===99?100:33;$("tasbihTarget").textContent="Hedef: "+tasbihTarget;renderTasbih()});
+
+/* Yakındaki camiler: Bu sürüm doğrudan Overpass API sorgusu yapmaz.
+   Kullanıcı isterse yaklaşık konumla OpenStreetMap haritasını kendi sekmesinde açar. */
+async function findNearbyMosques(){
+  const searchButton=$("findMosques");
+  if(searchButton.disabled)return;
+  searchButton.disabled=true;
+  $("mosqueStatus").textContent="Konum izni bekleniyor...";
+  $("mosqueResults").innerHTML="";
+  try{
+    const pos=await findLocation();
+    currentPosition=pos;
+    const lat=Math.round(pos.lat*100)/100;
+    const lon=Math.round(pos.lon*100)/100;
+    const mapUrl=`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`;
+    $("mosqueStatus").textContent="Yaklaşık konum hazır. Haritayı açmak için aşağıdaki bağlantıya tıkla.";
+    $("mosqueResults").innerHTML=`<div class="mosque-item"><p>Harita yaklaşık konumunu gösterir. OpenStreetMap sayfasında çevrendeki cami işaretlerini inceleyebilirsin.</p><a href="${mapUrl}" target="_blank" rel="noopener noreferrer">OpenStreetMap'te haritayı aç ↗</a><p class="muted" style="font-size:12px">Harita bağlantısındaki konum yaklaşık olarak yuvarlanmıştır.</p></div>`;
+  }catch(error){
+    $("mosqueStatus").textContent=error.message;
+  }finally{
+    searchButton.disabled=false;
+  }
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char])}
+$("findMosques").addEventListener("click",findNearbyMosques);
+
+/* Menü ve sekme navigasyonu */
+function openPage(pageId){const page=$(pageId);if(!page)return;document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));page.classList.add("active");document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===pageId));document.querySelectorAll(".menu-option").forEach(t=>t.classList.toggle("active",t.dataset.page===pageId));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".tab,.menu-option").forEach(button=>button.addEventListener("click",()=>{
+  openPage(button.dataset.page);
+  menuOpen=false;$("menuOptions").hidden=true;$("menuToggle").setAttribute("aria-expanded","false");$("menuToggle").setAttribute("aria-label","Menüyü aç");
+}));
+$("menuToggle").addEventListener("click",()=>{
+  menuOpen=!menuOpen;
+  $("menuOptions").hidden=!menuOpen;
+  $("menuToggle").setAttribute("aria-expanded",String(menuOpen));
+  $("menuToggle").setAttribute("aria-label",menuOpen?"Menüyü kapat":"Menüyü aç");
+});
+
+/* Ayarlar, izin bilgisi ve önbellek */
+async function updatePermissionLabel(){const label=$("permissionLabel");if(!label)return;if(!window.isSecureContext){label.textContent="HTTPS gerekli";return}if(!navigator.permissions?.query){label.textContent="Tarayıcıdan kontrol edilecek";return}try{const status=await navigator.permissions.query({name:"geolocation"});label.textContent=status.state==="granted"?"İzin verildi":status.state==="denied"?"Engellendi":"İzin bekleniyor";status.onchange=()=>updatePermissionLabel()}catch{label.textContent="İzin durumu bilinmiyor"}}
+$("showSeconds").addEventListener("change",e=>{showSeconds=e.target.checked;updateCountdown()});
+$("retryData").addEventListener("click",async()=>{$("settingsStatus").textContent="Open Admin Data koordinat kaynağı deneniyor...";try{await loadProvinces(true);$("settingsStatus").textContent=geoRows.length?`${cities.length} il ve ${geoRows.length} ilçe koordinatı hazır.`:"Koordinat kaynağına ulaşılamadı."}catch(e){$("settingsStatus").textContent=e.message}});
+$("clearAppCache").addEventListener("click",()=>{if(!confirm("İl/ilçe koordinat listesi önbelleği silinsin mi? Seçtiğin konum korunur."))return;try{for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key===GEO_DATA_CACHE_KEY||key==="namazCitiesCache"||key.startsWith("namazDistrictCache_")||key.startsWith("namazPrayerCache_")||key.startsWith("mosqueResults_"))localStorage.removeItem(key)}}catch{};$("settingsStatus").textContent="İl/ilçe koordinat listesi önbelleği temizlendi. Listeyi yeniden indirebilirsin."});
+
+/* Tema: cuma günleri otomatik özel görünüm */
+function applyTheme(value){
+ const friday=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Istanbul",weekday:"long"}).format(new Date())==="Friday";
+ document.documentElement.dataset.theme=friday?"friday":(value==='light'?'light':'dark');
+ document.querySelector('meta[name="theme-color"]').content=friday?'#263b63':(value==='light'?'#f7f3e8':'#092e27');
+}
+const themeSelect=$("themeSelect");themeSelect.value=safeGet("namazTheme")==="light"?"light":"dark";applyTheme(themeSelect.value);
+themeSelect.addEventListener("change",()=>{applyTheme(themeSelect.value);safeSet("namazTheme",themeSelect.value)});
+setInterval(()=>applyTheme(themeSelect.value),60000);
+// Önceki sürümün yalnızca bu projeye ait bildirim servis çalışanını kaldır.
+try{if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(reg=>{if(reg.active?.scriptURL.includes("namaz-bildirim-sw.js")||reg.waiting?.scriptURL.includes("namaz-bildirim-sw.js"))reg.unregister()}));}catch{}
+try{localStorage.removeItem("namazNotifications")}catch{}
+
+/* Haftalık vakit tablosu: loadPrayerTimes tarafından doldurulan aynı hesap kayıtlarını kullanır. */
+function renderWeekly(){const body=$("weeklyRows");if(!body)return;if(!prayerRecords.length){body.innerHTML='<tr><td colspan="7">Önce il ve ilçe seçerek vakitleri yükle.</td></tr>';return}const today=todayISOInTurkey();const rows=prayerRecords.filter(r=>r.date>=today).slice(0,7);body.innerHTML=rows.map(r=>`<tr><td>${escapeHtml(r.date)}</td><td>${r.Imsak}</td><td>${r.Gunes}</td><td>${r.Ogle}</td><td>${r.Ikindi}</td><td>${r.Aksam}</td><td>${r.Yatsi}</td></tr>`).join('');$("weeklyStatus").textContent=locationName?locationName+" · yaklaşık hesap":"Seçilen konum · yaklaşık hesap"}
+/* Namaz takip verileri yalnızca bu tarayıcının yerel depolamasında tutulur. */
+const trackerNames=[["imsak","Sabah"],["ogle","Öğle"],["ikindi","İkindi"],["aksam","Akşam"],["yatsi","Yatsı"]];
+function trackerKey(){return "namazTracker:"+todayISOInTurkey()}
+function renderTracker(){const host=$("prayerTracker");if(!host)return;let saved={};try{saved=JSON.parse(localStorage.getItem(trackerKey())||"{}")}catch{}host.innerHTML=trackerNames.map(([key,name])=>`<label class="tracker-item"><input type="checkbox" data-tracker="${key}" ${saved[key]?"checked":""}><span>${name}</span></label>`).join('');host.querySelectorAll('[data-tracker]').forEach(input=>input.addEventListener('change',saveTracker));updateTrackerProgress()}
+function saveTracker(){const data={};document.querySelectorAll('[data-tracker]').forEach(input=>data[input.dataset.tracker]=input.checked);try{localStorage.setItem(trackerKey(),JSON.stringify(data))}catch{}updateTrackerProgress()}
+function updateTrackerProgress(){const checked=document.querySelectorAll('[data-tracker]:checked').length;$("trackerProgress").textContent=`Bugün ${checked}/5 vakit işaretlendi.`}
+$("trackerReset").addEventListener('click',()=>{try{localStorage.removeItem(trackerKey())}catch{}renderTracker()});
+function updateThreeMonths(){try{const now=new Date();const hijri=new Intl.DateTimeFormat('tr-TR-u-ca-islamic', {timeZone:'Europe/Istanbul',day:'numeric',month:'long',year:'numeric'}).format(now);const month=new Intl.DateTimeFormat('en-US-u-ca-islamic',{timeZone:'Europe/Istanbul',month:'long'}).format(now);$("hijriMonthNow").textContent="Bugünün Hicrî tarihi: "+hijri;const names={Rajab:"Recep ayındayız. Ramazan'a hazırlık için güzel alışkanlıklar oluşturabilirsin.",Shaʻban:"Şaban ayındayız. Ramazan'a hazırlık ve iyilikleri artırma zamanı.","Jumada II":"Recep ayına yaklaşırken üç aylar hakkında bilgi edinebilirsin.",Ramadan:"Ramazan ayındayız. Oruç, dua, Kur'an ve yardımlaşmaya zaman ayır.","Dhuʻl-Qiʻdah":"Zilkade ayındayız. Üç aylar dönemi bu yıl için tamamlandı.","Dhuʻl-Hijjah":"Zilhicce ayındayız. Kurban Bayramı ve hac günleri bu ay içindedir."};$("hijriMonthMessage").textContent=names[month]||"Hicrî takvimi takip ederek Recep, Şaban ve Ramazan aylarına hazırlanabilirsin."}catch{$("hijriMonthNow").textContent="Hicrî takvim";$ ("hijriMonthMessage").textContent="Bu tarayıcı Hicrî takvimi desteklemiyor."}}
+
+/* Başlangıç */
+$("headerDate").textContent=new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",dateStyle:"full"}).format(new Date());
+calendarYear=Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric"}).format(new Date()));calendarMonth=Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",month:"numeric"}).format(new Date()))-1;
+safeRemove("namazPrayerCacheV2");
+safeRemove("namazGeoDirectoryV1");
+for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&(/^(namazPrayerCache|namazDistrictCache|namazCitiesCache)/).test(key))safeRemove(key)}
+renderTasbih();renderTracker();updateThreeMonths();updateRamadan();renderCalendar();renderWeekly();refreshSavedLocationLabel();updatePermissionLabel();loadProvinces();
+</script>
+</body>
+</html>
