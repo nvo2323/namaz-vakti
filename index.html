@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#092e27">
-<title>Namaz Vakti Okul 5.1 | Namaz, Kıble ve İbadet Rehberi</title>
+<title>Namaz Vakti Gen | Namaz, Kıble ve İbadet Rehberi</title>
 <meta name="description" content="Namaz vakitlerini yaklaşık astronomik hesapla görüntüle, kıble yönünü bul, duaları ve ibadet bilgilerini keşfet.">
 <style>
 :root{
@@ -546,7 +546,17 @@ html[data-theme="light"] .btn.danger{color:white}
         <button class="btn danger" id="clearAppCache" style="margin-left:5px">Liste Önbelleğini Temizle</button>
         <div class="status" id="settingsStatus">Open Admin Data koordinat listesi henüz kontrol edilmedi.</div>
         <hr>
-        <p class="muted">Namaz Vakti Okul · Sürüm 5.1 · Üç aylar, cuma teması ve ibadet takip araçları</p>
+        <h3>☁️ Supabase hesap bağlantısı</h3>
+        <p class="muted">İsteğe bağlı hesap oluşturabilir veya giriş yapabilirsin. Yalnızca Supabase'in herkese açık Publishable Key anahtarını kullan. Secret veya service_role anahtarı buraya yazılmaz.</p>
+        <div class="field"><label for="supabasePublishableKey">Supabase Publishable Key</label><input id="supabasePublishableKey" type="password" autocomplete="off" placeholder="sb_publishable_..." spellcheck="false"></div>
+        <button class="btn secondary" id="supabaseConnect" type="button">Bağlantıyı kur</button>
+        <div class="field"><label for="accountEmail">E-posta</label><input id="accountEmail" type="email" autocomplete="email" placeholder="E-posta adresin"></div>
+        <div class="field"><label for="accountPassword">Şifre</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="En az 6 karakter"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="accountSignUp" type="button">Hesap oluştur</button><button class="btn secondary" id="accountSignIn" type="button">Giriş yap</button><button class="btn danger" id="accountSignOut" type="button" hidden>Çıkış yap</button></div>
+        <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
+        <p class="muted" id="accountSessionLabel">Oturum açılmadı.</p>
+        <hr>
+        <p class="muted">Namaz Vakti Gen · Sürüm 6.0 · Üç aylar, cuma teması ve ibadet takip araçları</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -556,13 +566,13 @@ html[data-theme="light"] .btn.danger{color:white}
             <p><b>Veri kümesinin üst kaynakları:</b> Open Admin Data Türkiye için kaynak olarak <a href="https://data.humdata.org/dataset/cod-ab-tur" target="_blank" rel="noopener noreferrer">OCHA COD-AB (HDX)</a> ve <a href="https://github.com/isubas/iller_ve_ilceler" target="_blank" rel="noopener noreferrer">isubas/iller_ve_ilceler</a> kaynaklarını listeler. Open Admin Data, kendi yayımladığı birleştirilmiş Türkiye veri kümesi için CC BY 4.0 lisansını ilan eder. Bu uygulama, yalnızca Open Admin Data'nın yayımladığı bu veri kümesini kullanır; üst kaynakların ayrı materyallerini bağımsız olarak kopyalamaz. Kaynak zinciri ve lisans bilgileri için <a href="https://openadmindata.org/about/" target="_blank" rel="noopener noreferrer">Open Admin Data kaynak açıklaması</a> ve <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">veri kümesi deposu</a> esas alınır.</p>
             <p><b>CC BY 4.0 atıf koşulları:</b> Veri yeniden kullanılırken kaynak, lisans bağlantısı ve değişiklik yapıldıysa bunun açıklanması gerekir. Bu uygulama, veri alanlarını il/ilçe seçimine uygun biçime dönüştürür ve yaklaşık merkez koordinatlarını kullanır. Lisans, uygun atıf koşuluyla paylaşma ve uyarlamaya izin verir. Tam metin: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Bu lisans yalnızca Open Admin Data tarafından bu veri kümesi için ilan edilen kapsamda uygulanır; başka üçüncü taraf materyallerin lisanslarını değiştirmez.</p>
             <p><b>OpenStreetMap ve yakındaki camiler:</b> Cami bölümü doğrudan Overpass API sorgusu göndermez. Kullanıcı konum iznini verdikten sonra yaklaşık koordinatla bir <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> harita bağlantısı oluşturulur; koordinat yalnızca kullanıcı bağlantıyı açtığında OpenStreetMap'e iletilir. OpenStreetMap harita verileri <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a> koşullarına tabidir. Harita alanında © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> atfı gösterilir. OSM'nin ODbL lisansı, Open Admin Data koordinat veri kümesinin CC BY 4.0 lisansından ayrı bir lisans katmanıdır.</p>
-            <p><b>Uygulamaya ait özgün içerikler:</b> Namaz Vakti Okul'un kendine ait özgün HTML/CSS/JavaScript kodu, arayüz düzeni, görsel kimliği ve özgün metinleri proje sahibinin hakları kapsamındadır. Bu hak bildirimi Open Admin Data veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf materyallerini kapsamaz.</p>
+            <p><b>Uygulamaya ait özgün içerikler:</b> Namaz Vakti Gen'in kendine ait özgün HTML/CSS/JavaScript kodu, arayüz düzeni, görsel kimliği ve özgün metinleri proje sahibinin hakları kapsamındadır. Bu hak bildirimi Open Admin Data veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf materyallerini kapsamaz.</p>
           </div>
         </div>
         <div class="policy-note">
           <h3>Gizlilik açıklaması</h3>
           <div class="credits">
-            <p>Üyelik, reklam ve uygulama içi analiz aracı kullanılmaz. Seçilen il/ilçe, indirilen koordinat listesi ve tesbih sayacı tarayıcının yerel depolamasında saklanabilir. Namaz vakitleri cihazda hesaplandığı için namaz vakti API'sine konum veya ilçe isteği gönderilmez.</p>
+            <p>İsteğe bağlı Supabase e-posta üyeliği kullanılabilir; reklam ve uygulama içi analiz aracı kullanılmaz. Üyelik açmadan da site kullanılabilir. Seçilen il/ilçe, indirilen koordinat listesi, tesbih sayacı ve günlük takip işaretleri bu tarayıcının yerel depolamasında saklanabilir. Bu sürüm günlük takip kayıtlarını Supabase hesabına yüklemez. Namaz vakitleri cihazda hesaplandığı için namaz vakti API'sine konum veya ilçe isteği gönderilmez.</p>
             <p>İl/ilçe koordinat listesi ilk olarak Open Admin Data'nın CORS destekli JSON API'sinden indirilir; API kullanılamazsa aynı veri kümesinin GitHub Raw üzerindeki CSV kopyası yedek olarak denenir. Bu hizmetlerin sağlayıcıları ve altyapı/CDN katmanları bağlantı sırasında IP adresi, istek zamanı ve tarayıcıya ilişkin olağan teknik verileri görebilir. Veri daha sonra bu tarayıcıda yerel önbellekten kullanılabilir. Kaynaklar: <a href="https://openadmindata.org/api/" target="_blank" rel="noopener noreferrer">Open Admin Data API belgeleri</a> ve <a href="https://github.com/open-admin-data/turkey-administrative-divisions/blob/main/data/all-flat.csv" target="_blank" rel="noopener noreferrer">yedek CSV dosyası</a>.</p>
             <p>“Konumumu Bul” seçildiğinde tarayıcı yeni GPS ölçümü ister. Koordinatlar kıble ve yaklaşık namaz vakti hesabı için bu cihazda işlenir; ters coğrafi kodlama servisine gönderilmez ve uygulamanın kendi sunucusuna yüklenmez.</p>
             <p>“Yakınımdaki Camileri Haritada Gör” düğmesi konumu bu cihazda alır ve iki ondalık basamağa yuvarlayarak bir OpenStreetMap bağlantısı hazırlar. Koordinat, yalnızca ekranda oluşan harita bağlantısını sen açtığında OpenStreetMap sitesine gider. OSM sayfasını açtığında OpenStreetMap sağlayıcısı IP adresi, tarayıcı ve istek zamanı gibi olağan bağlantı verilerini kendi sistemlerinde işleyebilir. Bu uygulama doğrudan Overpass API sorgusu göndermez ve cami sonuçlarını kendi önbelleğine kaydetmez.</p>
@@ -586,8 +596,9 @@ html[data-theme="light"] .btn.danger{color:white}
 
 </main>
 
-<footer>© 2026 Namaz Vakti Okul · Sürüm 5.1 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti Gen · Sürüm 6.0 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 
@@ -1052,6 +1063,54 @@ function saveTracker(){const data={};document.querySelectorAll('[data-tracker]')
 function updateTrackerProgress(){const checked=document.querySelectorAll('[data-tracker]:checked').length;$("trackerProgress").textContent=`Bugün ${checked}/5 vakit işaretlendi.`}
 $("trackerReset").addEventListener('click',()=>{try{localStorage.removeItem(trackerKey())}catch{}renderTracker()});
 function updateThreeMonths(){try{const now=new Date();const hijri=new Intl.DateTimeFormat('tr-TR-u-ca-islamic', {timeZone:'Europe/Istanbul',day:'numeric',month:'long',year:'numeric'}).format(now);const month=new Intl.DateTimeFormat('en-US-u-ca-islamic',{timeZone:'Europe/Istanbul',month:'long'}).format(now);$("hijriMonthNow").textContent="Bugünün Hicrî tarihi: "+hijri;const names={Rajab:"Recep ayındayız. Ramazan'a hazırlık için güzel alışkanlıklar oluşturabilirsin.",Shaʻban:"Şaban ayındayız. Ramazan'a hazırlık ve iyilikleri artırma zamanı.","Jumada II":"Recep ayına yaklaşırken üç aylar hakkında bilgi edinebilirsin.",Ramadan:"Ramazan ayındayız. Oruç, dua, Kur'an ve yardımlaşmaya zaman ayır.","Dhuʻl-Qiʻdah":"Zilkade ayındayız. Üç aylar dönemi bu yıl için tamamlandı.","Dhuʻl-Hijjah":"Zilhicce ayındayız. Kurban Bayramı ve hac günleri bu ay içindedir."};$("hijriMonthMessage").textContent=names[month]||"Hicrî takvimi takip ederek Recep, Şaban ve Ramazan aylarına hazırlanabilirsin."}catch{$("hijriMonthNow").textContent="Hicrî takvim";$ ("hijriMonthMessage").textContent="Bu tarayıcı Hicrî takvimi desteklemiyor."}}
+
+/* Supabase Auth: yalnızca e-posta üyeliği ve oturum. İbadet kayıtları bu sürümde buluta aktarılmaz. */
+const SUPABASE_URL = "https://gdwzsrvwsbydhjtpsuha.supabase.co";
+const SUPABASE_PUBLIC_KEY_STORAGE = "namazVaktiGenSupabasePublishableKey";
+let supabaseClient = null;
+function setSupabaseStatus(message, error=false){const el=$("supabaseStatus");if(el){el.textContent=message;el.classList.toggle("error",error)}}
+function updateAccountUI(user=null){
+  const signedIn=!!user;
+  $("accountSessionLabel").textContent=signedIn?"Oturum açık: "+(user.email||"e-posta hesabı"):"Oturum açılmadı.";
+  $("accountSignOut").hidden=!signedIn;
+  $("accountSignIn").disabled=signedIn;
+  $("accountSignUp").disabled=signedIn;
+}
+async function connectSupabase(){
+  const key=$("supabasePublishableKey").value.trim();
+  if(!key){setSupabaseStatus("Publishable Key alanını doldur. Secret veya service_role anahtarı kullanma.",true);return false}
+  if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)){setSupabaseStatus("Anahtar biçimi geçerli görünmüyor. sb_publishable_ ile başlayan Publishable Key değerini kullan.",true);return false}
+  if(!window.supabase?.createClient){setSupabaseStatus("Supabase kütüphanesi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.",true);return false}
+  try{
+    supabaseClient=window.supabase.createClient(SUPABASE_URL,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    localStorage.setItem(SUPABASE_PUBLIC_KEY_STORAGE,key);
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error)throw error;
+    updateAccountUI(data.session?.user||null);
+    supabaseClient.auth.onAuthStateChange((_event,session)=>updateAccountUI(session?.user||null));
+    setSupabaseStatus("Supabase bağlantısı kuruldu. Hesap oluşturabilir veya giriş yapabilirsin.");
+    return true;
+  }catch(error){supabaseClient=null;setSupabaseStatus("Bağlantı kurulamadı: "+(error.message||"Bilinmeyen hata"),true);return false}
+}
+$("supabasePublishableKey").value=safeGet(SUPABASE_PUBLIC_KEY_STORAGE)||"";
+$("supabaseConnect").addEventListener("click",connectSupabase);
+$("accountSignUp").addEventListener("click",async()=>{
+  if(!supabaseClient&&!await connectSupabase())return;
+  const email=$("accountEmail").value.trim(),password=$("accountPassword").value;
+  if(!email||password.length<6){setSupabaseStatus("E-posta adresini gir ve en az 6 karakterli bir şifre belirle.",true);return}
+  try{const {data,error}=await supabaseClient.auth.signUp({email,password});if(error)throw error;setSupabaseStatus(data.session?"Hesap oluşturuldu ve oturum açıldı.":"Kayıt isteği gönderildi. E-posta doğrulaması açıksa gelen kutunu kontrol et.");updateAccountUI(data.session?.user||null)}catch(error){setSupabaseStatus("Hesap oluşturulamadı: "+(error.message||"Bilinmeyen hata"),true)}
+});
+$("accountSignIn").addEventListener("click",async()=>{
+  if(!supabaseClient&&!await connectSupabase())return;
+  const email=$("accountEmail").value.trim(),password=$("accountPassword").value;
+  if(!email||!password){setSupabaseStatus("E-posta ve şifre alanlarını doldur.",true);return}
+  try{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;updateAccountUI(data.user);setSupabaseStatus("Giriş başarılı.")}catch(error){setSupabaseStatus("Giriş yapılamadı: "+(error.message||"Bilinmeyen hata"),true)}
+});
+$("accountSignOut").addEventListener("click",async()=>{
+  if(!supabaseClient)return;
+  try{const {error}=await supabaseClient.auth.signOut();if(error)throw error;updateAccountUI(null);setSupabaseStatus("Oturum kapatıldı.")}catch(error){setSupabaseStatus("Çıkış yapılamadı: "+(error.message||"Bilinmeyen hata"),true)}
+});
+if(safeGet(SUPABASE_PUBLIC_KEY_STORAGE)){connectSupabase()}
 
 /* Başlangıç */
 $("headerDate").textContent=new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",dateStyle:"full"}).format(new Date());
