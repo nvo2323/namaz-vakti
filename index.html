@@ -206,7 +206,8 @@ html[data-theme="light"] .btn.danger{color:white}
 .league-table th{font-size:.86rem;color:var(--muted);font-weight:700}
 .league-table td:first-child,.league-table th:first-child{text-align:center;width:64px}
 .league-person{display:flex;align-items:center;gap:9px;min-width:0}
-.league-person-name{font-weight:700;overflow-wrap:anywhere}
+.league-person-name{font-weight:700;overflow-wrap:anywhere;color:#fff}
+.league-table td{color:#fff}
 .league-rank-unknown,.league-count-unknown{color:var(--muted);font-style:italic}
 .league-note{font-size:.88rem;color:var(--muted);line-height:1.55}
 .league-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
@@ -585,14 +586,12 @@ html[data-theme="light"] .btn.danger{color:white}
         <div class="status" id="settingsStatus">Open Admin Data koordinat listesi henüz kontrol edilmedi.</div>
         <hr>
         <h3>☁️ Supabase hesap bağlantısı</h3>
-        <p class="muted">İsteğe bağlı hesap oluşturabilir veya giriş yapabilirsin. Yalnızca Supabase'in herkese açık Publishable Key anahtarını kullan. Secret veya service_role anahtarı buraya yazılmaz.</p>
-        <div class="field"><label for="supabasePublishableKey">Supabase Publishable Key</label><input id="supabasePublishableKey" type="password" autocomplete="off" placeholder="sb_publishable_..." spellcheck="false"></div>
-        <button class="btn secondary" id="supabaseConnect" type="button">Bağlantıyı kur</button>
+        <p class="muted">Supabase bağlantısı otomatik kurulur. Hesabını bir kez açıp giriş yaptıktan sonra bu tarayıcıda oturumun korunur. Secret veya service_role anahtarı kullanılmaz.</p>
         <div class="field"><label for="accountEmail">E-posta</label><input id="accountEmail" type="email" autocomplete="email" placeholder="E-posta adresin"></div>
         <div class="field"><label for="accountPassword">Şifre</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="En az 6 karakter"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="accountSignUp" type="button">Hesap oluştur</button><button class="btn secondary" id="accountSignIn" type="button">Giriş yap</button><button class="btn danger" id="accountSignOut" type="button" hidden>Çıkış yap</button></div>
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
-        <p class="muted" id="accountSessionLabel">Oturum açılmadı.</p>
+        <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
         <p class="muted">Namaz Vakti Gen · Sürüm 6.0 · Üç aylar, cuma teması ve ibadet takip araçları</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
@@ -1148,24 +1147,23 @@ function updateThreeMonths(){try{const now=new Date();const hijri=new Intl.DateT
 
 /* Supabase Auth ve kullanıcıya özel profil / nafile kayıt senkronizasyonu. */
 const SUPABASE_URL = "https://gdwzsrvwsbydhjtpsuha.supabase.co";
-const SUPABASE_PUBLIC_KEY_STORAGE = "namazVaktiGenSupabasePublishableKey";
+const SUPABASE_PUBLIC_KEY = "sb_publishable_xVjsaV5LP1nlq0zo6lBeZg_LlWDBTzr";
 let supabaseClient = null;
 function setSupabaseStatus(message, error=false){const el=$("supabaseStatus");if(el){el.textContent=message;el.classList.toggle("error",error)}}
 function updateAccountUI(user=null){
   const signedIn=!!user;
-  $("accountSessionLabel").textContent=signedIn?"Oturum açık: "+(user.email||"e-posta hesabı"):"Oturum açılmadı.";
+  $("accountSessionLabel").textContent=signedIn?"Oturum açık: "+(user.email||"e-posta hesabı"):"Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.";
   $("accountSignOut").hidden=!signedIn;
   $("accountSignIn").disabled=signedIn;
   $("accountSignUp").disabled=signedIn;
 }
 async function connectSupabase(){
-  const key=$("supabasePublishableKey").value.trim();
-  if(!key){setSupabaseStatus("Publishable Key alanını doldur. Secret veya service_role anahtarı kullanma.",true);return false}
-  if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)){setSupabaseStatus("Anahtar biçimi geçerli görünmüyor. sb_publishable_ ile başlayan Publishable Key değerini kullan.",true);return false}
+  if(supabaseClient)return true;
+  const key=SUPABASE_PUBLIC_KEY;
+  if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)){setSupabaseStatus("Uygulamanın genel Publishable Key ayarı geçersiz.",true);return false}
   if(!window.supabase?.createClient){setSupabaseStatus("Supabase kütüphanesi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.",true);return false}
   try{
     supabaseClient=window.supabase.createClient(SUPABASE_URL,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    localStorage.setItem(SUPABASE_PUBLIC_KEY_STORAGE,key);
     const {data,error}=await supabaseClient.auth.getSession();
     if(error)throw error;
     updateAccountUI(data.session?.user||null);
@@ -1175,8 +1173,7 @@ async function connectSupabase(){
     return true;
   }catch(error){supabaseClient=null;setSupabaseStatus("Bağlantı kurulamadı: "+(error.message||"Bilinmeyen hata"),true);return false}
 }
-$("supabasePublishableKey").value=safeGet(SUPABASE_PUBLIC_KEY_STORAGE)||"";
-$("supabaseConnect").addEventListener("click",connectSupabase);
+// Supabase bağlantısı her ziyaretçide otomatik kurulur; oturum varsa geri yüklenir.
 
 function setNaflStatus(message,error=false){const el=$("naflStatus");if(el){el.textContent=message;el.classList.toggle("error",error)}}
 function localToday(){return todayISOInTurkey()}
@@ -1231,7 +1228,7 @@ $("accountSignOut").addEventListener("click",async()=>{
   if(!supabaseClient)return;
   try{const {error}=await supabaseClient.auth.signOut();if(error)throw error;updateAccountUI(null);leagueOptedIn=false;setNaflStatus("Kayıtları görmek için giriş yap.");$("naflRecords").textContent="";setLeagueStatus("Oturum kapatıldı. Lige katılmak için giriş yap.");setSupabaseStatus("Oturum kapatıldı.")}catch(error){setSupabaseStatus("Çıkış yapılamadı: "+(error.message||"Bilinmeyen hata"),true)}
 });
-if(safeGet(SUPABASE_PUBLIC_KEY_STORAGE)){connectSupabase()}
+connectSupabase();
 
 
 /* Kur'an harfleri: temel tanıma ve alıştırma */
