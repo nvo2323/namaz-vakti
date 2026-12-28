@@ -5,8 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#092e27">
-<title>Namaz Vakti Gen | Namaz, Kıble ve İbadet Rehberi</title>
-<meta name="description" content="Namaz vakitlerini yaklaşık astronomik hesapla görüntüle, kıble yönünü bul, duaları ve ibadet bilgilerini keşfet.">
+<meta name="application-name" content="Namaz Vakti Okul">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Namaz Vakti Okul">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Namaz Vakti Okul | İbadet ve Eğitim Uygulaması</title>
+<meta name="description" content="Namaz vakitleri, ibadet takibi, Kur’an öğrenme ve 5-8. sınıflar için Din Kültürü yazılı hazırlık uygulaması.">
 <style>
 :root{
   --bg:#071e1a;--panel:#10352d;--panel2:#164338;
@@ -238,6 +245,134 @@ html[data-theme="light"] .memory-card{background:linear-gradient(145deg,#e5f1e7,
 html[data-theme="light"] .memory-answer{color:#18352b}
 @media(max-width:560px){.feature-grid{grid-template-columns:1fr 1fr}.memory-card{padding:16px}}
 
+
+/* 8.0 — Uygulama arayüzü ve görsel iyileştirmeler */
+:root{scroll-behavior:smooth}
+body{background-attachment:fixed}
+.panel,.hero,.feature-tile,.article,.menu-options{box-shadow:0 12px 34px #00000018;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.panel{border:1px solid color-mix(in srgb,var(--line) 82%,transparent)}
+.panel:hover,.feature-tile:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 16px 38px #00000024}
+.hero{box-shadow:0 22px 60px #00000024}
+.btn,.menu-option,.tab{transition:transform .18s ease,filter .18s ease,background .18s ease}
+.btn:hover,.menu-option:hover,.tab:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active,.menu-option:active,.tab:active{transform:scale(.98)}
+.page.active{animation:pageReveal .34s ease both}
+@keyframes pageReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.progress-fill{transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.app-promo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.app-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#ffffff0b;color:var(--gold);font-size:12px;font-weight:700}
+.exam-hero{background:radial-gradient(circle at 90% 10%,#d9b86a33,transparent 34%),linear-gradient(130deg,var(--panel2),var(--panel));border:1px solid var(--gold);border-radius:20px;padding:22px;margin-bottom:18px}
+.exam-class-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.exam-class{min-height:108px;border:1px solid var(--line);border-radius:17px;background:var(--panel2);color:var(--text);font-weight:800;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.exam-class small{font-size:11px;color:var(--muted);font-weight:500}
+.exam-class.selected{border:2px solid var(--gold);background:linear-gradient(145deg,var(--green),var(--panel2));box-shadow:0 0 0 4px #d8b76a22}
+.exam-question-card{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--panel2);margin:16px 0}
+.exam-option{display:block;width:100%;text-align:left;margin:9px 0;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);font-weight:600;white-space:normal}
+.exam-option:disabled{opacity:1;cursor:default}
+.exam-option.correct{border-color:#4fc58b;background:#176345}
+.exam-option.wrong{border-color:#e28b7d;background:#713d36}
+.exam-progress{height:10px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:12px 0}
+.exam-progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .3s ease}
+.exam-result{padding:22px;border-radius:18px;border:1px solid var(--gold);background:var(--panel2);text-align:center;margin-top:18px}
+.exam-result .score{font-size:clamp(34px,8vw,56px);font-weight:900;color:var(--gold)}
+.exam-feedback{min-height:28px;color:var(--gold);font-weight:700;margin-top:10px}
+.install-button{border:1px solid var(--gold);background:linear-gradient(135deg,#d6b66b,#9b7838);color:#172a20;font-weight:800;border-radius:12px;padding:11px 16px}
+@media(max-width:620px){.exam-class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-class{min-height:92px}.exam-question-card{padding:16px}.app-promo{align-items:stretch}.install-button{width:100%}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+
+/* 9.0 — Görsel yenileme: mevcut işlevlere ve verilere dokunmadan daha rafine arayüz. */
+:root{
+  --bg:#061a16;--panel:#10372e;--panel2:#17483a;
+  --green:#23785a;--gold:#f0d28a;--text:#f7f6ef;
+  --muted:#c0d2c8;--line:#386655;
+  --surface-shadow:0 18px 48px rgba(0,0,0,.22);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(54,133,99,.20),transparent 34%),
+    radial-gradient(ellipse at 92% 8%,rgba(216,184,111,.10),transparent 28%),
+    linear-gradient(145deg,#061a16 0%,#0a2b23 52%,#071e19 100%);
+  background-attachment:fixed;
+  letter-spacing:.08px;
+}
+header{
+  background:rgba(5,25,21,.86);
+  border-bottom-color:rgba(159,199,174,.20);
+  box-shadow:0 8px 30px rgba(0,0,0,.13);
+}
+.logo{
+  background:linear-gradient(145deg,rgba(240,210,138,.15),rgba(35,120,90,.18));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.18);
+}
+.hero,.exam-hero{
+  border:1px solid rgba(240,210,138,.30);
+  background:linear-gradient(120deg,rgba(30,94,69,.96),rgba(10,48,38,.96) 60%,rgba(23,67,51,.96));
+  box-shadow:var(--surface-shadow),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.hero:after{color:rgba(240,210,138,.09);text-shadow:0 8px 35px rgba(0,0,0,.12)}
+.panel,.article,.feature-tile,.exam-question-card{
+  background:linear-gradient(145deg,rgba(19,61,49,.97),rgba(10,42,34,.97));
+  border-color:rgba(142,190,159,.25);
+  box-shadow:0 12px 32px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.panel,.article,.feature-tile,.prayer,.countdown,.exam-class,.exam-option{
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.panel:hover,.article:hover,.feature-tile:hover{border-color:rgba(240,210,138,.42)}
+.btn{
+  background:linear-gradient(135deg,#2b8a65,#1b654d);
+  border-color:rgba(190,225,196,.35);
+  box-shadow:0 6px 16px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+.btn:hover{filter:brightness(1.10);transform:translateY(-1px);box-shadow:0 9px 22px rgba(0,0,0,.22)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn.gold{background:linear-gradient(135deg,#f2d99a,#d6b568);color:#183328}
+.menu-options{background:rgba(7,35,28,.97);border-color:rgba(142,190,159,.28);box-shadow:0 18px 44px rgba(0,0,0,.38);backdrop-filter:blur(18px)}
+.menu-option{transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.menu-option:hover{transform:translateX(2px)}
+select:focus,input:focus,textarea:focus,button:focus-visible{
+  outline:2px solid var(--gold);outline-offset:3px;
+}
+.exam-hero{border-radius:24px;padding:26px;margin-bottom:16px;position:relative;overflow:hidden}
+.exam-hero:after{content:"✦";position:absolute;right:28px;top:0;font-size:130px;color:rgba(240,210,138,.10);pointer-events:none}
+.exam-class-grid{gap:13px}
+.exam-class{
+  min-height:112px;border-radius:17px;
+  background:linear-gradient(145deg,#174b3b,#0c3027);
+  border:1px solid rgba(160,204,172,.28);
+  box-shadow:0 8px 22px rgba(0,0,0,.13);
+}
+.exam-class:hover,.exam-class.selected{
+  transform:translateY(-3px);border-color:var(--gold);
+  box-shadow:0 12px 28px rgba(0,0,0,.23),0 0 0 1px rgba(240,210,138,.16);
+}
+.exam-option{
+  border-radius:13px;border-color:rgba(160,204,172,.28);
+  background:rgba(7,38,30,.72);padding:14px 16px;
+}
+.exam-option:not(:disabled):hover{border-color:var(--gold);background:rgba(35,120,90,.35);transform:translateY(-1px)}
+.exam-progress{height:10px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
+.exam-progress>div{border-radius:99px;background:linear-gradient(90deg,#57b887,#f0d28a);box-shadow:0 0 14px rgba(87,184,135,.35);transition:width .35s ease}
+.exam-result .score{text-shadow:0 5px 24px rgba(240,210,138,.20)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:700px){
+  .exam-hero{padding:20px;border-radius:19px}
+  .exam-hero:after{right:8px;font-size:90px}
+  .exam-class{min-height:96px}
+  .panel{padding:17px}
+}
+html[data-theme="light"] body{
+  background:radial-gradient(ellipse at 12% 8%,rgba(65,139,97,.10),transparent 34%),linear-gradient(145deg,#faf7ef,#eaf3eb);
+  background-attachment:fixed;
+}
+html[data-theme="light"] header{background:rgba(255,253,246,.90)}
+html[data-theme="light"] .panel,html[data-theme="light"] .article,html[data-theme="light"] .feature-tile,html[data-theme="light"] .exam-question-card{
+  background:linear-gradient(145deg,#fffef9,#f0f6ef);box-shadow:0 12px 30px rgba(33,69,46,.08)
+}
+
 </style>
 </head>
 <body>
@@ -265,6 +400,7 @@ html[data-theme="light"] .memory-answer{color:#18352b}
       <button type="button" class="menu-option" data-page="progress"><span class="menu-icon">📊</span><strong>Gelişimim</strong></button>
       <button type="button" class="menu-option" data-page="memorize"><span class="menu-icon">🧠</span><strong>Ezber Atölyesi</strong></button>
       <button type="button" class="menu-option" data-page="quiz"><span class="menu-icon">❔</span><strong>Bilgi Sınavı</strong></button>
+      <button type="button" class="menu-option" data-page="schoolExam"><span class="menu-icon">🎓</span><strong>Din Yazılısına Hazırlık</strong></button>
       <button type="button" class="menu-option" data-page="weeklyTopic"><span class="menu-icon">🌿</span><strong>Haftanın Konusu</strong></button>
       <button type="button" class="menu-option" data-page="league"><span class="menu-icon">🏆</span><strong>Takva Ligi</strong></button>
       <button type="button" class="menu-option" data-page="settings"><span class="menu-icon">⚙</span><strong>Ayarlar</strong></button>
@@ -282,6 +418,7 @@ html[data-theme="light"] .memory-answer{color:#18352b}
     <div class="eyebrow">Huzur • Bilgi • İbadet</div>
     <h2>Namaz Vakti Okul'a Hoş Geldin</h2>
     <p>Namaz vakitlerini takip et, duaları öğren, Kur'an'dan ayetler oku ve ibadet bilgilerini keşfet.</p>
+    <div class="app-promo"><span class="app-chip">✦ Uygulama deneyimi · Telefon ve bilgisayar</span><button type="button" class="install-button" id="installAppButton">＋ Uygulamayı yükle</button></div>
 <svg class="ramadan-art" viewBox="0 0 480 150" role="img" aria-label="Ramazan fenerleri ve cami silüeti" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="lanternGlow" x2="0" y2="1"><stop stop-color="#fff2ad"/><stop offset="1" stop-color="#d89838"/></linearGradient></defs>
 <g stroke="#d5a84e" stroke-width="2" fill="none"><path d="M0 5 Q240 43 480 5"/><path d="M42 13v27 M102 21v33 M378 21v33 M438 13v27"/></g>
@@ -639,7 +776,7 @@ html[data-theme="light"] .memory-answer{color:#18352b}
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti Gen · Sürüm 7.0 · Üç aylar, cuma teması ve ibadet takip araçları</p>
+        <p class="muted">Namaz Vakti Gen · Sürüm 9.0 · Üç aylar, cuma teması ve ibadet takip araçları</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -769,9 +906,57 @@ html[data-theme="light"] .memory-answer{color:#18352b}
       <div class="article"><h4>Bugünkü kişisel takip</h4><p id="leagueProgress">Bugün 0/5 vakit işaretli.</p></div>
     </div>
   </section>
+
+  <section class="page" id="schoolExam">
+    <div class="exam-hero">
+      <div class="eyebrow">🎓 Ortaokul · Din Kültürü ve Ahlak Bilgisi</div>
+      <h2>Din Yazılısına Hazırlık</h2>
+      <p>5, 6, 7 ve 8. sınıflar için sınıf düzeyine uygun 20 soruluk yazılı provası. Yalnızca sınıfını seç; ad, okul veya başka kişisel bilgi istenmez.</p>
+      <div class="app-chip">Her sınıfta 20 özgün soru · Sonuç ve başarı yüzdesi</div>
+    </div>
+    <div class="panel" id="examStartPanel">
+      <h3>Hangi sınıftasın?</h3>
+      <p class="muted">Sınav sorularını hazırlamak için sınıfını seçmen yeterli.</p>
+      <div class="exam-class-grid" id="examClassGrid">
+        <button class="exam-class" type="button" data-grade="5">5. Sınıf<small>20 soru</small></button>
+        <button class="exam-class" type="button" data-grade="6">6. Sınıf<small>20 soru</small></button>
+        <button class="exam-class" type="button" data-grade="7">7. Sınıf<small>20 soru</small></button>
+        <button class="exam-class" type="button" data-grade="8">8. Sınıf<small>20 soru</small></button>
+      </div>
+      <p class="muted" id="examBestInfo">Sınav sonuçların bu tarayıcıda saklanır.</p>
+      <button class="btn gold" type="button" id="startExamButton" disabled>Sınava başla</button>
+    </div>
+    <div class="panel" id="examQuizPanel" hidden>
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b id="examGradeLabel">5. Sınıf</b><span id="examCounter" class="muted">Soru 1 / 20</span></div>
+      <div class="exam-progress"><div id="examProgressBar"></div></div>
+      <div class="exam-question-card">
+        <h3 id="examQuestion">Soru yükleniyor...</h3>
+        <div id="examOptions"></div>
+        <div class="exam-feedback" id="examFeedback" aria-live="polite"></div>
+      </div>
+      <button class="btn gold" type="button" id="examNextButton" disabled>Sonraki soru</button>
+      <button class="btn secondary" type="button" id="examQuitButton">Sınavı bitir</button>
+    </div>
+    <div class="panel" id="examResultPanel" hidden>
+      <div class="exam-result">
+        <div class="eyebrow">Sınav tamamlandı</div>
+        <div class="score" id="examScorePercent">0%</div>
+        <h3 id="examScoreLine">0 / 20 doğru</h3>
+        <p id="examResultMessage">Çalışmaya devam et!</p>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div class="feature-tile"><span class="muted">Doğru</span><h3 id="examCorrectCount">0</h3></div>
+        <div class="feature-tile"><span class="muted">Yanlış</span><h3 id="examWrongCount">0</h3></div>
+        <div class="feature-tile"><span class="muted">En iyi sonuç</span><h3 id="examBestPercent">0%</h3></div>
+      </div>
+      <button class="btn gold" type="button" id="examRetryButton">Aynı sınıfta yeniden çöz</button>
+      <button class="btn secondary" type="button" id="examChooseGradeButton">Sınıfı değiştir</button>
+    </div>
+  </section>
+
 </main>
 
-<footer>© 2026 Namaz Vakti Gen · Sürüm 7.0 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti Okul · Sürüm 9.0 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1554,6 +1739,77 @@ $("quizNext").addEventListener("click",()=>{if(quizIndex===quizQuestions.length-
 function updateDevelopmentDashboard(){updateTrackerProgress();updateMemoryProgress();updateQuizProgress();const quranCorrect=Number(safeGet("namazQuranCorrect")||0),quranAttempts=Number(safeGet("namazQuranAttempts")||0);const qPct=quranAttempts?Math.round(Math.min(quranCorrect/quranAttempts,1)*100):0;if($("homeQuranPercent"))$("homeQuranPercent").textContent=qPct+"%";if($("homeQuranBar"))$("homeQuranBar").style.width=qPct+"%";const todayCount=document.querySelectorAll('[data-tracker]:checked').length;const achievements=[{icon:"🌱",name:"İlk Adım",desc:"İlk namaz takibini işaretle.",earned:todayCount>0},{icon:"🌟",name:"Beş Vakit",desc:"Bir günde beş vakti tamamla.",earned:todayCount===5},{icon:"📖",name:"Kur'an Öğrencisi",desc:"Beş harf alıştırması yanıtla.",earned:quranAttempts>=5},{icon:"🧠",name:"Ezber Başlangıcı",desc:"Üç ezber kartını öğren.",earned:memoryDone.length>=3},{icon:"🏆",name:"Bilgi Ustası",desc:"Bilgi sınavında en az %80 al.",earned:quizBest>=80}];const ach=$("achievementGrid");if(ach)ach.innerHTML=achievements.map(a=>`<div class="achievement ${a.earned?"earned":""}"><span class="medal">${a.icon}</span><strong>${a.name}</strong><p class="status">${a.earned?"Kazanıldı · ":"Henüz kazanılmadı · "}${a.desc}</p></div>`).join("");const vals=[Number(($ ("homePrayerPercent")?.textContent||"0").replace("%","")),qPct,memoryDone.length/memoryCards.length*100,quizBest];const overall=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);if($("homeOverallPercent"))$("homeOverallPercent").textContent=overall+"%";if($("homeOverallBar"))$("homeOverallBar").style.width=overall+"%"}
 $("weeklyReflection").value=safeGet("namazWeeklyReflection")||"";$("saveReflection").addEventListener("click",()=>{safeSet("namazWeeklyReflection",$("weeklyReflection").value);$("reflectionStatus").textContent="Notun bu tarayıcıya kaydedildi."});
 document.querySelectorAll("[data-open-page]").forEach(button=>button.addEventListener("click",()=>openPage(button.dataset.openPage)));
+
+/* 8.0 — Ortaokul Din Kültürü yazılı provası. Sadece sınıf seçimi alınır. */
+const schoolExamBank = {"5":[["Allah'ın güzel isimlerini ifade eden kavram hangisidir?",["Esmaül Hüsna","Hicret","İnfak","Kıble"],0,"Esmaül Hüsna, Allah'ın güzel isimleri demektir."],["Bir işe başlarken Allah'ın adını anmaya ne denir?",["Hamd","Besmele","Salavat","Tekbir"],1,"Besmele, Bismillahirrahmanirrahim diyerek başlamaktır."],["Allah'a teşekkür ve övgü bildiren söz hangisidir?",["Elhamdülillah","Estağfirullah","İnşallah","Maşallah"],0,"Elhamdülillah, hamd ve şükür ifade eder."],["İslam dininin kutsal kitabı hangisidir?",["Tevrat","Zebur","Kur'an-ı Kerim","İncil"],2,"Müslümanların kutsal kitabı Kur'an-ı Kerim'dir."],["Kur'an-ı Kerim hangi peygambere gönderilmiştir?",["Hz. Musa","Hz. İsa","Hz. Muhammed","Hz. Davud"],2,"Kur'an-ı Kerim Hz. Muhammed'e indirilmiştir."],["Müslümanların günde kaç vakit farz namazı vardır?",["Üç","Dört","Beş","Altı"],2,"Farz namazlar sabah, öğle, ikindi, akşam ve yatsıdır."],["Namaz kılmadan önce yapılan temizlik hangisidir?",["Abdest","Teyemmüm her zaman","Gusül her namazda","Misvak"],0,"Namaz için gerekli şartlardan biri abdesttir."],["Ramazan ayında yerine getirilen ibadet hangisidir?",["Oruç","Hac","Kurban her gün","Zekât her gün"],0,"Ramazan ayında oruç tutulur."],["İhtiyaç sahiplerine yardım etmeye yönelik güzel davranış hangisidir?",["Bencillik","Yardımlaşma","İsraf","Kibir"],1,"Yardımlaşma toplumsal dayanışmayı güçlendirir."],["Hz. Muhammed'in doğduğu şehir hangisidir?",["Medine","Kudüs","Mekke","Taif"],2,"Hz. Muhammed Mekke'de doğmuştur."],["Müslümanların namaz kılarken yöneldiği yer hangisidir?",["Mescid-i Nebi","Kâbe","Safa Tepesi","Arafat"],1,"Namazda Kâbe'nin bulunduğu yöne kıble denir."],["İslam'ın şartlarından biri hangisidir?",["Günde bir öğün yemek","Namaz kılmak","Her yıl seyahat etmek","Belirli renk giymek"],1,"Namaz, İslam'ın beş şartından biridir."],["Peygamberlerin insanlara örnek olan davranışlarına ne denir?",["Ahlak","Ticaret","Coğrafya","Takvim"],0,"Peygamberler güzel ahlaklarıyla insanlara örnek olur."],["Doğru sözlü olmak hangi ahlaki değerdir?",["Dürüstlük","Kıskançlık","İsraf","Öfke"],0,"Dürüstlük doğruyu söylemek ve güvenilir olmaktır."],["Bir nimet karşısında teşekkür etmek hangi kavramla ilgilidir?",["Şükür","Haset","Kibir","İsraf"],0,"Şükür, nimetler için Allah'a teşekkür etmektir."],["Hz. Muhammed'e ilk vahiy nerede gelmiştir?",["Sevr Mağarası","Hira Mağarası","Arafat","Kâbe avlusu"],1,"İlk vahiy Hira Mağarası'nda gelmiştir."],["Ezan neyi bildirmek için okunur?",["Yemek vaktini","Namaz vaktini","Bayram tarihini","Hicret gününü"],1,"Ezan, farz namaz vaktinin geldiğini bildirir."],["İnsanların farklılıklarına saygı göstermek hangi davranıştır?",["Hoşgörü","Alay etmek","Dışlamak","Küçümsemek"],0,"Hoşgörü, farklılıklara saygılı yaklaşmaktır."],["Aşağıdakilerden hangisi israftır?",["İhtiyaç kadar su kullanmak","Ekmeği çöpe atmak","Paylaşmak","Tasarruf etmek"],1,"İsraf, nimetleri gereksiz yere tüketmektir."],["Selamlaşırken kullanılan güzel söz hangisidir?",["Güle güle","Esselamü aleyküm","Geçmiş olsun","Afiyet olsun"],1,"Selam vermek sevgi ve kardeşliği artırır."]],"6":[["Peygamberlerin Allah'tan aldıkları mesajları insanlara bildirmesine ne denir?",["Tebliğ","Hicret","Ticaret","İnfak"],0,"Tebliğ, ilahi mesajı insanlara ulaştırmaktır."],["Hz. Muhammed'in güvenilir oluşunu anlatan sıfat hangisidir?",["El-Emin","El-Faruk","Zinnureyn","Halilullah"],0,"El-Emin, güvenilir anlamına gelir."],["Hz. Muhammed'in Mekke'den Medine'ye göçüne ne denir?",["Miraç","Hicret","Veda","Tebliğ"],1,"Hicret, Müslümanların Mekke'den Medine'ye göçüdür."],["Hicret hangi iki şehir arasında gerçekleşmiştir?",["Mekke-Medine","Medine-Kudüs","Taif-Mekke","Kudüs-Mekke"],0,"Hicret Mekke'den Medine'ye yapılmıştır."],["Kur'an-ı Kerim'in ilk suresi hangisidir?",["Bakara","Fatiha","İhlas","Nas"],1,"Mushaf sıralamasında ilk sure Fatiha'dır."],["Kur'an-ı Kerim'in son suresi hangisidir?",["Felak","Nas","Kevser","Asr"],1,"Mushaf sıralamasında son sure Nas'tır."],["Allah'ın bir ve tek olduğuna inanmayı ifade eden kavram hangisidir?",["Tevhit","Şirk","Nifak","İsraf"],0,"Tevhit, Allah'ın birliğine inanmaktır."],["Allah'a ortak koşmaya ne denir?",["Şükür","Tevhit","Şirk","Sabır"],2,"Şirk, Allah'a ortak koşmaktır."],["Oruç ibadeti hangi ayda farz olarak tutulur?",["Muharrem","Ramazan","Şevval","Recep"],1,"Müslümanlar Ramazan ayında oruç tutar."],["Oruç tutmaya başlama vaktini belirten kavram hangisidir?",["İftar","Sahur","İmsak","Teravih"],2,"İmsak, oruç yasaklarının başladığı vakittir."],["Oruç açmaya ne denir?",["Sahur","İftar","İmsak","İtikâf"],1,"Güneş battıktan sonra oruç iftarla açılır."],["Zekâtın temel amaçlarından biri hangisidir?",["Serveti gizlemek","Yardımlaşma ve paylaşmayı artırmak","İsrafı artırmak","İnsanları ayırmak"],1,"Zekât toplumsal dayanışmayı güçlendirir."],["İslam'da güzel davranış ve tutumların genel adı hangisidir?",["Ahlak","Coğrafya","Astronomi","Tarih"],0,"Ahlak, davranışların iyi ve güzel olan yönünü kapsar."],["Bir kişinin kendisine verilen emaneti koruması hangi değerdir?",["Emanet bilinci","Kibir","Haset","İsraf"],0,"Emanete sahip çıkmak güvenilirliğin göstergesidir."],["Hz. İbrahim'in oğlu Hz. İsmail ile birlikte yaptığı kutsal yapı hangisidir?",["Mescid-i Aksa","Kâbe","Mescid-i Nebi","Kuba Mescidi"],1,"Hz. İbrahim ve Hz. İsmail Kâbe'nin inşasında bulunmuştur."],["Namazın insan davranışlarına katkılarından biri hangisidir?",["Düzen ve sorumluluk kazandırması","İsrafı artırması","İnsanları küçümsetmesi","Çalışmayı engellemesi"],0,"Namaz düzenli ve sorumlu yaşamı destekler."],["Kurban ibadetinin önemli mesajlarından biri hangisidir?",["Paylaşma ve yakınlaşma","Gösteriş","Rekabet","İsraf"],0,"Kurban paylaşma, yardımlaşma ve Allah'a yakınlaşma bilinci taşır."],["Peygamberlerin doğru sözlü olma sıfatı hangisidir?",["Sıdk","Emanet","Fetanet","İsmet"],0,"Sıdk, doğruluk demektir."],["Peygamberlerin akıllı ve zeki olmalarını ifade eden sıfat hangisidir?",["Tebliğ","Fetanet","Sıdk","Kitman"],1,"Fetanet, üstün anlayış ve zekâ anlamına gelir."],["İnsanların haklarına saygı göstermemek hangi kavramla çelişir?",["Adalet","Dürüstlük","Merhamet","Hepsi"],3,"Haklara saygı adalet, dürüstlük ve merhametle ilişkilidir."]],"7":[["Meleklere iman, İslam inancında hangi başlık altında yer alır?",["Ahiret inancı","İmanın şartları","İslam'ın şartları","Ahlak ilkeleri"],1,"Meleklere iman, imanın altı şartından biridir."],["Vahiy getirmekle görevli melek hangisidir?",["Mikail","İsrafil","Cebrail","Azrail"],2,"Cebrail peygamberlere vahiy getirmekle görevlidir."],["Kıyametin kopuşunu sûra üfleyerek bildirecek melek hangisidir?",["İsrafil","Cebrail","Mikail","Kiramen Kâtibin"],0,"İsrafil sûra üflemekle görevlidir."],["İnsanların dünyadaki davranışlarını yazan melekler hangileridir?",["Münker-Nekir","Kiramen Kâtibin","Hafaza melekleri","Cebrail-Mikail"],1,"Kiramen Kâtibin insanların davranışlarını kaydeder."],["Öldükten sonra yeniden dirilmeye ne denir?",["Ba's","Hicret","Tebliğ","İnfak"],0,"Ba's, ahirette yeniden diriltilmektir."],["İnsanların dünyadaki davranışlarının karşılığını göreceği yer ve hayat hangisidir?",["Dünya hayatı","Ahiret hayatı","Çocukluk","Gençlik"],1,"Ahiret, ölümden sonraki sonsuz hayatı ifade eder."],["Allah'ın her şeyi bilmesi hangi sıfatla ifade edilir?",["İlim","Kudret","İrade","Tekvin"],0,"İlim, Allah'ın her şeyi bilmesidir."],["Allah'ın her şeye gücünün yetmesi hangi sıfattır?",["Hayat","Kudret","Semi","Basar"],1,"Kudret, Allah'ın sınırsız güç sahibi olmasıdır."],["Kader kavramı aşağıdakilerden hangisini ifade eder?",["Allah'ın ölçü ve düzen içinde takdir etmesi","İnsanların hiç seçim yapamaması","Sadece geçmiş olaylar","Tesadüf"],0,"Kader, Allah'ın evrendeki ölçü ve düzeni takdir etmesidir."],["İnsanın seçme özgürlüğü ve sorumluluğu hangi kavramla ilişkilidir?",["Cüzî irade","Ecel","Rızık","Ömür"],0,"Cüzî irade insanın sınırlı seçme özgürlüğüdür."],["Hz. Muhammed'e peygamberlik kaç yaşında verilmiştir?",["25","30","40","63"],2,"İlk vahiy geldiğinde Hz. Muhammed 40 yaşındaydı."],["Medine'de Müslümanlarla Yahudiler ve diğer gruplar arasında toplumsal düzeni belirleyen belge hangisidir?",["Medine Sözleşmesi","Hudeybiye Antlaşması","Veda Hutbesi","Akabe Biatı"],0,"Medine Sözleşmesi farklı toplulukların birlikte yaşama esaslarını belirlemiştir."],["Hudeybiye Antlaşması hangi taraflar arasında yapılmıştır?",["Müslümanlar ve Mekkeli müşrikler","Müslümanlar ve Bizans","Medineliler ve Habeşliler","Müslümanlar ve İranlılar"],0,"Hudeybiye Antlaşması Müslümanlarla Mekkeliler arasında yapılmıştır."],["Veda Hutbesi'nde özellikle vurgulanan temel ilkelerden biri hangisidir?",["Can, mal ve onur dokunulmazlığı","Üstünlüğün servetle ölçülmesi","Kabile ayrımcılığı","İsraf"],0,"Veda Hutbesi insan hakları ve eşitlik ilkelerini vurgular."],["Hac ibadeti hangi şehirdeki Kâbe'yi ziyaret etmeyi içerir?",["Medine","Mekke","Taif","Kudüs"],1,"Hac ibadetinin merkezi Mekke'deki Kâbe'dir."],["Hac sırasında Arafat'ta bulunmaya ne denir?",["Vakfe","Sa'y","Tavaf","İhram"],0,"Arafat vakfesi haccın temel rükünlerindendir."],["Kâbe'nin etrafında usulüne uygun dönmeye ne denir?",["Sa'y","Tavaf","Vakfe","Telbiye"],1,"Tavaf Kâbe'nin etrafında dönmektir."],["Hz. Muhammed'in söz, davranış ve onaylarına ne ad verilir?",["Sünnet","Kıyas","İcma","Fıkıh"],0,"Sünnet, Hz. Muhammed'in örnek söz ve davranışlarıdır."],["İslam düşüncesinde farklı yorumların ortaya çıkmasında etkili olan nedenlerden biri hangisidir?",["İnsanların bilgi ve yorum farklılıkları","Dinin temel inançlarının her kişide değişmesi","Kur'an'ın farklı kitap olması","İbadetlerin gereksizliği"],0,"Bilgi, kültür ve yorum farklılıkları dinî yorum çeşitliliğini etkiler."],["Dinî yorum farklılıklarında nasıl davranılmalıdır?",["Saygı ve hoşgörüyle","Alay ederek","Zor kullanarak","Dışlayarak"],0,"Farklı yorumlara saygı ve hoşgörüyle yaklaşılmalıdır."]],"8":[["Kader ve kaza inancı, imanın kaçıncı şartı olarak sayılır?",["İkinci","Üçüncü","Beşinci","Altıncı"],3,"Kader ve kazaya iman, imanın altıncı şartıdır."],["Allah'ın evrende koyduğu ölçü, düzen ve yasalar hangi kavramla ilişkilidir?",["Sünnetullah","Hicret","İnfak","Tavaf"],0,"Sünnetullah, Allah'ın evrene koyduğu değişmez yasalardır."],["İnsanın çalışıp çabaladıktan sonra sonucu Allah'a bırakmasına ne denir?",["Tevekkül","Tembellik","İsraf","Kibir"],0,"Tevekkül, gerekli çabayı gösterdikten sonra Allah'a güvenmektir."],["İnsanın davranışlarından sorumlu olmasını sağlayan özellik hangisidir?",["İrade ve akıl","Sadece güç","Servet","Şöhret"],0,"Akıl ve irade, insanın seçim yapması ve sorumluluk almasıyla ilgilidir."],["Hz. Musa'ya gönderilen kutsal kitap hangisidir?",["Zebur","Tevrat","İncil","Kur'an"],1,"Tevrat Hz. Musa'ya gönderilmiştir."],["Hz. Davud'a gönderilen kutsal kitap hangisidir?",["Zebur","Tevrat","İncil","Kur'an"],0,"Zebur Hz. Davud'a verilmiştir."],["Hz. İsa'ya gönderilen kutsal kitap hangisidir?",["Tevrat","Zebur","İncil","Kur'an"],2,"İncil Hz. İsa'ya gönderilmiştir."],["Kur'an-ı Kerim'in indirilmeye başlandığı gece hangisidir?",["Berat Kandili","Kadir Gecesi","Miraç Kandili","Regaip Gecesi"],1,"Kur'an Kadir Gecesi'nde indirilmeye başlanmıştır."],["Kur'an'ın temel konularından biri hangisidir?",["İnanç, ibadet ve ahlak","Yalnızca matematik","Sadece tarihî savaşlar","Yalnızca ticaret"],0,"Kur'an inanç, ibadet, ahlak ve toplumsal yaşama dair ilkeler içerir."],["İslam'ın korunmasını istediği temel değerlerden biri hangisidir?",["Canın korunması","Haksızlık","İsraf","Ayrımcılık"],0,"Can, akıl, din, nesil ve malın korunması temel amaçlar arasında sayılır."],["Zekât kimlere verilebilir?",["İhtiyaç sahibi ve zekât alması uygun kimselere","Her durumda zenginlere","Sadece kişinin kendisine","Yalnızca ticaret ortaklarına"],0,"Zekât, dinen belirlenen ihtiyaç sahibi gruplara verilir."],["Sadaka-i cariye neyi ifade eder?",["İnsana öldükten sonra da sevabı ulaşan kalıcı iyiliği","Sadece bayramda verilen hediyeyi","Borç almayı","Ticari kazancı"],0,"Sadaka-i cariye, faydası devam eden kalıcı hayırdır."],["İslam'da kul hakkı hangi davranışla ilgilidir?",["Başkalarının haklarını gözetmek","Sadece kişisel ibadet","Doğayı kirletmek","Verilen sözü önemsememek"],0,"Kul hakkı, insanların birbirleri üzerindeki haklarını kapsar."],["İslam medeniyetinde bilimsel çalışmaları destekleyen temel değerlerden biri hangisidir?",["İlim öğrenmeye teşvik","Bilgiyi yasaklama","Sorgulamayı engelleme","Emeği küçümseme"],0,"İslam geleneğinde ilim öğrenmeye önem verilmiştir."],["Ahilik teşkilatının temel amaçlarından biri hangisidir?",["Meslek ahlakı ve dayanışmayı geliştirmek","Sadece asker yetiştirmek","Vergi toplamak","Seyahat düzenlemek"],0,"Ahilik esnaf dayanışması, dürüstlük ve meslek ahlakını desteklemiştir."],["Hz. Muhammed'in hicret sırasında Medine yakınlarında yaptırdığı ilk mescit hangisidir?",["Kuba Mescidi","Mescid-i Aksa","Mescid-i Haram","Süleymaniye"],0,"Kuba Mescidi hicret sırasında inşa edilmiştir."],["İslam'ın farklı kültürlerle etkileşimi sonucunda gelişen bilim ve sanat birikimine ne denir?",["İslam medeniyeti","Sanayi devrimi","Coğrafi keşifler","Feodalite"],0,"İslam medeniyeti farklı toplumların katkılarıyla gelişmiştir."],["Dinî ve ahlaki açıdan çevreye karşı sorumluluğumuz hangisidir?",["Doğayı korumak ve israf etmemek","Kaynakları bilinçsiz tüketmek","Canlılara zarar vermek","Çevreyi kirletmek"],0,"Çevreyi korumak ve kaynakları ölçülü kullanmak sorumluluktur."],["İslam'da barış ve güvenliği destekleyen temel değer hangisidir?",["Adalet","Zulüm","Ayrımcılık","İntikam"],0,"Adalet, toplumsal barışın temel şartlarındandır."],["Dinî konularda güvenilir bilgi edinmek için hangi kaynaklara başvurulmalıdır?",["Güvenilir ilmî ve dinî kaynaklara","Söylentilere","Kaynağı belirsiz paylaşımlara","Doğrulanmamış yorumlara"],0,"Dinî bilgiler güvenilir kaynaklardan ve uzman açıklamalarından öğrenilmelidir."]]};
+let selectedExamGrade = 0, examQuestions = [], examIndex = 0, examCorrect = 0, examAnswered = false;
+const examBestKey = grade => `namazSchoolExamBest_${grade}`;
+function updateExamBestInfo(){
+  const el=$("examBestInfo"); if(!el)return;
+  if(!selectedExamGrade){el.textContent="Sınav sonuçların bu tarayıcıda saklanır.";return;}
+  const best=Number(safeGet(examBestKey(selectedExamGrade))||0);
+  el.textContent=`${selectedExamGrade}. sınıf için bu tarayıcıdaki en iyi sonucun: ${best}%`;
+}
+function chooseExamGrade(grade){
+  selectedExamGrade=Number(grade);
+  document.querySelectorAll(".exam-class").forEach(b=>b.classList.toggle("selected",Number(b.dataset.grade)===selectedExamGrade));
+  $("startExamButton").disabled=false;updateExamBestInfo();
+}
+document.querySelectorAll(".exam-class").forEach(b=>b.addEventListener("click",()=>chooseExamGrade(b.dataset.grade)));
+function startSchoolExam(){
+  if(!selectedExamGrade||!schoolExamBank[selectedExamGrade])return;
+  examQuestions=schoolExamBank[selectedExamGrade];examIndex=0;examCorrect=0;examAnswered=false;
+  $("examStartPanel").hidden=true;$("examResultPanel").hidden=true;$("examQuizPanel").hidden=false;
+  $("examGradeLabel").textContent=selectedExamGrade+". Sınıf";renderSchoolExamQuestion();
+}
+function renderSchoolExamQuestion(){
+  const q=examQuestions[examIndex];if(!q)return;
+  $("examCounter").textContent=`Soru ${examIndex+1} / ${examQuestions.length}`;
+  $("examProgressBar").style.width=`${(examIndex/examQuestions.length)*100}%`;
+  $("examQuestion").textContent=q[0];$("examOptions").replaceChildren();$("examFeedback").textContent="";
+  $("examNextButton").disabled=true;$("examNextButton").textContent=examIndex===examQuestions.length-1?"Sonucu gör":"Sonraki soru";examAnswered=false;
+  q[1].forEach((choice,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="exam-option";b.textContent=String.fromCharCode(65+i)+") "+choice;
+    b.addEventListener("click",()=>{
+      if(examAnswered)return;examAnswered=true;const correct=i===q[2];if(correct)examCorrect++;
+      [...$("examOptions").children].forEach((el,j)=>{el.disabled=true;if(j===q[2])el.classList.add("correct");else if(j===i&&!correct)el.classList.add("wrong")});
+      $("examFeedback").textContent=(correct?"Doğru cevap. ":"Doğru cevap: "+q[1][q[2]]+". ")+q[3];
+      $("examNextButton").disabled=false;
+    });$("examOptions").appendChild(b);
+  });
+}
+function finishSchoolExam(){
+  const total=examQuestions.length,wrong=total-examCorrect,pct=Math.round(examCorrect/total*100),key=examBestKey(selectedExamGrade);
+  const best=Math.max(Number(safeGet(key)||0),pct);safeSet(key,String(best));
+  $("examQuizPanel").hidden=true;$("examResultPanel").hidden=false;
+  $("examProgressBar").style.width="100%";$("examScorePercent").textContent=pct+"%";
+  $("examScoreLine").textContent=`${examCorrect} / ${total} doğru`;
+  $("examCorrectCount").textContent=examCorrect;$("examWrongCount").textContent=wrong;$("examBestPercent").textContent=best+"%";
+  $("examResultMessage").textContent=pct>=85?"Harika sonuç! Konuları tekrar ederek bilgini pekiştir.":pct>=60?"İyi ilerliyorsun. Yanlış yaptığın konuları tekrar et.":"Biraz daha çalışıp yeniden dene. Her denemede gelişebilirsin.";
+  updateExamBestInfo();
+}
+$("startExamButton").addEventListener("click",startSchoolExam);
+$("examNextButton").addEventListener("click",()=>{if(!examAnswered)return;if(examIndex===examQuestions.length-1)finishSchoolExam();else{examIndex++;renderSchoolExamQuestion()}});
+$("examQuitButton").addEventListener("click",()=>{if(confirm("Sınavı bitirip sınıf seçimine dönmek istiyor musun?")){ $("examQuizPanel").hidden=true;$("examStartPanel").hidden=false;updateExamBestInfo() }});
+$("examRetryButton").addEventListener("click",startSchoolExam);
+$("examChooseGradeButton").addEventListener("click",()=>{$("examResultPanel").hidden=true;$("examStartPanel").hidden=false;updateExamBestInfo()});
+
+/* PWA yükleme: yalnızca kullanıcı düğmeye bastığında kurulum istemi açılır. */
+let pendingInstallPrompt=null;
+const installButton=$("installAppButton");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();pendingInstallPrompt=event;if(installButton)installButton.hidden=false});
+window.addEventListener("appinstalled",()=>{pendingInstallPrompt=null;if(installButton){installButton.textContent="✓ Uygulama yüklendi";installButton.disabled=true}});
+if(installButton){
+  installButton.addEventListener("click",async()=>{
+    if(pendingInstallPrompt){pendingInstallPrompt.prompt();const choice=await pendingInstallPrompt.userChoice;if(choice?.outcome==="accepted")installButton.textContent="Yükleme başlatıldı";pendingInstallPrompt=null;return}
+    if(window.matchMedia("(display-mode: standalone)").matches){installButton.textContent="Uygulama zaten yüklü";return}
+    installButton.textContent="Tarayıcı menüsünden 'Uygulamayı yükle' veya 'Ana ekrana ekle' seçeneğini kullan.";
+  });
+}
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+
 renderMemoryCard();renderQuiz();updateQuizProgress();updateDevelopmentDashboard();
 
 /* Başlangıç */

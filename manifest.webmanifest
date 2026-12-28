@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Namaz Vakti Okul",
+  "short_name": "Namaz Vakti",
+  "description": "Namaz vakitleri, ibadet takibi ve ortaokul Din Kültürü yazılı hazırlık uygulaması.",
+  "lang": "tr-TR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071e1a",
+  "theme_color": "#092e27",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
