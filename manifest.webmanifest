@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Namaz Vakti Okul",
   "short_name": "Namaz Vakti",
-  "description": "Namaz vakitleri, ibadet takibi ve ortaokul Din Kültürü yazılı hazırlık uygulaması.",
+  "description": "Namaz vakitleri, ibadet takibi ve 5–8. sınıflar için Din Kültürü hazırlık uygulaması.",
   "lang": "tr-TR",
   "start_url": "./",
   "scope": "./",

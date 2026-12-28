@@ -325,7 +325,14 @@ body{background-attachment:fixed}
     <div class="eyebrow">Huzur • Bilgi • İbadet</div>
     <h2>Namaz Vakti Okul'a Hoş Geldin</h2>
     <p>Namaz vakitlerini takip et, duaları öğren, Kur'an'dan ayetler oku ve ibadet bilgilerini keşfet.</p>
-    <div class="app-promo"><span class="app-chip">✦ Uygulama deneyimi · Telefon ve bilgisayar</span><button type="button" class="install-button" id="installAppButton">＋ Uygulamayı yükle</button></div>
+    <div class="app-promo">
+      <span class="app-chip">✦ Ücretsiz uygulama · Telefon ve bilgisayar</span>
+      <button type="button" class="install-button" id="installAppButton">＋ Uygulamayı yükle</button>
+      <button type="button" class="install-button" id="updateAppButton" hidden>⬆ Güncelleme var · Güncelle</button>
+      <button type="button" class="install-button" id="prayerNotifyButton">🔔 Vakit bildirimlerini aç</button>
+    </div>
+    <p id="installHelpStatus" role="status" aria-live="polite" style="margin:8px 0 0;color:var(--muted);font-size:13px">Android ve bilgisayar: Chrome/Edge üzerinden yükleyebilirsin. iPhone/iPad: Safari → Paylaş → Ana Ekrana Ekle.</p>
+    <p id="prayerNotifyStatus" role="status" aria-live="polite" style="margin:8px 0 0;color:var(--muted);font-size:13px"></p>
 <svg class="ramadan-art" viewBox="0 0 480 150" role="img" aria-label="Ramazan fenerleri ve cami silüeti" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="lanternGlow" x2="0" y2="1"><stop stop-color="#fff2ad"/><stop offset="1" stop-color="#d89838"/></linearGradient></defs>
 <g stroke="#d5a84e" stroke-width="2" fill="none"><path d="M0 5 Q240 43 480 5"/><path d="M42 13v27 M102 21v33 M378 21v33 M438 13v27"/></g>
@@ -683,7 +690,7 @@ body{background-attachment:fixed}
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti Gen · Sürüm 8.0 · Üç aylar, cuma teması ve ibadet takip araçları</p>
+        <p class="muted">Namaz Vakti Okul · Sürüm 10.1 · Üç aylar, cuma teması ve ibadet takip araçları</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -693,7 +700,11 @@ body{background-attachment:fixed}
             <p><b>Veri kümesinin üst kaynakları:</b> Open Admin Data Türkiye için kaynak olarak <a href="https://data.humdata.org/dataset/cod-ab-tur" target="_blank" rel="noopener noreferrer">OCHA COD-AB (HDX)</a> ve <a href="https://github.com/isubas/iller_ve_ilceler" target="_blank" rel="noopener noreferrer">isubas/iller_ve_ilceler</a> kaynaklarını listeler. Open Admin Data, kendi yayımladığı birleştirilmiş Türkiye veri kümesi için CC BY 4.0 lisansını ilan eder. Bu uygulama, yalnızca Open Admin Data'nın yayımladığı bu veri kümesini kullanır; üst kaynakların ayrı materyallerini bağımsız olarak kopyalamaz. Kaynak zinciri ve lisans bilgileri için <a href="https://openadmindata.org/about/" target="_blank" rel="noopener noreferrer">Open Admin Data kaynak açıklaması</a> ve <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">veri kümesi deposu</a> esas alınır.</p>
             <p><b>CC BY 4.0 atıf koşulları:</b> Veri yeniden kullanılırken kaynak, lisans bağlantısı ve değişiklik yapıldıysa bunun açıklanması gerekir. Bu uygulama, veri alanlarını il/ilçe seçimine uygun biçime dönüştürür ve yaklaşık merkez koordinatlarını kullanır. Lisans, uygun atıf koşuluyla paylaşma ve uyarlamaya izin verir. Tam metin: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Bu lisans yalnızca Open Admin Data tarafından bu veri kümesi için ilan edilen kapsamda uygulanır; başka üçüncü taraf materyallerin lisanslarını değiştirmez.</p>
             <p><b>OpenStreetMap ve yakındaki camiler:</b> Cami bölümü doğrudan Overpass API sorgusu göndermez. Kullanıcı konum iznini verdikten sonra yaklaşık koordinatla bir <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> harita bağlantısı oluşturulur; koordinat yalnızca kullanıcı bağlantıyı açtığında OpenStreetMap'e iletilir. OpenStreetMap harita verileri <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a> koşullarına tabidir. Harita alanında © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> atfı gösterilir. OSM'nin ODbL lisansı, Open Admin Data koordinat veri kümesinin CC BY 4.0 lisansından ayrı bir lisans katmanıdır.</p>
-            <p><b>Uygulamaya ait özgün içerikler:</b> Namaz Vakti Gen'in kendine ait özgün HTML/CSS/JavaScript kodu, arayüz düzeni, görsel kimliği ve özgün metinleri proje sahibinin hakları kapsamındadır. Bu hak bildirimi Open Admin Data veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf materyallerini kapsamaz.</p>
+            <p><b>Uygulamaya ait özgün içerikler:</b> Namaz Vakti Okul'un kendine ait özgün HTML/CSS/JavaScript kodu, arayüz düzeni, görsel kimliği ve özgün metinleri proje sahibinin hakları kapsamındadır. Bu hak bildirimi Open Admin Data veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf materyallerini kapsamaz.</p>
+            <p><b>Supabase JavaScript kütüphanesi:</b> Oturum açma ve veri bağlantısı için <a href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" target="_blank" rel="noopener noreferrer">Supabase JavaScript istemcisi (v2)</a> jsDelivr üzerinden yüklenir. Kütüphanenin lisansı <a href="https://github.com/supabase/supabase-js/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>'tir. Bu lisans yalnızca Supabase istemci kütüphanesine uygulanır; uygulamanın tamamının lisansı değildir. Uygulamada yalnızca genel Publishable Key kullanılır; service_role/secret anahtarı istemci kodunda bulunmaz.</p>
+            <p><b>Kur'an, hadis ve dua içerikleri:</b> Ayetler sure/ayet numarasıyla; hadis anlam özetleri Buhârî ve Müslim kaynak bilgileriyle belirtilir. Türkçe açıklamalar uygulama için hazırlanmış kısa anlam özetleri olarak sunulur; belirli bir yayınevinin mealinden veya çevirisinden alıntı yapıldığı iddia edilmez. Herhangi bir çeviri veya yayımlanmış açıklama eklenirse ayrıca kaynak ve kullanım izni kaydedilmelidir.</p>
+            <p><b>Din Kültürü sınav hazırlığı:</b> 5–8. sınıf soruları çalışma amacıyla hazırlanmıştır. Genel ders kazanımları ve olgular ile başka yayınların özgün soru cümleleri birbirinden ayrıdır. Bir kaynaktan birebir alınan veya uyarlanan soru varsa ilgili kaynak ve izin/lisans koşulu ayrıca belirtilmelidir. Bu bölüm resmî MEB sınavı veya soru bankası değildir.</p>
+            <p><b>Görsel ve yazı tipi dosyaları:</b> Bu sürümde ayrı bir harici fotoğraf, müzik, video veya font dosyası yüklenmez. Uygulama simgeleri ve arayüz çizimleri proje paketindeki yerel SVG/PNG dosyalarıdır. Üçüncü taraf bir görsel daha sonra eklenirse üretici, kaynak ve lisans bilgisi eklenmelidir.</p>
           </div>
         </div>
         <div class="policy-note">
@@ -707,10 +718,11 @@ body{background-attachment:fixed}
           </div>
         </div>
         <div class="policy-note" id="rightsNotice">
-          <h3>© Telif hakları ve izinsiz dağıtım yasağı</h3>
+          <h3>© Proje hakları ve ücretsiz kullanım</h3>
           <div class="credits">
             <p><strong>© 2026 Namaz Vakti Okul. Tüm hakları saklıdır (üçüncü taraf unsurlar hariç).</strong> Bu bildirim yalnızca Namaz Vakti Okul için oluşturulmuş özgün kaynak kodu, özgün arayüz düzeni, görsel kimlik, projeye özgü grafik/tasarım öğeleri ve özgün metinler gibi hak sahibi tarafından kontrol edilen unsurları kapsar. Open Admin Data koordinat veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf lisanslarıyla sunulan içerikleri kapsamaz.</p>
-            <p><strong>Önceden alınmış açık ve yazılı izin olmadan</strong> Namaz Vakti Okul'a ait ve telif hakkı proje sahibi tarafından kontrol edilen özgün bölümlerin kopyalanması, çoğaltılması, değiştirilerek yeniden yayımlanması, başka bir siteye veya uygulamaya yüklenmesi, üçüncü kişilere dağıtılması, dosya/kaynak kodu olarak paylaşılması, satılması veya ticari ürüne dönüştürülmesi yasaktır. Bu kısıtlama, CC BY 4.0 ve ODbL gibi üçüncü taraf açık lisanslarının kendi şartlarıyla verdiği hakları sınırlamaz. Uygulamanın dosyasına erişim, yalnızca proje sahibine ait özgün unsurlar bakımından yeniden dağıtım izni verildiği anlamına gelmez.</p>
+            <p><strong>Ücretsiz indirme ve kullanım:</strong> Herkes Namaz Vakti Okul'un herkese açık web adresini ziyaret edebilir, bağlantıyı paylaşabilir ve destekleyen tarayıcılarda uygulamayı telefonuna veya bilgisayarına ücretsiz olarak yükleyebilir. Bu izin, uygulamayı kişisel amaçlarla kullanmayı kapsar; üyelik açmak zorunlu değildir.</p>
+            <p><strong>Kaynak kodu ve özgün içerikler:</strong> Ücretsiz yükleme/kullanım izni; proje sahibinin haklarını kontrol ettiği özgün kaynak kodunu, tasarımı, ikonları veya metinleri başka bir ürünün parçası olarak yeniden yayımlama, değiştirilmiş sürümünü dağıtma ya da satma izni vermez. GitHub deposunun herkese açık olması, projeye ayrıca bir açık kaynak lisansı verildiği anlamına gelmez. Üçüncü taraf açık lisanslarının kendi koşulları bu sınırlamadan ayrıdır.</p>
             <p>Bu bildirim, yürürlükteki mevzuatın izin verdiği zorunlu istisnaları ortadan kaldırmaz. Kullanım, alıntı, yeniden yayınlama veya dağıtım izni için uygulamanın sahibi/yayıncısından önceden yazılı izin alınmalıdır. Üçüncü taraf açık lisansları kapsamındaki bileşenler için ise ilgili lisansın verdiği haklar ve şartlar geçerlidir.</p>
             <p><strong>Önemli:</strong> Bu telif bildirimi Namaz Vakti Okul'a ait özgün unsurları korumayı amaçlar; tek başına üçüncü taraf kaynakların lisans koşullarına uyulduğunu, her türlü kullanıma izin verildiğini veya sıfır hukuki risk bulunduğunu garanti etmez.</p>
             <p><strong>Üçüncü taraf hakları ve açık lisans istisnası:</strong> Open Admin Data tarafından yayımlanan il/ilçe koordinat veri kümesi CC BY 4.0; OpenStreetMap harita verileri ODbL 1.0 koşullarına tabidir. İl/ilçe verisi için Open Admin Data atfı, harita için OpenStreetMap atfı ayrı ayrı gösterilir. Uygulamanın bu kaynaklara yaptığı istekler ilgili servislerin kendi şartlarına tabidir. Namaz Vakti Okul'un özgün unsurları üzerindeki hak iddiası bu üçüncü taraf unsurlara genişletilmez. Üçüncü taraf materyalleri yalnızca kendilerine uygulanan lisansların verdiği haklar ve şartlar ölçüsünde kullanılabilir. CC BY 4.0 atfı il/ilçe koordinat verisinin yanında; OSM atfı ve ODbL bağlantısı ise harita içeriğinin yanında görünür tutulur.</p>
@@ -863,7 +875,7 @@ body{background-attachment:fixed}
 
 </main>
 
-<footer>© 2026 Namaz Vakti Okul · Sürüm 8.0 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti Okul · Sürüm 10.1 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1131,6 +1143,7 @@ async function loadPrayerTimes(){
     if(!today)throw new Error("Cihazın tarih bilgisi okunamadı; bugünün vakitleri hesaplanamadı.");
     prayerRecords=calculated;
     renderPrayerGrid(today);renderWeekly();
+    startPrayerReminderChecks();
     const cityName=province.options[province.selectedIndex]?.textContent||"";
     const districtName=district.options[district.selectedIndex]?.textContent||"";
     locationName=districtName+", "+cityName;
@@ -1322,7 +1335,6 @@ const themeSelect=$("themeSelect");themeSelect.value=safeGet("namazTheme")==="da
 themeSelect.addEventListener("change",()=>{applyTheme(themeSelect.value);safeSet("namazTheme",themeSelect.value)});
 // Önceki sürümün yalnızca bu projeye ait bildirim servis çalışanını kaldır.
 try{if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(reg=>{if(reg.active?.scriptURL.includes("namaz-bildirim-sw.js")||reg.waiting?.scriptURL.includes("namaz-bildirim-sw.js"))reg.unregister()}));}catch{}
-try{localStorage.removeItem("namazNotifications")}catch{}
 
 /* Haftalık vakit tablosu: loadPrayerTimes tarafından doldurulan aynı hesap kayıtlarını kullanır. */
 function renderWeekly(){const body=$("weeklyRows");if(!body)return;if(!prayerRecords.length){body.innerHTML='<tr><td colspan="7">Önce il ve ilçe seçerek vakitleri yükle.</td></tr>';return}const today=todayISOInTurkey();const rows=prayerRecords.filter(r=>r.date>=today).slice(0,7);body.innerHTML=rows.map(r=>`<tr><td>${escapeHtml(r.date)}</td><td>${r.Imsak}</td><td>${r.Gunes}</td><td>${r.Ogle}</td><td>${r.Ikindi}</td><td>${r.Aksam}</td><td>${r.Yatsi}</td></tr>`).join('');$("weeklyStatus").textContent=locationName?locationName+" · yaklaşık hesap":"Seçilen konum · yaklaşık hesap"}
@@ -1371,10 +1383,11 @@ let supabaseClient = null;
 function setSupabaseStatus(message, error=false){const el=$("supabaseStatus");if(el){el.textContent=message;el.classList.toggle("error",error)}}
 function updateAccountUI(user=null){
   const signedIn=!!user;
-  $("accountSessionLabel").textContent=signedIn?"Oturum açık: "+(user.email||"e-posta hesabı"):"Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.";
+  $("accountSessionLabel").textContent=signedIn?"Zaten kayıtlısınız. Oturum açık: "+(user.email||"e-posta hesabı"):"Oturum açılmadı. Daha önce hesap oluşturduysan 'Giriş yap' düğmesini kullan.";
   $("accountSignOut").hidden=!signedIn;
   $("accountSignIn").disabled=signedIn;
   $("accountSignUp").disabled=signedIn;
+  if(signedIn)setSupabaseStatus("Zaten kayıtlısınız. Hesabınız bu tarayıcıda açık; yeniden hesap oluşturmanız gerekmiyor.");
 }
 async function connectSupabase(){
   if(supabaseClient)return true;
@@ -1388,7 +1401,7 @@ async function connectSupabase(){
     updateAccountUI(data.session?.user||null);
     if(data.session?.user){try{await syncUserProfile(data.session.user);await loadNaflRecords();await loadTakvaProfile()}catch(error){setNaflStatus("Profil / kayıt erişimi kontrol edilmeli: "+error.message,true)}}else{loadTakvaLeaderboard().catch(()=>{})}
     supabaseClient.auth.onAuthStateChange((_event,session)=>{updateAccountUI(session?.user||null);if(session?.user){syncUserProfile(session.user).then(async()=>{await loadNaflRecords();await loadPrayerTrackerFromSupabase();await loadPrayerHistory();await loadTakvaProfile()}).catch(error=>setNaflStatus("Profil erişimi: "+error.message,true))}else{currentTrackerUserId=null;leagueOptedIn=false;renderTracker();loadPrayerHistory().catch(()=>{});setNaflStatus("Kayıtları görmek için giriş yap.");$("naflRecords").textContent="";setLeagueStatus("Lige katılmak için hesabına giriş yap.");loadTakvaLeaderboard().catch(()=>{})}});
-    setSupabaseStatus("Supabase bağlantısı kuruldu. Hesap oluşturabilir veya giriş yapabilirsin.");
+    setSupabaseStatus(data.session?.user?"Zaten kayıtlısınız. Oturumunuz otomatik olarak geri yüklendi.":"Supabase bağlantısı hazır. İstersen hesap oluşturabilir veya mevcut hesabınla giriş yapabilirsin.");
     return true;
   }catch(error){supabaseClient=null;setSupabaseStatus("Bağlantı kurulamadı: "+(error.message||"Bilinmeyen hata"),true);return false}
 }
@@ -1435,7 +1448,20 @@ $("accountSignUp").addEventListener("click",async()=>{
   if(!supabaseClient&&!await connectSupabase())return;
   const email=$("accountEmail").value.trim(),password=$("accountPassword").value;
   if(!email||password.length<6){setSupabaseStatus("E-posta adresini gir ve en az 6 karakterli bir şifre belirle.",true);return}
-  try{const {data,error}=await supabaseClient.auth.signUp({email,password});if(error)throw error;setSupabaseStatus(data.session?"Hesap oluşturuldu ve oturum açıldı.":"Kayıt isteği gönderildi. E-posta doğrulaması açıksa gelen kutunu kontrol et.");updateAccountUI(data.session?.user||null);if(data.session?.user){await syncUserProfile(data.session.user);await loadNaflRecords();await loadTakvaProfile()}}catch(error){setSupabaseStatus("Hesap oluşturulamadı: "+(error.message||"Bilinmeyen hata"),true)}
+  try{
+    const {data,error}=await supabaseClient.auth.signUp({email,password});
+    const errorText=String(error?.message||"").toLowerCase();
+    const alreadyRegistered=error&&(error.code==="user_already_exists"||/already registered|already exists|user exists/.test(errorText));
+    if(alreadyRegistered){setSupabaseStatus("Bu e-posta adresiyle zaten kayıtlısınız. Yeni hesap açmayın; 'Giriş yap' düğmesini kullanın.",true);return}
+    if(error)throw error;
+    if(data.user&&!data.session&&Array.isArray(data.user.identities)&&data.user.identities.length===0){
+      setSupabaseStatus("Bu e-posta adresiyle zaten kayıtlısınız. Mevcut hesabınızla 'Giriş yap' düğmesini kullanın.",true);
+      return;
+    }
+    setSupabaseStatus(data.session?"Hesap oluşturuldu ve oturum açıldı.":"Kayıt isteği gönderildi. E-posta doğrulaması açıksa gelen kutunu kontrol et.");
+    updateAccountUI(data.session?.user||null);
+    if(data.session?.user){await syncUserProfile(data.session.user);await loadNaflRecords();await loadTakvaProfile()}
+  }catch(error){setSupabaseStatus("Hesap oluşturulamadı: "+(error.message||"Bilinmeyen hata"),true)}
 });
 $("accountSignIn").addEventListener("click",async()=>{
   if(!supabaseClient&&!await connectSupabase())return;
@@ -1701,39 +1727,247 @@ $("examQuitButton").addEventListener("click",()=>{if(confirm("Sınavı bitirip s
 $("examRetryButton").addEventListener("click",startSchoolExam);
 $("examChooseGradeButton").addEventListener("click",()=>{$("examResultPanel").hidden=true;$("examStartPanel").hidden=false;updateExamBestInfo()});
 
-/* PWA yükleme: kurulu uygulamada tekrar yükleme istemi gösterilmez. */
+/* PWA yükleme: Android ve masaüstü Chrome/Edge istemi; iOS için Safari yönergesi. */
 let pendingInstallPrompt=null;
 const installButton=$("installAppButton");
-const isInstalledPWA=()=>window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.navigator.standalone===true || localStorage.getItem("nvo_pwa_installed_v1")==="yes";
-const showInstalledState=()=>{
+const installHelpStatus=$("installHelpStatus");
+function isRunningInstalled(){
+  try{return window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true}catch{return false}
+}
+function setInstallHelp(message){if(installHelpStatus)installHelpStatus.textContent=message}
+function platformInstallHelp(){
+  const ua=navigator.userAgent||"";
+  if(/iPhone|iPad|iPod/i.test(ua))return "iPhone/iPad: Safari'de Paylaş düğmesine dokun → Ana Ekrana Ekle → Ekle. Bu tarayıcıda otomatik kurulum penceresi yoktur.";
+  if(/Android/i.test(ua))return "Android: Chrome menüsünü (⋮) aç → 'Uygulamayı yükle' veya 'Ana ekrana ekle' seçeneğini seç. Seçenek görünmüyorsa sayfayı yenile.";
+  if(/Edg\//i.test(ua))return "Bilgisayar: Edge menüsü → Uygulamalar → Bu siteyi uygulama olarak yükle. Adres çubuğundaki yükle simgesini de kullanabilirsin.";
+  if(/Chrome\//i.test(ua))return "Bilgisayar: Chrome menüsü (⋮) → Yayınla, kaydet ve paylaş / Uygulamayı yükle. Adres çubuğunda yükle simgesi görünüyorsa onu seç.";
+  return "Bu tarayıcı otomatik yükleme sunmuyor olabilir. Android'de Chrome, bilgisayarda Chrome/Edge; iPhone/iPad'de Safari → Paylaş → Ana Ekrana Ekle yolunu kullan.";
+}
+function showInstallState(){
   if(!installButton)return;
-  installButton.textContent="✓ Uygulama zaten yüklü";
-  installButton.disabled=true;
-  installButton.setAttribute("aria-label","Uygulama zaten yüklü");
-};
-if(isInstalledPWA()){try{localStorage.setItem("nvo_pwa_installed_v1","yes");}catch{}showInstalledState();}
+  if(isRunningInstalled()){
+    installButton.textContent="✓ Uygulama zaten yüklü";
+    installButton.disabled=true;
+    installButton.setAttribute("aria-label","Uygulama zaten yüklü");
+    setInstallHelp("Namaz Vakti Okul bu cihazda uygulama olarak açık.");
+  }else{
+    installButton.disabled=false;
+    installButton.textContent="＋ Uygulamayı yükle";
+    installButton.removeAttribute("aria-label");
+  }
+}
+showInstallState();
 window.addEventListener("beforeinstallprompt",event=>{
-  if(isInstalledPWA()) { showInstalledState(); return; }
-  event.preventDefault(); pendingInstallPrompt=event;
-  if(installButton){installButton.hidden=false;installButton.textContent="＋ Uygulamayı yükle";installButton.disabled=false;}
+  if(isRunningInstalled()){showInstallState();return}
+  event.preventDefault();
+  pendingInstallPrompt=event;
+  if(installButton){installButton.hidden=false;installButton.disabled=false;installButton.textContent="＋ Uygulamayı yükle";}
+  setInstallHelp("Bu tarayıcıda yükleme penceresi hazır. 'Uygulamayı yükle' düğmesine dokun.");
 });
-window.addEventListener("appinstalled",()=>{pendingInstallPrompt=null;try{localStorage.setItem("nvo_pwa_installed_v1","yes");}catch{}showInstalledState();});
+window.addEventListener("appinstalled",()=>{
+  pendingInstallPrompt=null;
+  if(installButton){installButton.textContent="✓ Uygulama yüklendi";installButton.disabled=true;}
+  setInstallHelp("Uygulama yüklendi. Cihazındaki uygulama simgesinden açabilirsin.");
+});
 if(installButton){
   installButton.addEventListener("click",async()=>{
-    if(isInstalledPWA()){showInstalledState();return;}
+    if(isRunningInstalled()){showInstallState();return}
     if(pendingInstallPrompt){
-      const promptEvent=pendingInstallPrompt; pendingInstallPrompt=null;
-      await promptEvent.prompt(); const choice=await promptEvent.userChoice;
-      if(choice?.outcome==="accepted"){installButton.textContent="Yükleme başlatıldı";installButton.disabled=true;}
-      else{installButton.textContent="＋ Uygulamayı yükle";installButton.disabled=false;}
+      const promptEvent=pendingInstallPrompt;
+      pendingInstallPrompt=null;
+      try{
+        await promptEvent.prompt();
+        const choice=await promptEvent.userChoice;
+        if(choice?.outcome==="accepted"){
+          installButton.textContent="Yükleme başlatıldı";
+          installButton.disabled=true;
+          setInstallHelp("Kurulum penceresini tamamla. Uygulama cihazına eklenecek.");
+        }else{
+          installButton.textContent="＋ Uygulamayı yükle";
+          installButton.disabled=false;
+          setInstallHelp("Kurulum iptal edildi. Daha sonra yeniden deneyebilirsin.");
+        }
+      }catch(error){
+        installButton.disabled=false;
+        installButton.textContent="＋ Uygulamayı yükle";
+        setInstallHelp("Yükleme penceresi açılamadı. Tarayıcı menüsündeki yükleme seçeneğini kontrol et.");
+        console.warn("PWA kurulum istemi açılamadı:",error);
+      }
       return;
     }
-    installButton.textContent="Tarayıcı menüsünden 'Uygulamayı yükle' veya 'Ana ekrana ekle' seçeneğini kullan.";
+    setInstallHelp(platformInstallHelp());
   });
 }
-if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+let appServiceWorkerRegistration=null;
+const updateAppButton=$("updateAppButton");
+let isReloadingForUpdate=false;
+let updateWasRequested=false;
+function showUpdateAvailable(){
+  if(!updateAppButton)return;
+  updateAppButton.hidden=false;
+  updateAppButton.disabled=false;
+  updateAppButton.textContent="⬆ Güncelleme var · Güncelle";
+  setInstallHelp("Yeni sürüm indirildi. Güncelle düğmesine dokunarak etkinleştirebilirsin.");
 }
+function hideUpdateButton(){if(updateAppButton){updateAppButton.hidden=true;updateAppButton.disabled=false}}
+function watchServiceWorkerRegistration(reg){
+  appServiceWorkerRegistration=reg;
+  if(reg.waiting && navigator.serviceWorker.controller)showUpdateAvailable();
+  reg.addEventListener("updatefound",()=>{
+    const installing=reg.installing;
+    if(!installing)return;
+    installing.addEventListener("statechange",()=>{
+      if(installing.state==="installed" && navigator.serviceWorker.controller)showUpdateAvailable();
+    });
+  });
+  // Kontrol her uygulama açılışında, görünür olduğunda ve yaklaşık saatte bir yenilenir.
+  reg.update().catch(()=>{});
+  window.setInterval(()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})},60*60*1000);
+}
+if(updateAppButton){
+  updateAppButton.addEventListener("click",async()=>{
+    const reg=appServiceWorkerRegistration||await navigator.serviceWorker.getRegistration("./");
+    if(!reg){updateAppButton.textContent="Güncelleme kontrol edilemedi";return}
+    let waitingWorker=reg.waiting;
+    if(!waitingWorker){
+      try{await reg.update()}catch(error){console.warn("Güncelleme kontrolü başarısız:",error)}
+      waitingWorker=reg.waiting;
+    }
+    if(waitingWorker){
+      updateWasRequested=true;
+      updateAppButton.disabled=true;
+      updateAppButton.textContent="Güncelleniyor…";
+      waitingWorker.postMessage({type:"SKIP_WAITING"});
+    }else{
+      updateAppButton.textContent="Yeni sürüm henüz hazır değil";
+      window.setTimeout(hideUpdateButton,3000);
+    }
+  });
+}
+if("serviceWorker" in navigator && location.protocol==="https:"){
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    // İlk kurulumda sayfayı yeniden yükleme; yalnızca kullanıcı güncelleme istediğinde yenile.
+    if(!updateWasRequested||isReloadingForUpdate)return;
+    isReloadingForUpdate=true;
+    window.location.reload();
+  });
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>{
+    watchServiceWorkerRegistration(reg);
+    showInstallState();
+    if(isPrayerReminderEnabled())startPrayerReminderChecks();
+    document.addEventListener("visibilitychange",()=>{
+      if(document.visibilityState==="visible")reg.update().catch(()=>{});
+    });
+  }).catch(error=>{
+    console.error("PWA servis çalışanı kaydedilemedi:",error);
+    setInstallHelp("Uygulama güncelleme ve yükleme denetimi yapılamadı. İnternet bağlantısını kontrol edip tekrar dene.");
+  }));
+}
+
+/* Namaz hatırlatmaları: izin kullanıcının düğme tıklamasıyla alınır.
+   Öğle, ikindi, akşam ve yatsıdan 10 dakika önce bildirim verir; imsak ve güneş hariçtir.
+   Tarayıcı zamanlayıcıları uygulama tamamen kapalıyken çalışmayı garanti etmez. */
+const prayerReminderList=[["Öğle","Ogle"],["İkindi","Ikindi"],["Akşam","Aksam"],["Yatsı","Yatsi"]];
+const PRAYER_REMINDER_SETTING="nvoPrayerRemindersEnabledV2";
+let prayerReminderTimer=null;
+const prayerNotifyButton=$("prayerNotifyButton");
+const prayerNotifyStatus=$("prayerNotifyStatus");
+function setPrayerNotifyStatus(message){if(prayerNotifyStatus)prayerNotifyStatus.textContent=message}
+function isPrayerReminderEnabled(){return safeGet(PRAYER_REMINDER_SETTING)==="1"}
+function reminderStorageKey(date,key){return "nvoPrayerReminder:"+date+":"+key}
+function updatePrayerNotifyButton(){
+  if(!prayerNotifyButton)return;
+  const active=isPrayerReminderEnabled()&&!!window.Notification&&Notification.permission==="granted";
+  prayerNotifyButton.textContent=active?"🔕 Vakit bildirimlerini kapat":"🔔 Vakit bildirimlerini aç";
+}
+async function sendPrayerReminder(name,key,date){
+  const title=name+" vakti yaklaşıyor";
+  const body=name+" vaktine 10 dakika kaldı."+(locationName?" · "+locationName:"");
+  try{
+    const registration=appServiceWorkerRegistration||await navigator.serviceWorker.ready;
+    if(!registration?.showNotification)return false;
+    await registration.showNotification(title,{
+      body,
+      icon:"./icon-192.png",
+      badge:"./icon-192.png",
+      tag:"nvo-prayer-"+date+"-"+key,
+      renotify:false,
+      data:{url:"./"}
+    });
+    return true;
+  }catch(error){
+    console.warn("Namaz vakti bildirimi gösterilemedi:",error);
+    return false;
+  }
+}
+async function checkPrayerReminders(){
+  if(!isPrayerReminderEnabled()||!prayerRecords.length||!window.Notification||Notification.permission!=="granted")return;
+  const now=Date.now();
+  for(const record of prayerRecords){
+    const date=recordDateISO(record);
+    if(!date)continue;
+    for(const [name,key] of prayerReminderList){
+      const target=prayerDateTime(record,record[key]);
+      if(!target)continue;
+      const dueAt=target.getTime()-10*60*1000;
+      if(now>=dueAt&&now<target.getTime()&&!safeGet(reminderStorageKey(date,key))){
+        const shown=await sendPrayerReminder(name,key,date);
+        if(shown)safeSet(reminderStorageKey(date,key),"1");
+      }
+    }
+  }
+}
+function startPrayerReminderChecks(){
+  if(prayerReminderTimer){clearInterval(prayerReminderTimer);prayerReminderTimer=null;}
+  if(!isPrayerReminderEnabled()||!window.Notification||Notification.permission!=="granted")return;
+  checkPrayerReminders().catch(error=>console.warn("Hatırlatma kontrolü başarısız:",error));
+  prayerReminderTimer=setInterval(()=>checkPrayerReminders().catch(error=>console.warn("Hatırlatma kontrolü başarısız:",error)),15000);
+}
+function stopPrayerReminderChecks(){
+  if(prayerReminderTimer){clearInterval(prayerReminderTimer);prayerReminderTimer=null;}
+}
+async function togglePrayerReminders(){
+  if(isPrayerReminderEnabled()&&window.Notification&&Notification.permission==="granted"){
+    safeSet(PRAYER_REMINDER_SETTING,"0");
+    stopPrayerReminderChecks();
+    updatePrayerNotifyButton();
+    setPrayerNotifyStatus("Vakit bildirimleri bu cihazda kapatıldı. Tarayıcı izin ayarın değişmedi.");
+    return;
+  }
+  if(isPrayerReminderEnabled())safeSet(PRAYER_REMINDER_SETTING,"0");
+  if(!window.isSecureContext||!("Notification" in window)||!("serviceWorker" in navigator)){
+    setPrayerNotifyStatus("Bu tarayıcı kalıcı bildirimleri desteklemiyor. HTTPS bağlantısı ve servis çalışanı desteği gerekir.");
+    return;
+  }
+  try{
+    let permission=Notification.permission;
+    if(permission!=="granted")permission=await Notification.requestPermission();
+    if(permission!=="granted"){
+      setPrayerNotifyStatus("Bildirim izni verilmedi. İzin engellendiyse tarayıcının site ayarlarından bildirim iznini aç.");
+      return;
+    }
+    appServiceWorkerRegistration=appServiceWorkerRegistration||await navigator.serviceWorker.ready;
+    if(!appServiceWorkerRegistration?.showNotification)throw new Error("Bildirim servis çalışanı hazır değil.");
+    safeSet(PRAYER_REMINDER_SETTING,"1");
+    updatePrayerNotifyButton();
+    setPrayerNotifyStatus("Bildirimler açık: öğle, ikindi, akşam ve yatsıdan 10 dakika önce haber verilecek. İmsak ve güneş için bildirim gönderilmez. Bu sürümde zamanlayıcı site/PWA çalışırken kontrol eder; tamamen kapalıyken bildirim için sunucu taraflı Web Push gerekir.");
+    startPrayerReminderChecks();
+  }catch(error){
+    setPrayerNotifyStatus("Bildirimler açılamadı. Tarayıcı izinlerini ve uygulama bağlantısını kontrol et.");
+    console.error("Bildirim kurulumu başarısız:",error);
+  }
+}
+if(prayerNotifyButton){
+  updatePrayerNotifyButton();
+  if(isPrayerReminderEnabled()&&window.Notification&&Notification.permission==="granted"){
+    setPrayerNotifyStatus("Vakit bildirimleri açık. Öğle, ikindi, akşam ve yatsıdan 10 dakika önce haber verilir. Tarayıcı zamanlayıcısı nedeniyle site/PWA çalışır durumda olmalıdır; tamamen kapalıyken bildirim garantisi yoktur.");
+  }else if(window.Notification&&Notification.permission==="denied"){
+    setPrayerNotifyStatus("Bildirim izni tarayıcıda engellenmiş. Tarayıcı site ayarlarından izni açman gerekir.");
+  }
+  prayerNotifyButton.addEventListener("click",togglePrayerReminders);
+}
+window.addEventListener("focus",()=>{if(isPrayerReminderEnabled())checkPrayerReminders().catch(()=>{})});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&isPrayerReminderEnabled())checkPrayerReminders().catch(()=>{})});
 
 renderMemoryCard();renderQuiz();updateQuizProgress();updateDevelopmentDashboard();
 
