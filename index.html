@@ -20,7 +20,7 @@ body{
   linear-gradient(145deg,#061b17,#0b2b24 60%,#071e1a);
   color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
 }
-button,select,input{font:inherit}
+button,select,input,textarea{font:inherit}
 button{cursor:pointer}
 header{
   padding:22px max(5%,calc((100% - 1150px)/2));
@@ -69,11 +69,11 @@ main{max-width:1150px;margin:auto;padding:28px 18px 60px}
 .full{grid-column:1/-1}
 .field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
 label{font-size:13px;color:var(--muted)}
-select,input{
+select,input,textarea{
   background:#09251f;color:var(--text);border:1px solid #416453;
   border-radius:10px;padding:12px;width:100%;outline:none;
 }
-select:focus,input:focus{border-color:var(--gold)}
+select:focus,input:focus,textarea:focus{border-color:var(--gold)}
 .btn{
   border:1px solid #56806a;background:var(--green);color:white;
   border-radius:11px;padding:11px 15px;font-weight:bold;
@@ -117,7 +117,9 @@ select:focus,input:focus{border-color:var(--gold)}
 footer{text-align:center;color:#829d8e;font-size:12px;padding:25px}
 hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 @media(max-width:700px){
- header{padding:14px 16px}.header-date{font-size:11px}
+ header{padding:14px 16px}.header-date-wrap{text-align:right;flex:0 0 auto}
+.header-date{font-size:11px}
+.hijri-header-date{margin-top:3px;color:var(--gold);font-weight:700}
  main{padding:18px 12px 45px}.hero{padding:21px}
  .grid{grid-template-columns:1fr}.full{grid-column:auto}
  .prayer-grid{grid-template-columns:repeat(2,1fr)}
@@ -170,7 +172,7 @@ html[data-theme="light"]{color-scheme:light;--bg:#f7f3e8;--panel:#fffdf6;--panel
 html[data-theme="light"] body{background:linear-gradient(145deg,#f7f3e8,#e6f1e7);color:var(--text)}
 html[data-theme="light"] header{background:#fffdf4f2}
 html[data-theme="light"] .hero,html[data-theme="light"] .panel,html[data-theme="light"] .card{background:linear-gradient(135deg,#fffdf6,#e6f1e7);border-color:var(--line)}
-html[data-theme="light"] .menu-options,html[data-theme="light"] .menu-option,html[data-theme="light"] .menu-toggle,html[data-theme="light"] .tab,html[data-theme="light"] .btn.secondary,html[data-theme="light"] .prayer,html[data-theme="light"] .countdown,html[data-theme="light"] .calendar-day,html[data-theme="light"] select,html[data-theme="light"] input:not([type=checkbox]){background:#f7f8ed;color:var(--text);border-color:var(--line)}
+html[data-theme="light"] .menu-options,html[data-theme="light"] .menu-option,html[data-theme="light"] .menu-toggle,html[data-theme="light"] .tab,html[data-theme="light"] .btn.secondary,html[data-theme="light"] .prayer,html[data-theme="light"] .countdown,html[data-theme="light"] .calendar-day,html[data-theme="light"] select,html[data-theme="light"] input:not([type=checkbox]),html[data-theme="light"] textarea{background:#f7f8ed;color:var(--text);border-color:var(--line)}
 html[data-theme="light"] .menu-option.active,html[data-theme="light"] .tab.active,html[data-theme="light"] .calendar-day.selected,html[data-theme="light"] .btn:not(.secondary):not(.gold):not(.danger){background:#23674e;color:white}
 html[data-theme="light"] .prayer.next{background:#d9ead9;border-color:#94712c}
 html[data-theme="light"] .arabic,html[data-theme="light"] .meaning{color:#294c38}
@@ -201,17 +203,40 @@ html[data-theme="light"] .btn.danger{color:white}
 .league-avatar{width:54px;height:54px;min-width:54px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:#e3efe7;border:2px solid #8caf98}
 .league-avatar svg{display:block;width:100%;height:100%}
 .league-avatar.small{width:38px;height:38px;min-width:38px;border-width:1px}
-.league-table{width:100%;border-collapse:collapse;min-width:280px}
-.league-table th,.league-table td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-.league-table th{font-size:.86rem;color:var(--muted);font-weight:700}
+.league-table{width:100%;border-collapse:collapse;min-width:280px;background:#047857;border-radius:12px;overflow:hidden}
+.league-table th,.league-table td{padding:10px 9px;border-bottom:1px solid rgba(255,255,255,.24);text-align:left;vertical-align:middle;color:#fff!important}
+.league-table th{font-size:.86rem;color:#fff!important;font-weight:800;background:#065f46}
 .league-table td:first-child,.league-table th:first-child{text-align:center;width:64px}
 .league-person{display:flex;align-items:center;gap:9px;min-width:0}
 .league-person-name{font-weight:700;overflow-wrap:anywhere;color:#fff}
-.league-table td{color:#fff}
+.league-table td{color:#fff!important}
+.league-table .league-note,.league-table .league-rank-unknown,.league-table .league-count-unknown{color:#fff!important;opacity:1}
 .league-rank-unknown,.league-count-unknown{color:var(--muted);font-style:italic}
 .league-note{font-size:.88rem;color:var(--muted);line-height:1.55}
 .league-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 @media(max-width:560px){.league-profile-grid{grid-template-columns:1fr}.league-preview{max-width:100%}.quran-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* 7.0: Günlük gelişim, yüzde göstergeleri ve öğrenme araçları */
+.progress-track{height:12px;border-radius:99px;background:#244b3d;overflow:hidden;border:1px solid var(--line)}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#31a879,#e6c77b);border-radius:99px;transition:width .25s ease}
+.progress-stat{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 6px;font-size:14px}
+.stat-number{color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.feature-tile{border:1px solid var(--line);background:var(--panel2);border-radius:14px;padding:14px;min-width:0}
+.feature-tile strong{display:block;color:var(--gold);margin-bottom:6px}
+.memory-card{border:1px solid #8b7443;background:linear-gradient(145deg,#153e31,#0b2b24);border-radius:18px;padding:22px;text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.memory-card h3{color:var(--gold);margin:0}
+.memory-answer{font-size:1.05rem;line-height:1.7;color:#fff}
+.achievement{padding:13px;border-radius:13px;border:1px solid var(--line);background:var(--panel2);opacity:.58}
+.achievement.earned{opacity:1;border-color:#c9a95f;box-shadow:inset 0 0 0 1px #c9a95f33}
+.achievement .medal{font-size:25px;display:block;margin-bottom:6px}
+.quiz-choice{display:block;width:100%;text-align:left;margin:8px 0;white-space:normal}
+.weekly-topic{border-left:4px solid var(--gold);padding:14px 16px;background:var(--panel2);border-radius:0 14px 14px 0}
+html[data-theme="light"] .feature-tile,html[data-theme="light"] .weekly-topic{background:#edf4e9}
+html[data-theme="light"] .memory-card{background:linear-gradient(145deg,#e5f1e7,#fffdf6)}
+html[data-theme="light"] .memory-answer{color:#18352b}
+@media(max-width:560px){.feature-grid{grid-template-columns:1fr 1fr}.memory-card{padding:16px}}
 
 </style>
 </head>
@@ -237,6 +262,10 @@ html[data-theme="light"] .btn.danger{color:white}
       <button type="button" class="menu-option" data-page="threemonths"><span class="menu-icon">🌙</span><strong>Üç Aylar</strong></button>
       <button type="button" class="menu-option" data-page="mosques"><span class="menu-icon">🕌</span><strong>Camiler</strong></button>
       <button type="button" class="menu-option" data-page="quran"><span class="menu-icon">✦</span><strong>Kur'an Öğrenme</strong></button>
+      <button type="button" class="menu-option" data-page="progress"><span class="menu-icon">📊</span><strong>Gelişimim</strong></button>
+      <button type="button" class="menu-option" data-page="memorize"><span class="menu-icon">🧠</span><strong>Ezber Atölyesi</strong></button>
+      <button type="button" class="menu-option" data-page="quiz"><span class="menu-icon">❔</span><strong>Bilgi Sınavı</strong></button>
+      <button type="button" class="menu-option" data-page="weeklyTopic"><span class="menu-icon">🌿</span><strong>Haftanın Konusu</strong></button>
       <button type="button" class="menu-option" data-page="league"><span class="menu-icon">🏆</span><strong>Takva Ligi</strong></button>
       <button type="button" class="menu-option" data-page="settings"><span class="menu-icon">⚙</span><strong>Ayarlar</strong></button>
     </div>
@@ -245,7 +274,7 @@ html[data-theme="light"] .btn.danger{color:white}
     <div class="logo">☾</div>
     <div><h1>Namaz Vakti Okul</h1><small>İbadet ve öğrenme alanı</small></div>
   </div>
-  <div class="header-date" id="headerDate">Tarih yükleniyor</div>
+  <div class="header-date-wrap"><div class="header-date" id="headerDate">Tarih yükleniyor</div><div class="header-date hijri-header-date" id="headerHijriDate">Hicrî tarih yükleniyor</div></div>
 </header>
 
 <main>
@@ -327,6 +356,23 @@ html[data-theme="light"] .btn.danger{color:white}
         <h3>📖 Günün Hatırlatması</h3>
         <p>Bakara 153, sabır ve namazla yardım istemeyi ve sabredenlerin Allah'ın rahmet ve desteğiyle birlikte olduğunu hatırlatır.</p>
         <div class="source">Özgün anlam özeti · Bakara Suresi, 153</div>
+      </div>
+      <div class="panel full">
+        <h3>📊 Günlük Gelişim Özeti</h3>
+        <p>İlerlemelerini yüzdelik olarak takip et. Kayıtların bu tarayıcıda, giriş yaptıysan namaz işaretlerin hesabında da saklanır.</p>
+        <div class="feature-grid">
+          <div class="feature-tile"><strong>Namaz takibi</strong><div class="progress-stat"><span>Bugünkü tamamlanma</span><b class="stat-number" id="homePrayerPercent">0%</b></div><div class="progress-track"><div class="progress-fill" id="homePrayerBar"></div></div></div>
+          <div class="feature-tile"><strong>Kur'an harfleri</strong><div class="progress-stat"><span>Alıştırma ilerlemesi</span><b class="stat-number" id="homeQuranPercent">0%</b></div><div class="progress-track"><div class="progress-fill" id="homeQuranBar"></div></div></div>
+          <div class="feature-tile"><strong>Ezber çalışması</strong><div class="progress-stat"><span>Öğrenilen kartlar</span><b class="stat-number" id="homeMemoryPercent">0%</b></div><div class="progress-track"><div class="progress-fill" id="homeMemoryBar"></div></div></div>
+          <div class="feature-tile"><strong>Bilgi sınavı</strong><div class="progress-stat"><span>En iyi sonuç</span><b class="stat-number" id="homeQuizPercent">0%</b></div><div class="progress-track"><div class="progress-fill" id="homeQuizBar"></div></div></div>
+        </div>
+        <div class="progress-stat" style="margin-top:16px"><span>Genel gelişim ortalaman</span><b class="stat-number" id="homeOverallPercent">0%</b></div><div class="progress-track"><div class="progress-fill" id="homeOverallBar"></div></div>
+        <div style="margin-top:14px"><button class="btn secondary" type="button" data-open-page="progress">Tüm gelişimimi gör</button></div>
+      </div>
+      <div class="panel full">
+        <h3>🌿 Haftanın Konusu</h3>
+        <div class="weekly-topic"><h4 id="homeWeeklyTitle">Güzel ahlak ve günlük davranışlar</h4><p id="homeWeeklySummary" class="meaning">Güzel söz, dürüstlük, sabır ve yardımlaşma günlük hayatta uygulanabilecek önemli değerlerdir.</p></div>
+        <button class="btn secondary" type="button" data-open-page="weeklyTopic">Konuyu incele</button>
       </div>
     </div>
   </section>
@@ -547,7 +593,7 @@ html[data-theme="light"] .btn.danger{color:white}
     <div class="panel"><h3>🗓️ Haftalık Namaz Vakitleri</h3><p>Seçtiğin ilçe için önümüzdeki yedi günün yaklaşık vakitleri.</p><div class="table-wrap"><table class="weekly-table"><thead><tr><th>Tarih</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam</th><th>Yatsı</th></tr></thead><tbody id="weeklyRows"><tr><td colspan="7">Önce il ve ilçe seçerek vakitleri yükle.</td></tr></tbody></table></div><p class="status" id="weeklyStatus">Vakitler seçilen konumun yaklaşık astronomik hesabından üretilir.</p></div>
   </section>
   <section class="page" id="tracker">
-    <div class="panel"><h3>✓ Günlük Namaz Takip Çizelgesi</h3><p>Bugün kıldığın namazları işaretleyebilirsin. İşaretlerin şimdilik bu tarayıcıda saklanır; henüz Supabase ile eşitlenmez.</p><div id="prayerTracker" class="tracker-list"></div><p class="status" id="trackerProgress">Henüz işaretleme yapılmadı.</p><button class="btn secondary" id="trackerReset" type="button">Bugünkü işaretleri sıfırla</button></div>
+    <div class="panel"><h3>✓ Günlük Namaz Takip Çizelgesi</h3><p>Bugün kıldığın namazları işaretleyebilirsin. Giriş yaptıysan işaretlerin hesabına kaydedilir; giriş yapmadıysan bu tarayıcıda saklanır.</p><div id="prayerTracker" class="tracker-list"></div><p class="status" id="trackerProgress">Henüz işaretleme yapılmadı.</p><button class="btn secondary" id="trackerReset" type="button">Bugünkü işaretleri sıfırla</button></div>
   </section>
   <section class="page" id="nafl">
     <div class="panel">
@@ -593,7 +639,7 @@ html[data-theme="light"] .btn.danger{color:white}
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti Gen · Sürüm 6.0 · Üç aylar, cuma teması ve ibadet takip araçları</p>
+        <p class="muted">Namaz Vakti Gen · Sürüm 7.0 · Üç aylar, cuma teması ve ibadet takip araçları</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -609,7 +655,7 @@ html[data-theme="light"] .btn.danger{color:white}
         <div class="policy-note">
           <h3>Gizlilik açıklaması</h3>
           <div class="credits">
-            <p>İsteğe bağlı Supabase e-posta üyeliği kullanılabilir; reklam ve uygulama içi analiz aracı kullanılmaz. Üyelik açmadan da site kullanılabilir. Seçilen il/ilçe, indirilen koordinat listesi, tesbih sayacı ve günlük takip işaretleri bu tarayıcının yerel depolamasında saklanabilir. Bu sürüm günlük namaz takip kayıtlarını Supabase hesabına yüklemez; nafile kayıtları giriş yapıldığında hesaba kaydedilir. Namaz vakitleri cihazda hesaplandığı için namaz vakti API'sine konum veya ilçe isteği gönderilmez.</p>
+            <p>İsteğe bağlı Supabase e-posta üyeliği kullanılabilir; reklam ve uygulama içi analiz aracı kullanılmaz. Üyelik açmadan da site kullanılabilir. Seçilen il/ilçe, indirilen koordinat listesi, tesbih sayacı ve günlük takip işaretleri bu tarayıcının yerel depolamasında saklanabilir. Giriş yapan kullanıcının günlük namaz takip kayıtları kendi Supabase hesabıyla eşitlenir; giriş yapılmadığında işaretler bu tarayıcıda saklanır. Nafile kayıtları da giriş yapıldığında hesaba kaydedilir. Namaz vakitleri cihazda hesaplandığı için namaz vakti API'sine konum veya ilçe isteği gönderilmez.</p>
             <p>İl/ilçe koordinat listesi ilk olarak Open Admin Data'nın CORS destekli JSON API'sinden indirilir; API kullanılamazsa aynı veri kümesinin GitHub Raw üzerindeki CSV kopyası yedek olarak denenir. Bu hizmetlerin sağlayıcıları ve altyapı/CDN katmanları bağlantı sırasında IP adresi, istek zamanı ve tarayıcıya ilişkin olağan teknik verileri görebilir. Veri daha sonra bu tarayıcıda yerel önbellekten kullanılabilir. Kaynaklar: <a href="https://openadmindata.org/api/" target="_blank" rel="noopener noreferrer">Open Admin Data API belgeleri</a> ve <a href="https://github.com/open-admin-data/turkey-administrative-divisions/blob/main/data/all-flat.csv" target="_blank" rel="noopener noreferrer">yedek CSV dosyası</a>.</p>
             <p>“Konumumu Bul” seçildiğinde tarayıcı yeni GPS ölçümü ister. Koordinatlar kıble ve yaklaşık namaz vakti hesabı için bu cihazda işlenir; ters coğrafi kodlama servisine gönderilmez ve uygulamanın kendi sunucusuna yüklenmez.</p>
             <p>“Yakınımdaki Camileri Haritada Gör” düğmesi konumu bu cihazda alır ve iki ondalık basamağa yuvarlayarak bir OpenStreetMap bağlantısı hazırlar. Koordinat, yalnızca ekranda oluşan harita bağlantısını sen açtığında OpenStreetMap sitesine gider. OSM sayfasını açtığında OpenStreetMap sağlayıcısı IP adresi, tarayıcı ve istek zamanı gibi olağan bağlantı verilerini kendi sistemlerinde işleyebilir. Bu uygulama doğrudan Overpass API sorgusu göndermez ve cami sonuçlarını kendi önbelleğine kaydetmez.</p>
@@ -641,6 +687,52 @@ html[data-theme="light"] .btn.danger{color:white}
       <p class="meaning">Bu bölüm başlangıç alıştırmasıdır; doğru mahreç için bir öğreticiden destek alabilirsin.</p>
     </div>
   </section>
+  <section class="page" id="progress">
+    <div class="panel">
+      <h3>📊 Kişisel Gelişim Takvimi</h3>
+      <p>Namaz takibinin günlük, haftalık ve aylık yüzdelerini incele. Yüzdeler yalnızca kaydedilmiş işaretlere dayanır; ibadetin değerini ölçmez.</p>
+      <div class="feature-grid">
+        <div class="feature-tile"><strong>Bugün</strong><div class="progress-stat"><span>5 vakit</span><b class="stat-number" id="progressToday">0%</b></div><div class="progress-track"><div class="progress-fill" id="progressTodayBar"></div></div></div>
+        <div class="feature-tile"><strong>Son 7 gün</strong><div class="progress-stat"><span>35 vakit</span><b class="stat-number" id="progressWeek">0%</b></div><div class="progress-track"><div class="progress-fill" id="progressWeekBar"></div></div></div>
+        <div class="feature-tile"><strong>Son 30 gün</strong><div class="progress-stat"><span>150 vakit</span><b class="stat-number" id="progressMonth">0%</b></div><div class="progress-track"><div class="progress-fill" id="progressMonthBar"></div></div></div>
+      </div>
+      <div class="article"><h4>Son 7 günlük görünüm</h4><div id="progressWeekDays" class="feature-grid"></div><p id="progressSyncStatus" class="status">Kayıtlar hazırlanıyor...</p></div>
+      <div class="article"><h4>🏅 Başarı rozetleri</h4><p class="meaning">Rozetler, tamamladığın öğrenme ve takip adımlarını hatırlatır.</p><div id="achievementGrid" class="feature-grid"></div></div>
+      <button class="btn secondary" type="button" data-open-page="tracker">Namaz takibine git</button>
+    </div>
+  </section>
+
+  <section class="page" id="memorize">
+    <div class="panel">
+      <h3>🧠 Ezber Atölyesi</h3>
+      <p>Kısa bilgi kartlarıyla hatırlama çalışması yap. Önce soruyu düşün, ardından cevabı aç. Öğrendiklerini işaretleyerek ilerlemeni kaydet.</p>
+      <div class="memory-card"><small id="memoryCardCount" class="source">Kart 1</small><h3 id="memoryQuestion">İslam'ın şartları kaçtır?</h3><div id="memoryAnswer" class="memory-answer" hidden></div></div>
+      <div class="league-actions"><button class="btn gold" type="button" id="memoryReveal">Cevabı göster</button><button class="btn" type="button" id="memoryLearned">Öğrendim</button><button class="btn secondary" type="button" id="memoryNext">Sonraki kart</button></div>
+      <p id="memoryStatus" class="status" aria-live="polite">Öğrendiğin kartlar bu tarayıcıda saklanır.</p>
+      <div class="progress-stat"><span>Ezber kartları ilerlemesi</span><b class="stat-number" id="memoryPercent">0%</b></div><div class="progress-track"><div class="progress-fill" id="memoryBar"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="quiz">
+    <div class="panel">
+      <h3>❔ İslami Bilgi Sınavı</h3>
+      <p>Temel bilgilerden oluşan kısa bir tekrar sınavı. Sorular öğretici amaçlıdır; ayrıntılı dinî hükümler için güvenilir kaynaklara başvur.</p>
+      <div class="article"><small id="quizCounter" class="source">Soru 1 / 5</small><h4 id="quizQuestion">İslam'ın şartları kaçtır?</h4><div id="quizChoices"></div><p id="quizFeedback" class="status" aria-live="polite"></p></div>
+      <button class="btn secondary" type="button" id="quizNext" disabled>Sonraki soru</button>
+      <p id="quizResult" class="status"></p>
+      <div class="progress-stat"><span>En iyi sınav sonucum</span><b class="stat-number" id="quizBest">0%</b></div><div class="progress-track"><div class="progress-fill" id="quizBestBar"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="weeklyTopic">
+    <div class="panel">
+      <h3>🌿 Haftanın İslami Konusu</h3>
+      <div class="weekly-topic"><h4>Güzel ahlak: Dürüstlük, sabır ve yardımlaşma</h4><p class="meaning">Güzel ahlak, insanlarla ilişkilerde doğruluğu, adaleti, nezaketi ve merhameti gözetmektir. Günlük hayatta verilen sözü tutmak, başkasının hakkına saygı göstermek, ihtiyaç sahibine destek olmak ve öfke anında ölçülü davranmak bu konunun örnekleridir.</p></div>
+      <div class="article"><h4>Bu hafta deneyebileceğin küçük adımlar</h4><ul class="list"><li>Bir konuda doğruyu söylemeye özellikle dikkat et.</li><li>Bir kişiyi dikkatle dinle ve sözünü kesme.</li><li>Yapabileceğin küçük bir yardımı karşılık beklemeden yap.</li><li>Bir anlaşmazlıkta adil ve nazik bir dil kullan.</li></ul></div>
+      <div class="article"><h4>Kendini değerlendir</h4><p class="meaning">Bu hafta güzel ahlak konusunda öğrendiğin bir davranışı not et. Bu alan kişisel not olarak cihazında saklanır.</p><textarea id="weeklyReflection" rows="4" placeholder="Bu hafta öğrendiğim / uyguladığım davranış..."></textarea><button class="btn secondary" type="button" id="saveReflection">Notumu kaydet</button><p id="reflectionStatus" class="status"></p></div>
+    </div>
+  </section>
+
   <section class="page" id="league">
     <div class="panel">
       <h3>🏆 Takva Ligi</h3>
@@ -679,7 +771,7 @@ html[data-theme="light"] .btn.danger{color:white}
   </section>
 </main>
 
-<footer>© 2026 Namaz Vakti Gen · Sürüm 6.0 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti Gen · Sürüm 7.0 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -700,7 +792,7 @@ let locationName = "", menuOpen = false, calendarYear, calendarMonth, selectedCa
 let compassHeading = null, showSeconds = true;
 let cityLoadToken = 0, districtLoadToken = 0, prayerLoadToken = 0;
 const prayerList = [["İmsak","Imsak"],["Güneş","Gunes"],["Öğle","Ogle"],["İkindi","Ikindi"],["Akşam","Aksam"],["Yatsı","Yatsi"]];
-const countdownPrayers = [["İmsak","Imsak"],["Öğle","Ogle"],["İkindi","Ikindi"],["Akşam","Aksam"],["Yatsı","Yatsi"]];
+const countdownPrayers = [["İmsak","Imsak","İmsağa kalan süre"],["Güneş","Gunes","Güneşin doğmasına kalan süre"],["Öğle","Ogle","Öğle vaktine kalan süre"],["İkindi","Ikindi","İkindi vaktine kalan süre"],["Akşam","Aksam","Akşam vaktine kalan süre"],["Yatsı","Yatsi","Yatsı vaktine kalan süre"]];
 const CACHE_TTL = 30 * 24 * 60 * 60 * 1000;
 const GEO_CACHE_TTL = 30 * 24 * 60 * 60 * 1000; // Open Admin Data listesini en fazla 30 gün yerel önbellekte tut
 // Veri sunucusuna erişilemiyorsa il seçimi menüsü yine boş kalmasın.
@@ -865,12 +957,18 @@ function updateCountdown(){
   if(!prayerRecords.length)return;
   const now=Date.now();let upcoming=null;
   const records=[...prayerRecords].sort((a,b)=>(recordDateISO(a)||"").localeCompare(recordDateISO(b)||""));
-  for(const record of records){for(const [name,key] of countdownPrayers){const date=prayerDateTime(record,record[key]);if(date&&date.getTime()>now){upcoming={name,key,date,record};break}}if(upcoming)break}
+  for(const record of records){
+    for(const [name,key,label] of countdownPrayers){
+      const date=prayerDateTime(record,record[key]);
+      if(date&&date.getTime()>now){upcoming={name,key,label,date,record};break}
+    }
+    if(upcoming)break;
+  }
   if(!upcoming){$("nextName").textContent="Vakit verisi sona erdi";$("remaining").textContent="--:--:--";$("nextHint").textContent="Yeni vakit verisi henüz bulunamadı.";return}
   const diff=Math.max(0,upcoming.date.getTime()-now);const hours=Math.floor(diff/3600000),minutes=Math.floor((diff%3600000)/60000),seconds=Math.floor((diff%60000)/1000);
-  $("nextName").textContent="Sıradaki: "+upcoming.name;
+  $("nextName").textContent=upcoming.label;
   $("remaining").textContent=String(hours).padStart(2,"0")+":"+String(minutes).padStart(2,"0")+(showSeconds?":"+String(seconds).padStart(2,"0"):"");
-  $("nextHint").textContent=recordDate(upcoming.record)!==todayInTurkey()?"Bir sonraki günün ilk namaz vakti.":"Vaktin başlamasına kalan süre.";
+  $("nextHint").textContent=recordDate(upcoming.record)!==todayInTurkey()?"Bir sonraki günün vakti.":"Vaktin başlamasına kalan süre.";
   document.querySelectorAll(".prayer[data-prayer]").forEach(card=>card.classList.toggle("next",card.dataset.prayer===upcoming.key));
 }
 function saveLocation(){if(province.value&&district.value)safeSet("namazLocation",JSON.stringify({city:String(province.value),district:String(district.value),cityName:province.options[province.selectedIndex]?.textContent,districtName:district.options[district.selectedIndex]?.textContent}))}
@@ -1136,14 +1234,43 @@ try{localStorage.removeItem("namazNotifications")}catch{}
 
 /* Haftalık vakit tablosu: loadPrayerTimes tarafından doldurulan aynı hesap kayıtlarını kullanır. */
 function renderWeekly(){const body=$("weeklyRows");if(!body)return;if(!prayerRecords.length){body.innerHTML='<tr><td colspan="7">Önce il ve ilçe seçerek vakitleri yükle.</td></tr>';return}const today=todayISOInTurkey();const rows=prayerRecords.filter(r=>r.date>=today).slice(0,7);body.innerHTML=rows.map(r=>`<tr><td>${escapeHtml(r.date)}</td><td>${r.Imsak}</td><td>${r.Gunes}</td><td>${r.Ogle}</td><td>${r.Ikindi}</td><td>${r.Aksam}</td><td>${r.Yatsi}</td></tr>`).join('');$("weeklyStatus").textContent=locationName?locationName+" · yaklaşık hesap":"Seçilen konum · yaklaşık hesap"}
-/* Namaz takip verileri yalnızca bu tarayıcının yerel depolamasında tutulur. */
-const trackerNames=[["imsak","Sabah"],["ogle","Öğle"],["ikindi","İkindi"],["aksam","Akşam"],["yatsi","Yatsı"]];
-function trackerKey(){return "namazTracker:"+todayISOInTurkey()}
-function renderTracker(){const host=$("prayerTracker");if(!host)return;let saved={};try{saved=JSON.parse(localStorage.getItem(trackerKey())||"{}")}catch{}host.innerHTML=trackerNames.map(([key,name])=>`<label class="tracker-item"><input type="checkbox" data-tracker="${key}" ${saved[key]?"checked":""}><span>${name}</span></label>`).join('');host.querySelectorAll('[data-tracker]').forEach(input=>input.addEventListener('change',saveTracker));updateTrackerProgress()}
-function saveTracker(){const data={};document.querySelectorAll('[data-tracker]').forEach(input=>data[input.dataset.tracker]=input.checked);try{localStorage.setItem(trackerKey(),JSON.stringify(data))}catch{}updateTrackerProgress();if(leagueOptedIn&&supabaseClient)syncDailyPrayerTotal().catch(error=>setLeagueStatus("Namaz sayısı eşitlenemedi: "+error.message,true))}
-function updateTrackerProgress(){const checked=document.querySelectorAll('[data-tracker]:checked').length;$("trackerProgress").textContent=`Bugün ${checked}/5 vakit işaretlendi.`}
-$("trackerReset").addEventListener('click',()=>{try{localStorage.removeItem(trackerKey())}catch{}renderTracker();if(leagueOptedIn&&supabaseClient)syncDailyPrayerTotal().catch(error=>setLeagueStatus("Sıfırlanan sayı eşitlenemedi: "+error.message,true))});
-function updateThreeMonths(){try{const now=new Date();const hijri=new Intl.DateTimeFormat('tr-TR-u-ca-islamic', {timeZone:'Europe/Istanbul',day:'numeric',month:'long',year:'numeric'}).format(now);const month=new Intl.DateTimeFormat('en-US-u-ca-islamic',{timeZone:'Europe/Istanbul',month:'long'}).format(now);$("hijriMonthNow").textContent="Bugünün Hicrî tarihi: "+hijri;const names={Rajab:"Recep ayındayız. Ramazan'a hazırlık için güzel alışkanlıklar oluşturabilirsin.",Shaʻban:"Şaban ayındayız. Ramazan'a hazırlık ve iyilikleri artırma zamanı.","Jumada II":"Recep ayına yaklaşırken üç aylar hakkında bilgi edinebilirsin.",Ramadan:"Ramazan ayındayız. Oruç, dua, Kur'an ve yardımlaşmaya zaman ayır.","Dhuʻl-Qiʻdah":"Zilkade ayındayız. Üç aylar dönemi bu yıl için tamamlandı.","Dhuʻl-Hijjah":"Zilhicce ayındayız. Kurban Bayramı ve hac günleri bu ay içindedir."};$("hijriMonthMessage").textContent=names[month]||"Hicrî takvimi takip ederek Recep, Şaban ve Ramazan aylarına hazırlanabilirsin."}catch{$("hijriMonthNow").textContent="Hicrî takvim";$ ("hijriMonthMessage").textContent="Bu tarayıcı Hicrî takvimi desteklemiyor."}}
+/* Namaz takip verileri: yerel yedek + giriş yapan kullanıcı için Supabase senkronizasyonu. */
+const trackerNames=[ ["imsak","Sabah"],["ogle","Öğle"],["ikindi","İkindi"],["aksam","Akşam"],["yatsi","Yatsı"] ];
+let currentTrackerUserId=null;
+function trackerKey(date=todayISOInTurkey()){return currentTrackerUserId?"namazTracker:"+currentTrackerUserId+":"+date:"namazTracker:"+date}
+function readLocalTracker(date=todayISOInTurkey()){try{return JSON.parse(safeGet(trackerKey(date))||"{}")}catch{return {}}}
+function getTrackerValues(){const data={};document.querySelectorAll('[data-tracker]').forEach(input=>data[input.dataset.tracker]=input.checked);return data}
+function applyTrackerValues(data){document.querySelectorAll('[data-tracker]').forEach(input=>{input.checked=!!data?.[input.dataset.tracker]})}
+function renderTracker(){const host=$("prayerTracker");if(!host)return;const saved=readLocalTracker();host.innerHTML=trackerNames.map(([key,name])=>`<label class="tracker-item"><input type="checkbox" data-tracker="${key}" ${saved[key]?"checked":""}><span>${name}</span></label>`).join('');host.querySelectorAll('[data-tracker]').forEach(input=>input.addEventListener('change',saveTracker));updateTrackerProgress();updateDevelopmentDashboard()}
+async function saveTracker(){const data=getTrackerValues();safeSet(trackerKey(),JSON.stringify(data));updateTrackerProgress();updateLeaguePreview();updateDevelopmentDashboard();if(supabaseClient){try{await syncDailyPrayerTotal()}catch(error){const el=$("progressSyncStatus");if(el)el.textContent="Hesaba eşitlenemedi: "+error.message}}}
+function updateTrackerProgress(){const checked=document.querySelectorAll('[data-tracker]:checked').length;const percent=Math.round(checked/5*100);$("trackerProgress").textContent=`Bugün ${checked}/5 vakit işaretlendi · ${percent}%`;const hp=$("homePrayerPercent"),hb=$("homePrayerBar");if(hp)hp.textContent=percent+"%";if(hb)hb.style.width=percent+"%";const tp=$("progressToday"),tb=$("progressTodayBar");if(tp)tp.textContent=percent+"%";if(tb)tb.style.width=percent+"%"}
+$("trackerReset").addEventListener('click',async()=>{const data={imsak:false,ogle:false,ikindi:false,aksam:false,yatsi:false};safeSet(trackerKey(),JSON.stringify(data));applyTrackerValues(data);updateTrackerProgress();updateDevelopmentDashboard();if(supabaseClient){try{await syncDailyPrayerTotal()}catch(error){setTimeStatus("Takip sıfırlaması hesaba eşitlenemedi: "+error.message,true)}}});
+async function loadPrayerTrackerFromSupabase(){
+ if(!supabaseClient)return;
+ const {data:{user},error:userError}=await supabaseClient.auth.getUser();if(userError)throw userError;if(!user)return;
+ currentTrackerUserId=user.id;
+ const prayer_date=todayISOInTurkey();
+ const {data,error}=await supabaseClient.from("prayer_records").select("fajr,dhuhr,asr,maghrib,isha").eq("user_id",user.id).eq("prayer_date",prayer_date).maybeSingle();
+ if(error)throw error;
+ if(data){const values={imsak:!!data.fajr,ogle:!!data.dhuhr,ikindi:!!data.asr,aksam:!!data.maghrib,yatsi:!!data.isha};safeSet(trackerKey(),JSON.stringify(values));applyTrackerValues(values)}
+ else {const local=readLocalTracker();applyTrackerValues(local)}
+ updateTrackerProgress();updateDevelopmentDashboard();
+}
+async function loadPrayerHistory(){
+ const host=$("progressWeekDays");if(!host)return;
+ const today=todayISOInTurkey();const todayDate=new Date(today+"T12:00:00+03:00");let rows=[],historyKey="namazPrayerHistoryCache:guest";
+ if(supabaseClient){try{const {data:{user}}=await supabaseClient.auth.getUser();if(user){historyKey="namazPrayerHistoryCache:"+user.id;const {data,error}=await supabaseClient.from("prayer_records").select("prayer_date,fajr,dhuhr,asr,maghrib,isha").eq("user_id",user.id).gte("prayer_date",new Date(todayDate.getTime()-29*86400000).toISOString().slice(0,10)).lte("prayer_date",today).order("prayer_date",{ascending:false});if(error)throw error;rows=data||[];safeSet(historyKey,JSON.stringify(rows));$("progressSyncStatus").textContent="Son 30 günlük kayıtlar hesabından yüklendi."}}catch(error){$("progressSyncStatus").textContent="Hesap geçmişi alınamadı; bu cihazdaki kayıtlar gösteriliyor."}}
+ if(!rows.length){try{rows=JSON.parse(safeGet(historyKey)||"[]")}catch{rows=[]}}
+ const localRows=[];for(let i=0;i<30;i++){const d=new Date(todayDate.getTime()-i*86400000);const key=d.toISOString().slice(0,10);let v={};if(key===today)v=getTrackerValues();else v=readLocalTracker(key);if(Object.values(v).some(Boolean))localRows.push({prayer_date:key,fajr:!!v.imsak,dhuhr:!!v.ogle,asr:!!v.ikindi,maghrib:!!v.aksam,isha:!!v.yatsi})}
+ const byDate=new Map(rows.map(r=>[r.prayer_date,r]));localRows.forEach(r=>{if(!byDate.has(r.prayer_date))byDate.set(r.prayer_date,r)});rows=[...byDate.values()];
+ const count=r=>[r.fajr,r.dhuhr,r.asr,r.maghrib,r.isha].filter(Boolean).length;
+ const weekRows=Array.from({length:7},(_,i)=>{const d=new Date(todayDate.getTime()-i*86400000);const key=d.toISOString().slice(0,10);return rows.find(r=>r.prayer_date===key)||{prayer_date:key,fajr:false,dhuhr:false,asr:false,maghrib:false,isha:false}});
+ const weekDone=weekRows.reduce((a,r)=>a+count(r),0),monthDone=rows.reduce((a,r)=>a+count(r),0);
+ const weekPct=Math.round(weekDone/35*100),monthPct=Math.round(monthDone/150*100);
+ $("progressWeek").textContent=weekPct+"%";$("progressWeekBar").style.width=weekPct+"%";$("progressMonth").textContent=monthPct+"%";$("progressMonthBar").style.width=monthPct+"%";
+ host.innerHTML=weekRows.slice().reverse().map(r=>{const n=count(r),pct=Math.round(n/5*100),label=new Intl.DateTimeFormat("tr-TR",{weekday:"short",day:"numeric",month:"short",timeZone:"Europe/Istanbul"}).format(new Date(r.prayer_date+"T12:00:00+03:00"));return `<div class="feature-tile"><strong>${escapeHtml(label)}</strong><div class="progress-stat"><span>${n}/5 vakit</span><b class="stat-number">${pct}%</b></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`}).join("");
+}
+function updateThreeMonths(){try{const now=new Date();const hijri=new Intl.DateTimeFormat('tr-TR-u-ca-islamic-umalqura', {timeZone:'Europe/Istanbul',day:'numeric',month:'long',year:'numeric'}).format(now);if($("headerHijriDate"))$("headerHijriDate").textContent="Hicrî: "+hijri;const month=new Intl.DateTimeFormat('en-US-u-ca-islamic',{timeZone:'Europe/Istanbul',month:'long'}).format(now);$("hijriMonthNow").textContent="Bugünün Hicrî tarihi: "+hijri;const names={Rajab:"Recep ayındayız. Ramazan'a hazırlık için güzel alışkanlıklar oluşturabilirsin.",Shaʻban:"Şaban ayındayız. Ramazan'a hazırlık ve iyilikleri artırma zamanı.","Jumada II":"Recep ayına yaklaşırken üç aylar hakkında bilgi edinebilirsin.",Ramadan:"Ramazan ayındayız. Oruç, dua, Kur'an ve yardımlaşmaya zaman ayır.","Dhuʻl-Qiʻdah":"Zilkade ayındayız. Üç aylar dönemi bu yıl için tamamlandı.","Dhuʻl-Hijjah":"Zilhicce ayındayız. Kurban Bayramı ve hac günleri bu ay içindedir."};$("hijriMonthMessage").textContent=names[month]||"Hicrî takvimi takip ederek Recep, Şaban ve Ramazan aylarına hazırlanabilirsin."}catch{$("hijriMonthNow").textContent="Hicrî takvim";$ ("hijriMonthMessage").textContent="Bu tarayıcı Hicrî takvimi desteklemiyor."}}
 
 /* Supabase Auth ve kullanıcıya özel profil / nafile kayıt senkronizasyonu. */
 const SUPABASE_URL = "https://gdwzsrvwsbydhjtpsuha.supabase.co";
@@ -1167,8 +1294,8 @@ async function connectSupabase(){
     const {data,error}=await supabaseClient.auth.getSession();
     if(error)throw error;
     updateAccountUI(data.session?.user||null);
-    if(data.session?.user){try{await syncUserProfile(data.session.user);await loadNaflRecords();await loadTakvaProfile()}catch(error){setNaflStatus("Profil / kayıt erişimi kontrol edilmeli: "+error.message,true)}}
-    supabaseClient.auth.onAuthStateChange((_event,session)=>{updateAccountUI(session?.user||null);if(session?.user){syncUserProfile(session.user).then(async()=>{await loadNaflRecords();await loadTakvaProfile()}).catch(error=>setNaflStatus("Profil erişimi: "+error.message,true))}else{leagueOptedIn=false;setNaflStatus("Kayıtları görmek için giriş yap.");$("naflRecords").textContent="";setLeagueStatus("Lige katılmak için hesabına giriş yap.");loadTakvaLeaderboard().catch(()=>{})}});
+    if(data.session?.user){try{await syncUserProfile(data.session.user);await loadNaflRecords();await loadTakvaProfile()}catch(error){setNaflStatus("Profil / kayıt erişimi kontrol edilmeli: "+error.message,true)}}else{loadTakvaLeaderboard().catch(()=>{})}
+    supabaseClient.auth.onAuthStateChange((_event,session)=>{updateAccountUI(session?.user||null);if(session?.user){syncUserProfile(session.user).then(async()=>{await loadNaflRecords();await loadPrayerTrackerFromSupabase();await loadPrayerHistory();await loadTakvaProfile()}).catch(error=>setNaflStatus("Profil erişimi: "+error.message,true))}else{currentTrackerUserId=null;leagueOptedIn=false;renderTracker();loadPrayerHistory().catch(()=>{});setNaflStatus("Kayıtları görmek için giriş yap.");$("naflRecords").textContent="";setLeagueStatus("Lige katılmak için hesabına giriş yap.");loadTakvaLeaderboard().catch(()=>{})}});
     setSupabaseStatus("Supabase bağlantısı kuruldu. Hesap oluşturabilir veya giriş yapabilirsin.");
     return true;
   }catch(error){supabaseClient=null;setSupabaseStatus("Bağlantı kurulamadı: "+(error.message||"Bilinmeyen hata"),true);return false}
@@ -1247,7 +1374,7 @@ function letterQuiz(){
  const choices=[name,quranLetters[(letterIndex+5)%28][1],quranLetters[(letterIndex+11)%28][1]];
  const shift=letterIndex%3; const ordered=choices.slice(shift).concat(choices.slice(0,shift));
  $("letterChoices").replaceChildren();
- ordered.forEach(choice=>{const btn=document.createElement("button");btn.type="button";btn.className="btn secondary";btn.textContent=choice;btn.addEventListener("click",()=>{$("letterFeedback").textContent=choice===name?"Doğru!":"Tekrar dene."});$("letterChoices").appendChild(btn)});
+ ordered.forEach(choice=>{const btn=document.createElement("button");btn.type="button";btn.className="btn secondary";btn.textContent=choice;btn.addEventListener("click",()=>{const correct=choice===name;$("letterFeedback").textContent=correct?"Doğru!":"Tekrar dene.";const attempts=Number(safeGet("namazQuranAttempts")||0)+1;const hits=Number(safeGet("namazQuranCorrect")||0)+(correct?1:0);safeSet("namazQuranAttempts",String(attempts));safeSet("namazQuranCorrect",String(hits));updateDevelopmentDashboard()});$("letterChoices").appendChild(btn)});
 }
 $("nextLetter").addEventListener("click",()=>{letterIndex=(letterIndex+1)%quranLetters.length;letterQuiz()});
 let leagueOptedIn=false;
@@ -1303,16 +1430,12 @@ function renderLeagueTable(rows){
  }).join("");
 }
 async function loadTakvaLeaderboard(){
- if(!supabaseClient){
-  $("leagueTableBody").innerHTML='<tr><td colspan="3" class="league-note">Tabloyu görmek için Supabase bağlantısını kur.</td></tr>';
-  return;
- }
+ const cacheKey="namazTakvaLeaderboardCache";
+ if(!supabaseClient){const cached=safeGet(cacheKey);if(cached){try{renderLeagueTable(JSON.parse(cached));return}catch{}}return;}
+ const cached=safeGet(cacheKey);if(cached){try{renderLeagueTable(JSON.parse(cached))}catch{}}
  const {data,error}=await supabaseClient.rpc("get_takva_leaderboard");
- if(error){
-  $("leagueTableBody").innerHTML='<tr><td colspan="3" class="league-note">Takva Ligi veritabanı kurulumu henüz tamamlanmadı. Ek SQL dosyasını Supabase SQL Editor bölümünde çalıştır.</td></tr>';
-  throw error;
- }
- renderLeagueTable(data||[]);
+ if(error){if(!cached)$ ("leagueTableBody").innerHTML='<tr><td colspan="3" class="league-note">Puan tablosuna şu an ulaşılamıyor. Bağlantı gelince yeniden dene.</td></tr>';throw error;}
+ const rows=data||[];safeSet(cacheKey,JSON.stringify(rows));renderLeagueTable(rows);
 }
 async function loadTakvaProfile(){
  if(!supabaseClient)return;
@@ -1327,10 +1450,13 @@ async function loadTakvaProfile(){
  $("leagueAvatarStyle").value=leagueAvatarStyle;
  updateAvatarPreview();
  setLeagueStatus(leagueOptedIn?"Takva Ligi'ne katıldın. Avatarını veya görünen adını değiştirip profili yeniden kaydedebilirsin.":"Henüz lige katılmadın. İstersen profilini seçip katılabilirsin.");
- if(leagueOptedIn){await syncDailyPrayerTotal();await loadTakvaLeaderboard();}else{await loadTakvaLeaderboard();}
+ await loadPrayerTrackerFromSupabase();
+ await loadPrayerHistory();
+ if(leagueOptedIn)await syncDailyPrayerTotal();
+ await loadTakvaLeaderboard();
 }
 async function syncDailyPrayerTotal(){
- if(!supabaseClient||!leagueOptedIn)return;
+ if(!supabaseClient)return;
  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
  if(userError)throw userError;
  if(!user)return;
@@ -1356,7 +1482,8 @@ async function syncDailyPrayerTotal(){
   isha:!!tracker.yatsi
  },{onConflict:"user_id,prayer_date"});
  if(error)throw error;
- await loadTakvaLeaderboard();
+ if(leagueOptedIn)await loadTakvaLeaderboard();
+ await loadPrayerHistory();
 }
 async function saveLeagueProfile(){
  const name=$("leagueDisplayName").value.trim();
@@ -1398,13 +1525,44 @@ $("leagueTracker").addEventListener("click",()=>openPage("tracker"));
 updateAvatarPreview();
 letterQuiz();
 
+/* Gelişim, ezber ve bilgi sınavı araçları. Kişisel öğrenme işaretleri bu tarayıcıda saklanır. */
+const memoryCards=[
+ {q:"İslam'ın şartları kaçtır?",a:"Beştir: Kelime-i şehadet, namaz, oruç, zekât ve gücü yetenin hacca gitmesi."},
+ {q:"İmanın şartları kaçtır?",a:"Altıdır: Allah'a, meleklere, kitaplara, peygamberlere, ahiret gününe ve kadere iman."},
+ {q:"Günde kaç vakit farz namaz vardır?",a:"Beş vakit: Sabah, öğle, ikindi, akşam ve yatsı."},
+ {q:"Kur'an-ı Kerim hangi dilde indirilmiştir?",a:"Arapça olarak indirilmiştir."},
+ {q:"Hicrî takvim hangi gök olayını esas alır?",a:"Ay'ın Dünya çevresindeki hareketini ve ay döngülerini esas alır."},
+ {q:"Zekâtın temel amaçlarından biri nedir?",a:"Malı arındırmak, ihtiyaç sahiplerine destek olmak ve toplumsal dayanışmayı güçlendirmektir."}
+];
+let memoryIndex=0;let memoryDone=(()=>{try{return JSON.parse(safeGet("namazMemoryDone")||"[]")}catch{return []}})();
+function updateMemoryProgress(){const pct=Math.round(memoryDone.length/memoryCards.length*100);if($("memoryPercent"))$("memoryPercent").textContent=pct+"%";if($("memoryBar"))$("memoryBar").style.width=pct+"%";if($("homeMemoryPercent"))$("homeMemoryPercent").textContent=pct+"%";if($("homeMemoryBar"))$("homeMemoryBar").style.width=pct+"%";if($("memoryStatus"))$("memoryStatus").textContent=`${memoryDone.length}/${memoryCards.length} kart öğrenildi.`}
+function renderMemoryCard(){const card=memoryCards[memoryIndex];$("memoryCardCount").textContent=`Kart ${memoryIndex+1} / ${memoryCards.length}`;$("memoryQuestion").textContent=card.q;$("memoryAnswer").textContent=card.a;$("memoryAnswer").hidden=true;$("memoryLearned").textContent=memoryDone.includes(memoryIndex)?"Tekrar çalıştım":"Öğrendim";updateMemoryProgress()}
+$("memoryReveal").addEventListener("click",()=>{$("memoryAnswer").hidden=false});
+$("memoryLearned").addEventListener("click",()=>{if(!memoryDone.includes(memoryIndex))memoryDone.push(memoryIndex);safeSet("namazMemoryDone",JSON.stringify(memoryDone));renderMemoryCard();});
+$("memoryNext").addEventListener("click",()=>{memoryIndex=(memoryIndex+1)%memoryCards.length;renderMemoryCard()});
+const quizQuestions=[
+ {q:"İslam'ın şartları kaçtır?",c:["3","5","6"],a:1},
+ {q:"Günde kaç vakit farz namaz vardır?",c:["3","4","5"],a:2},
+ {q:"Kur'an-ı Kerim hangi dilde indirilmiştir?",c:["Arapça","Türkçe","Farsça"],a:0},
+ {q:"Hicrî takvim hangi döngüyü esas alır?",c:["Güneş yılı","Ay döngüsü","Mevsimler"],a:1},
+ {q:"İslam'ın şartlarından biri hangisidir?",c:["Namaz kılmak","Her gün yolculuk yapmak","Belirli renkte giyinmek"],a:0}
+];
+let quizIndex=0,quizScore=0,quizAnswered=false;let quizBest=Number(safeGet("namazQuizBest")||0);
+function renderQuiz(){const q=quizQuestions[quizIndex];$("quizCounter").textContent=`Soru ${quizIndex+1} / ${quizQuestions.length}`;$("quizQuestion").textContent=q.q;$("quizChoices").replaceChildren();$("quizFeedback").textContent="";$("quizNext").disabled=true;quizAnswered=false;q.c.forEach((choice,i)=>{const b=document.createElement("button");b.type="button";b.className="btn secondary quiz-choice";b.textContent=choice;b.addEventListener("click",()=>{if(quizAnswered)return;quizAnswered=true;const correct=i===q.a;if(correct)quizScore++;$("quizFeedback").textContent=correct?"Doğru cevap!":"Doğru cevap: "+q.c[q.a];$("quizNext").disabled=false;[...$("quizChoices").children].forEach(x=>x.disabled=true);if(quizIndex===quizQuestions.length-1){const pct=Math.round(quizScore/quizQuestions.length*100);if(pct>quizBest){quizBest=pct;safeSet("namazQuizBest",String(quizBest))}$("quizResult").textContent=`Sınav tamamlandı: ${quizScore}/${quizQuestions.length} doğru · ${pct}%.`;updateQuizProgress()}});$("quizChoices").appendChild(b)});$("quizResult").textContent=""}
+function updateQuizProgress(){if($("quizBest"))$("quizBest").textContent=quizBest+"%";if($("quizBestBar"))$("quizBestBar").style.width=quizBest+"%";if($("homeQuizPercent"))$("homeQuizPercent").textContent=quizBest+"%";if($("homeQuizBar"))$("homeQuizBar").style.width=quizBest+"%"}
+$("quizNext").addEventListener("click",()=>{if(quizIndex===quizQuestions.length-1){quizIndex=0;quizScore=0;renderQuiz()}else{quizIndex++;renderQuiz()}});
+function updateDevelopmentDashboard(){updateTrackerProgress();updateMemoryProgress();updateQuizProgress();const quranCorrect=Number(safeGet("namazQuranCorrect")||0),quranAttempts=Number(safeGet("namazQuranAttempts")||0);const qPct=quranAttempts?Math.round(Math.min(quranCorrect/quranAttempts,1)*100):0;if($("homeQuranPercent"))$("homeQuranPercent").textContent=qPct+"%";if($("homeQuranBar"))$("homeQuranBar").style.width=qPct+"%";const todayCount=document.querySelectorAll('[data-tracker]:checked').length;const achievements=[{icon:"🌱",name:"İlk Adım",desc:"İlk namaz takibini işaretle.",earned:todayCount>0},{icon:"🌟",name:"Beş Vakit",desc:"Bir günde beş vakti tamamla.",earned:todayCount===5},{icon:"📖",name:"Kur'an Öğrencisi",desc:"Beş harf alıştırması yanıtla.",earned:quranAttempts>=5},{icon:"🧠",name:"Ezber Başlangıcı",desc:"Üç ezber kartını öğren.",earned:memoryDone.length>=3},{icon:"🏆",name:"Bilgi Ustası",desc:"Bilgi sınavında en az %80 al.",earned:quizBest>=80}];const ach=$("achievementGrid");if(ach)ach.innerHTML=achievements.map(a=>`<div class="achievement ${a.earned?"earned":""}"><span class="medal">${a.icon}</span><strong>${a.name}</strong><p class="status">${a.earned?"Kazanıldı · ":"Henüz kazanılmadı · "}${a.desc}</p></div>`).join("");const vals=[Number(($ ("homePrayerPercent")?.textContent||"0").replace("%","")),qPct,memoryDone.length/memoryCards.length*100,quizBest];const overall=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);if($("homeOverallPercent"))$("homeOverallPercent").textContent=overall+"%";if($("homeOverallBar"))$("homeOverallBar").style.width=overall+"%"}
+$("weeklyReflection").value=safeGet("namazWeeklyReflection")||"";$("saveReflection").addEventListener("click",()=>{safeSet("namazWeeklyReflection",$("weeklyReflection").value);$("reflectionStatus").textContent="Notun bu tarayıcıya kaydedildi."});
+document.querySelectorAll("[data-open-page]").forEach(button=>button.addEventListener("click",()=>openPage(button.dataset.openPage)));
+renderMemoryCard();renderQuiz();updateQuizProgress();updateDevelopmentDashboard();
+
 /* Başlangıç */
 $("headerDate").textContent=new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",dateStyle:"full"}).format(new Date());
 calendarYear=Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric"}).format(new Date()));calendarMonth=Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",month:"numeric"}).format(new Date()))-1;
 safeRemove("namazPrayerCacheV2");
 safeRemove("namazGeoDirectoryV1");
 for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&(/^(namazPrayerCache|namazDistrictCache|namazCitiesCache)/).test(key))safeRemove(key)}
-renderTasbih();renderTracker();updateThreeMonths();updateRamadan();renderCalendar();renderWeekly();refreshSavedLocationLabel();updatePermissionLabel();loadProvinces();
+renderTasbih();renderTracker();updateThreeMonths();updateRamadan();renderCalendar();renderWeekly();loadPrayerHistory().catch(()=>{});refreshSavedLocationLabel();updatePermissionLabel();loadProvinces();
 </script>
 </body>
 </html>
