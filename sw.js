@@ -1,4 +1,4 @@
-const CACHE_NAME = "namaz-vakti-okul-v10-1-shell";
+const CACHE_NAME = "namaz-vakti-okul-v10-1-1-shell";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
