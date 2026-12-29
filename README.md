@@ -1,28 +1,20 @@
-# Namaz Vakti GEN v10.3.2
+# Namaz Vakti GEN v10.3.3
 
-## Dosyalar
-GitHub Pages için bu klasörün içindeki tüm dosyaları deponun kök dizinine yükle. `index.html`, `sw.js`, `manifest.webmanifest`, `icon.svg`, `icon-192.png`, `icon-512.png` ve `rehber-3d.png` birlikte bulunmalıdır.
+## GitHub Pages'e yükleme
+ZIP'i bilgisayarında ayıkla. ZIP dosyasını değil, içindeki klasörün **tüm 19 dosyasını** GitHub deposunun ana dizinine yükle. Dosyaları alt klasör içinde bırakma.
 
-## Yayınlama
-1. Mevcut depo dosyalarını önce yedekle.
-2. Bu paketteki dosyaları GitHub deposunun kök dizinine yükle ve eskilerinin üzerine yaz.
-3. GitHub Pages dağıtımının tamamlanmasını bekle.
-4. Siteyi çevrimiçi aç. İlk yeni sürüm kontrolünde servis çalışanı güncellemeyi indirip uygulamayı otomatik yeniler.
+`index.html`, `sw.js` ve `version.json` mutlaka aynı yükleme/commit içinde güncellenmelidir. Görsel dosyalar da aynı dizinde bulunmalıdır.
 
-## Zorunlu güncelleme davranışı
-Yeni `sw.js` önce uygulama dosyalarının tamamını önbelleğe alır. Yeni servis çalışanı kurulduğunda etkinleşir; açık uygulama tam ekran güncelleme ekranı gösterir ve yeni sürüm kontrolörü devreye girince kendini yeniler. Bu akış çevrim içi kontrol gerektirir.
+## Güncelleme davranışı
+Eski servis çalışanı sayfayı ağdan alıp yeni `index.html` dosyasını göstermiş olsa bile uygulama kurulu sürüm/önbellek bilgisini de kontrol eder. Yeni sürüm varsa ana sayfa gösterilmeden tam ekran güncelleme ekranı görünür. Yeni servis çalışanı yeni dosyaları indirip beklemede hazır olabilir; mevcut uygulamanın değiştirilmesi ve sayfanın yenilenmesi yalnızca kullanıcının **Güncellemeyi yükle** düğmesine basmasıyla gerçekleşir.
+
+Yeni kurulumda gereksiz güncelleme ekranı gösterilmez. Başarıyla güncellenmiş kullanıcıların kurulu sürüm bilgisi saklanır; aynı sürüm için tekrar güncelleme ekranı çıkmaz.
+
+## Korunan özellikler
+10.3.2'deki mevcut sayfalar ve işlevler korunmuştur: namaz vakitleri, hesaplar ve Supabase bağlantısı, ibadet takibi, Takva Ligi, güzel ahlak alanı, namazı öğrenme rehberi, dört 3B namaz duruş görseli, dört görselli tema ve diğer mevcut içerikler.
+
+## Dil desteği notu
+30 ek dil seçeneği bulunur. Türkçe ve İngilizce arayüz metinleri çevrilidir; diğer dil tercihleri kaydedilir ve desteklenen tarih biçimleri yerelleştirilir. Bu, diğer 30 dilin tüm arayüz metinlerinin çevrildiği anlamına gelmez.
 
 ## Güvenlik
-Supabase `service_role` veya başka gizli yönetici anahtarlarını bu statik siteye ekleme. Sadece tarayıcıda kullanılmak üzere tasarlanan public/anon key ve uygun RLS politikaları kullanılmalıdır.
-
-
-## Sürüm 10.3.2
-- Sürüm manifestosu ile kullanıcı/sürüm bazlı güncelleme denetimi.
-- Güncelleme gerektiğinde tam ekran, kapatılamayan yükleme ekranı.
-- Özelleştirme ekranına görselli dört tema kartı.
-- 30 ilave dil seçeneği (Türkçe ve İngilizce arayüz çevirileri etkin; diğer dil tercihleri kayıt edilir ve tarih yerelleştirilir).
-- Namaz adımlarına kıyam, rükû, secde ve oturuş için 3B örnek görseller.
-
-
-## v10.3.2 güncelleme akışı
-Güncelleme varsa ana sayfa açılmadan tam ekran bildirim görünür. İndirme yalnızca kullanıcı “Güncellemeyi yükle” düğmesine bastığında başlar. Güncel sürüme sahip kullanıcılar bu ekranı görmez.
+Bu statik uygulamaya Supabase `service_role` veya başka gizli yönetici anahtarları ekleme. Tarayıcıda kullanılmak üzere tasarlanmış public/anon anahtar ve uygun RLS politikaları kullanılmalıdır.
