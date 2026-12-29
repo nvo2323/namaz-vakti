@@ -1,12 +1,21 @@
-NAMAZ VAKTİ GEN · v10.3.0
+NAMAZ VAKTİ GEN · v10.3.1
 
 YENİLİKLER
-- Namazı Öğreniyorum: iki rekât örnek akışında 8 adımlı rehber; üç ve dört rekâtlı farz namazların açıklamaları; abdest ve temel okunuş hatırlatmaları.
-- Güzel Ahlak Yolculuğu: yalan, gıybet, iftira, alay, kibir, öfke, haset ve israf konuları.
-- Arka plan rengini özelleştirme: hazır palet, özel renk seçici ve varsayılana dönme. Tercih cihazda saklanır ve bütün sayfalara uygulanır.
-- Yeni sürüm hazır olduğunda otomatik tam ekran güncelleme ve otomatik yeniden yükleme. Güncellemeyi kapatma/atlama seçeneği yoktur.
-- Mevcut logo ve uygulama özellikleri korunmuştur.
-- E-posta/şifre sıfırlama arayüzü ve kod akışı kaldırılmıştır; hesap oluşturma ve normal giriş korunmuştur.
+- Sürüm manifestosu ile sürüm karşılaştırması: güncelleme yoksa tam ekran gösterilmez.
+- Sunucudaki sürüm cihazdaki sürümden yeniyse kapatılamayan tam ekran güncelleme ekranı açılır.
+- Güncelleme butonu tam ekran kartta büyük ve tek ana eylemdir.
+- Güncelleme sonrası yeni sürüm cihazda çalıştığı için aynı güncelleme ekranı tekrar açılmaz.
+- Özelleştirmeye dört görselli tema seçeneği eklendi: Klasik Yeşil, Mavi Gökyüzü, Gün Batımı, Gece Mavisi.
+- 30 ilave dil seçeneği eklendi. Şu an tam metin arayüz çevirileri Türkçe ve İngilizce için mevcuttur; diğer dil seçenekleri tercih olarak saklanır ve tarih biçimlendirmesinde kullanılır.
+- Namaz rehberindeki sekiz adıma kıyam, rükû, secde ve oturuş 3B görselleri bağlandı.
+
+GÜNCELLEME DAVRANIŞI
+- version.json sunucu üzerinden cache-bypass ile denetlenir.
+- Güncel sürüme sahip kullanıcıya güncelleme ekranı gösterilmez.
+- Yeni sürüm mevcutsa kullanıcı güncelle butonuna basana kadar uygulama bloke edilir.
+- Servis çalışanı yeni dosyaları önbelleğe aldıktan sonra etkinleşir ve uygulama yeniden yüklenir.
 
 NOT
-Zorunlu güncelleme denetimi internet bağlantısı ve GitHub Pages üzerinde yeni sw.js dosyasının yayımlanmasını gerektirir. Cihaz çevrimdışıyken yeni sürümü uzaktan öğrenemez; internet geldiğinde yeniden denetler.
+- GitHub deposuna ZIP içindeki tüm dosyalar birlikte yüklenmelidir.
+- GitHub Pages dosyalarının aynı commit içinde yayınlanması önerilir.
+- Dil seçeneği eklemek tam içerik çevirisi anlamına gelmez; dinî uzun içerikler kaynak doğruluğu için Türkçe bırakılmıştır.

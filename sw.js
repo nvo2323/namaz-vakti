@@ -1,8 +1,12 @@
-const CACHE_NAME = "namaz-vakti-gen-v10-3-0-shell";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./rehber-3d.png"];
+const CACHE_NAME = "namaz-vakti-gen-v10-3-1-shell";
+const APP_SHELL = [
+  "./", "./index.html", "./version.json", "./manifest.webmanifest",
+  "./icon.svg", "./icon-192.png", "./icon-512.png", "./rehber-3d.png",
+  "./namaz-3d-kiyam.jpg", "./namaz-3d-ruku.jpg", "./namaz-3d-secde.jpg", "./namaz-3d-oturus.jpg",
+  "./tema-klasik-yesil.jpg", "./tema-mavi-gokyuzu.jpg", "./tema-gun-batimi.jpg", "./tema-gece-mavisi.jpg"
+];
 
 self.addEventListener("install", event => {
-  // Install only after the complete app shell is cached, then activate the new version.
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(cache => cache.addAll(APP_SHELL))
@@ -28,9 +32,14 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  // Never cache Supabase, external APIs, authentication or other third-party data.
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith("/sw.js")) return;
+
+  // Always check the release manifest against the network; never serve a stale version number.
+  if (url.pathname.endsWith("/version.json")) {
+    event.respondWith(fetch(new Request(request, {cache:"no-store"})));
+    return;
+  }
 
   if (request.mode === "navigate") {
     event.respondWith(

@@ -19,3 +19,7 @@ Kur'an atıfları sure ve ayet numaralarıyla gösterilmiştir. Hadis atıfları
 - Supabase istemci kütüphanesi uygulamada CDN üzerinden yüklenir; kendi lisansı ve kullanım koşulları geçerlidir.
 
 Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Üçüncü taraf kaynaklar üzerindeki haklar ilgili sahiplerine aittir.
+
+
+## Sürüm 10.3.1 görselleri
+Bu sürümde `rehber-3d.png`, `namaz-3d-*.jpg` ve `tema-*.jpg` dosyaları Namaz Vakti GEN için özgün yapay zekâ destekli illüstrasyon/arayüz önizleme üretimleri ve bunlardan türetilmiş kırpımlardır. Gerçek kişi veya dinî şahsiyet tasviri olarak sunulmaz; namaz hareketleri eğitim amaçlı temsili görsellerdir.
