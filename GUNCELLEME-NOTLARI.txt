@@ -1,21 +1,19 @@
-NAMAZ VAKTİ GEN · v10.3.1
+NAMAZ VAKTİ GEN · v10.3.2
 
-YENİLİKLER
-- Sürüm manifestosu ile sürüm karşılaştırması: güncelleme yoksa tam ekran gösterilmez.
-- Sunucudaki sürüm cihazdaki sürümden yeniyse kapatılamayan tam ekran güncelleme ekranı açılır.
-- Güncelleme butonu tam ekran kartta büyük ve tek ana eylemdir.
-- Güncelleme sonrası yeni sürüm cihazda çalıştığı için aynı güncelleme ekranı tekrar açılmaz.
-- Özelleştirmeye dört görselli tema seçeneği eklendi: Klasik Yeşil, Mavi Gökyüzü, Gün Batımı, Gece Mavisi.
-- 30 ilave dil seçeneği eklendi. Şu an tam metin arayüz çevirileri Türkçe ve İngilizce için mevcuttur; diğer dil seçenekleri tercih olarak saklanır ve tarih biçimlendirmesinde kullanılır.
-- Namaz rehberindeki sekiz adıma kıyam, rükû, secde ve oturuş 3B görselleri bağlandı.
+GÜNCELLEME EKRANI DAVRANIŞI
+- Uygulama açılırken sürüm manifestosu ilk çizimden önce kontrol edilir.
+- Sunucudaki sürüm cihazdaki uygulamadan yeniyse ana sayfa gösterilmeden tam ekran güncelleme ekranı açılır.
+- Güncelleme kendiliğinden başlamaz; kullanıcı büyük “Güncellemeyi yükle” düğmesine bastığında indirme/etkinleştirme başlar.
+- Güncelleme ekranı kapatılamaz; Escape ve arka plan tıklaması ekranı kapatmaz.
+- Güncel sürümdeki kullanıcılar sürüm numarası eşleştiği için güncelleme ekranını ve düğmesini görmez.
+- Yeni servis çalışanı, düğmeye basılana kadar waiting durumunda bekler; kullanıcı onayı olmadan sayfa yenilenmez.
+- Yeni servis çalışanı etkinleşince sayfa otomatik olarak yeni sürümle yeniden açılır.
 
-GÜNCELLEME DAVRANIŞI
-- version.json sunucu üzerinden cache-bypass ile denetlenir.
-- Güncel sürüme sahip kullanıcıya güncelleme ekranı gösterilmez.
-- Yeni sürüm mevcutsa kullanıcı güncelle butonuna basana kadar uygulama bloke edilir.
-- Servis çalışanı yeni dosyaları önbelleğe aldıktan sonra etkinleşir ve uygulama yeniden yüklenir.
+KORUMA
+- v10.3.1 uygulama içeriği, varlıkları, sayfaları, tema görselleri, 3B namaz görselleri, PWA manifesti ve mevcut özellikler korunmuştur.
+- Çevrimdışıyken sürüm bilgisi alınamazsa yanlış bir güncelleme ekranı gösterilmez; mevcut uygulama açılır.
+- Güncelleme düğmesi sırasında bağlantı hatası oluşursa tam ekran açık kalır ve tekrar deneme imkânı verir.
 
-NOT
-- GitHub deposuna ZIP içindeki tüm dosyalar birlikte yüklenmelidir.
-- GitHub Pages dosyalarının aynı commit içinde yayınlanması önerilir.
-- Dil seçeneği eklemek tam içerik çevirisi anlamına gelmez; dinî uzun içerikler kaynak doğruluğu için Türkçe bırakılmıştır.
+YÜKLEME
+- ZIP içindeki bütün dosyaları GitHub deposunun ana dizinine aynı commit içinde yükleyin.
+- Özellikle index.html, sw.js ve version.json birlikte değiştirilmelidir.

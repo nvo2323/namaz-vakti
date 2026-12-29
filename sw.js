@@ -1,4 +1,4 @@
-const CACHE_NAME = "namaz-vakti-gen-v10-3-1-shell";
+const CACHE_NAME = "namaz-vakti-gen-v10-3-2-shell";
 const APP_SHELL = [
   "./", "./index.html", "./version.json", "./manifest.webmanifest",
   "./icon.svg", "./icon-192.png", "./icon-512.png", "./rehber-3d.png",
@@ -6,12 +6,10 @@ const APP_SHELL = [
   "./tema-klasik-yesil.jpg", "./tema-mavi-gokyuzu.jpg", "./tema-gun-batimi.jpg", "./tema-gece-mavisi.jpg"
 ];
 
+// A new worker downloads its complete shell but WAITS until the user presses
+// the full-screen update button. This prevents surprise background updates.
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
 });
 
 self.addEventListener("message", event => {
@@ -35,7 +33,7 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith("/sw.js")) return;
 
-  // Always check the release manifest against the network; never serve a stale version number.
+  // Never use a cached release manifest: old clients must see the new version.
   if (url.pathname.endsWith("/version.json")) {
     event.respondWith(fetch(new Request(request, {cache:"no-store"})));
     return;
