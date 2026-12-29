@@ -1,4 +1,4 @@
-# Namaz Vakti Okul — Sürüm 10.1
+# Namaz Vakti Okul — Sürüm 11.1
 
 ## GitHub Pages'e yükleme
 ZIP'i ayıkladıktan sonra içindeki şu dosyaları deponun ana dizinine yükleyin:
