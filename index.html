@@ -302,7 +302,7 @@ html.nvo-lang-pending body>header,html.nvo-lang-pending body>main,html.nvo-lang-
 @media(max-width:520px){.first-run-overlay{padding:12px}.first-run-card{border-radius:19px}}
 
 
-/* Namaz Vakti GEN 10.3.3 - yeni öğrenme alanları ve kişiselleştirme */
+/* Namaz Vakti GEN 10.3.4 - yeni öğrenme alanları ve kişiselleştirme */
 .logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
 .background-customizer{margin:16px 0 4px;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel2)}
 .background-customizer h4{margin:0 0 7px;color:var(--text)}
@@ -365,24 +365,24 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
 .prayer-home-feature-copy h3{margin:8px 0}
 .prayer-home-feature-copy p{line-height:1.6;color:var(--muted)}
 .prayer-home-feature img{width:150px;height:180px;object-fit:contain;object-position:center bottom;border-radius:14px;background:radial-gradient(circle at center,#244a38,#081b15)}
-html.nvo-update-checking,html.nvo-update-checking body,html.nvo-update-required,html.nvo-update-required body{overflow:hidden!important}
-html.nvo-update-checking body>header,html.nvo-update-checking body>main,html.nvo-update-checking body>footer,html.nvo-update-checking #firstRunSetup{visibility:hidden!important}
-.forced-update-overlay{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:stretch;overflow:hidden;width:100vw;height:100vh;height:100dvh;min-height:100svh;padding:0;background:rgba(3,12,10,.995);backdrop-filter:blur(14px);overscroll-behavior:contain;touch-action:pan-y}
-.forced-update-overlay[hidden]{display:none!important}
-html.nvo-update-required body>header,html.nvo-update-required body>main,html.nvo-update-required body>footer{visibility:hidden!important}
-.forced-update-card{width:100%;height:100%;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow-y:auto;padding:clamp(24px,6vw,64px);border:0;border-radius:0;background:radial-gradient(circle at 50% 0%,#1c4a38,#0b211a 68%);color:#f7f3e8;box-shadow:0 25px 100px #000a;text-align:center}
-.forced-update-logo{width:84px;height:84px;border-radius:22px;object-fit:cover;margin:0 auto 17px;box-shadow:0 7px 25px #0006}
-.forced-update-card h2{font-size:clamp(25px,5vw,32px);margin:12px 0}
-.forced-update-card p{line-height:1.6;color:#d0dfd4}
-.forced-update-notes{list-style:none;padding:0;margin:19px 0;text-align:left;display:grid;gap:9px}
-.forced-update-notes li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;border-radius:50%;background:#205b42;color:#f0d27c;font-weight:900}
-.forced-update-progress{height:10px;border-radius:99px;background:#244237;overflow:hidden;margin:20px 0 12px}
-.forced-update-progress span{display:block;width:42%;height:100%;border-radius:99px;background:linear-gradient(90deg,#96752e,#f1d27c);animation:updateProgress 1.25s ease-in-out infinite alternate}
+.install-action-group{display:flex;flex-direction:column;gap:10px;width:min(100%,340px);min-width:0}
+.forced-update-panel{width:100%;padding:14px;border:1px solid var(--gold);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 8px 24px #0002;text-align:left}
+.forced-update-panel[hidden]{display:none!important}
+.forced-update-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;min-width:0}
+.forced-update-heading{display:flex;align-items:center;gap:9px}
+.forced-update-logo{width:36px;height:36px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+.forced-update-card h2{font-size:17px;line-height:1.3;margin:2px 0;color:var(--text)}
+.forced-update-card p{font-size:13px;line-height:1.5;margin:2px 0;color:var(--muted)}
+.forced-update-notes{list-style:none;padding:0;margin:3px 0 5px;display:grid;gap:5px;font-size:12px;color:var(--muted)}
+.forced-update-notes li:before{content:"✓";color:var(--gold);font-weight:900;margin-right:7px}
+.forced-update-progress{width:100%;height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0}
+.forced-update-progress span{display:block;width:42%;height:100%;border-radius:99px;background:var(--gold);animation:updateProgress 1.25s ease-in-out infinite alternate}
 @keyframes updateProgress{from{transform:translateX(-25%);width:28%}to{transform:translateX(230%);width:52%}}
-.forced-update-status{min-height:24px;font-size:13px}
-.forced-update-card .btn{width:min(720px,100%);min-height:76px;margin-top:18px;font-size:clamp(19px,3vw,26px);font-weight:900;border-radius:20px;box-shadow:0 0 0 2px #e3c36f,0 12px 36px #0008}
-.forced-update-footnote{font-size:12px!important;color:#aabdb1!important;margin:18px 0 0;max-width:640px}
-.forced-update-card>p,.forced-update-card h2{max-width:760px}
+.forced-update-status{min-height:18px;font-size:12px!important}
+.forced-update-card .btn{width:100%;min-height:43px;margin-top:2px;font-size:14px;font-weight:800;border-radius:11px;box-shadow:none}
+.forced-update-footnote{font-size:11px!important;color:var(--muted)!important;margin-top:0!important}
+@media(max-width:620px){.install-action-group{width:100%}.forced-update-panel{width:100%}}
+
 .theme-image-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
 .theme-image-button{border:1px solid var(--line);border-radius:14px;padding:6px;background:var(--panel);color:var(--text);text-align:center;cursor:pointer;overflow:hidden;min-width:0}
 .theme-image-button img{display:block;width:100%;height:78px;object-fit:cover;border-radius:9px;margin-bottom:6px}
@@ -399,10 +399,10 @@ html.nvo-update-required body>header,html.nvo-update-required body>main,html.nvo
 
 </style>
 <script>
-/* Açılış kapısı: sürüm kontrolü tamamlanana kadar ana sayfayı göstermeyerek güncelleme varsa ilk anda tam ekran aç. */
+/* Sürüm bilgisi erken alınır; ana sayfa gizlenmez, güncelleme kartı yükleme düğmesinin altında gösterilir. */
 (function(){
   try {
-    document.documentElement.classList.add("nvo-update-checking");
+    // Sürüm bilgisi arka planda kontrol edilir; ana sayfa görünür kalır.
     window.__nvoInitialReleaseCheck = fetch("./version.json?boot=" + Date.now(), {
       cache: "no-store",
       headers: {"Cache-Control":"no-cache", "Pragma":"no-cache"}
@@ -441,20 +441,6 @@ html.nvo-update-required body>header,html.nvo-update-required body>main,html.nvo
 </script>
 </head>
 <body>
-
-<div class="forced-update-overlay" id="forcedUpdateOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="forcedUpdateTitle" aria-describedby="forcedUpdateMessage">
- <div class="forced-update-card">
-  <img src="icon-512.png" alt="Namaz Vakti GEN logosu" class="forced-update-logo">
-  <div class="eyebrow">NAMAZ VAKTİ GEN · ZORUNLU GÜNCELLEME</div>
-  <h2 id="forcedUpdateTitle">Yeni sürüm hazır!</h2>
-  <p id="forcedUpdateMessage">Uygulamayı kullanmaya devam etmek için yeni sürümü yüklemelisin.</p>
-  <ul class="forced-update-notes"><li>30 ek dil seçeneği</li><li>Görselli tema özelleştirme</li><li>3B namaz hareketleri rehberi</li><li>Daha güvenilir sürüm denetimi</li></ul>
-  <div class="forced-update-progress" id="forcedUpdateProgress" hidden><span></span></div>
-  <p id="forcedUpdateStatus" class="forced-update-status" role="status" aria-live="polite">Yeni sürüm kontrol edildi.</p>
-  <button type="button" class="btn gold" id="retryForcedUpdate">⬇ Güncellemeyi yükle</button>
-  <p class="forced-update-footnote">Güncelleme tamamlanmadan uygulama açılmaz. Güncelleme için internet bağlantısı gerekir. Aynı sürümü yüklemiş kişiler bu ekranı görmez.</p>
- </div>
-</div>
 
 <div class="first-run-overlay" id="firstRunSetup" role="dialog" aria-modal="true" aria-labelledby="firstRunTitle">
   <div class="first-run-card">
@@ -512,7 +498,26 @@ html.nvo-update-required body>header,html.nvo-update-required body>main,html.nvo
     <p>Namaz vakitlerini takip et, duaları öğren, Kur'an'dan ayetler oku ve ibadet bilgilerini keşfet.</p>
     <div class="app-promo">
       <span class="app-chip">✦ Ücretsiz uygulama · Telefon ve bilgisayar</span>
-      <button type="button" class="install-button" id="installAppButton">＋ Uygulamayı yükle</button>
+      <div class="install-action-group">
+        <button type="button" class="install-button" id="installAppButton">＋ Uygulamayı yükle</button>
+        <div class="forced-update-panel" id="forcedUpdateOverlay" hidden role="region" aria-labelledby="forcedUpdateTitle" aria-describedby="forcedUpdateMessage">
+          <div class="forced-update-card">
+            <div class="forced-update-heading">
+              <img src="icon-192.png" alt="" class="forced-update-logo">
+              <div>
+                <div class="eyebrow">NAMAZ VAKTİ GEN · GÜNCELLEME</div>
+                <h2 id="forcedUpdateTitle">Yeni sürüm hazır</h2>
+              </div>
+            </div>
+            <p id="forcedUpdateMessage">Yeni sürüm yüklenmeye hazır.</p>
+            <ul class="forced-update-notes"><li>Test güncellemesi: yalnızca sürüm numarası 10.3.4 olarak değiştirildi.</li></ul>
+            <div class="forced-update-progress" id="forcedUpdateProgress" hidden><span></span></div>
+            <p id="forcedUpdateStatus" class="forced-update-status" role="status" aria-live="polite">Yeni sürüm kontrol edildi.</p>
+            <button type="button" class="btn gold" id="retryForcedUpdate">⬇ Güncellemeyi yükle</button>
+            <p class="forced-update-footnote">Güncelleme tamamlandığında uygulama bir kez yenilenir.</p>
+          </div>
+        </div>
+      </div>
       
       <button type="button" class="install-button" id="prayerNotifyButton">🔔 Vakit bildirimlerini aç</button>
     </div>
@@ -948,7 +953,7 @@ html.nvo-update-required body>header,html.nvo-update-required body>main,html.nvo
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.3 · Güncelleme denetimi</p>
+        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.4 · Güncelleme denetimi</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -1146,7 +1151,7 @@ html.nvo-update-required body>header,html.nvo-update-required body>main,html.nvo
 
 </main>
 
-<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.3 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.4 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1261,7 +1266,7 @@ const EN_TEXT={
 "Avatarını dilediğin zaman buradan değiştirebilirsin. Gerçek adını veya e-posta adresini lig adı olarak kullanma.":"You can change your avatar here at any time. Do not use your real name or email address as your league name.",
 "5, 6, 7 ve 8. sınıflar için sınıf düzeyine uygun 20 soruluk yazılı provası. Yalnızca sınıfını seç; ad, okul veya başka kişisel bilgi istenmez.":"A 20-question practice exam for grades 5, 6, 7 and 8, adapted to each grade level. Select only your grade; no name, school or other personal information is requested.",
 "Bu hafta güzel ahlak konusunda öğrendiğin bir davranışı not et. Bu alan kişisel not olarak cihazında saklanır.":"Write down one good-character practice you learned this week. This note is stored on your device.",
-"Namaz Vakti GEN · Sürüm 10.3.3 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.3 · Update checker"
+"Namaz Vakti GEN · Sürüm 10.3.4 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.4 · Update checker"
 };
 const originalTextNodes=new WeakMap();
 const originalAttributes=new WeakMap();
@@ -2307,7 +2312,7 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.3";
+const APP_VERSION="10.3.4";
 let appServiceWorkerRegistration=null;
 let forcedUpdateReloading=false;
 let updateButtonBusy=false;
@@ -2325,15 +2330,11 @@ function compareVersion(a,b){
 function showForcedUpdate(message){
  if(!forcedUpdateOverlay)return;
  forcedUpdateOverlay.hidden=false;
- document.documentElement.classList.remove("nvo-update-checking");
- document.documentElement.classList.add("nvo-update-required");
  if(message&&forcedUpdateStatus)forcedUpdateStatus.textContent=message;
- try{retryForcedUpdate?.focus({preventScroll:true})}catch{}
 }
 function hideForcedUpdate(){
  if(!forcedUpdateOverlay)return;
  forcedUpdateOverlay.hidden=true;
- document.documentElement.classList.remove("nvo-update-required","nvo-update-checking");
 }
 async function fetchReleaseVersion(){
  const response=await fetch("./version.json?check="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
@@ -2442,7 +2443,7 @@ async function retryMandatoryUpdate(){
   return;
  }
  setUpdateButtonBusy(true,"Yeni sürüm indiriliyor…");
- if(forcedUpdateStatus)forcedUpdateStatus.textContent="Yeni sürüm indiriliyor. Güncelleme tamamlanana kadar bu ekran açık kalır.";
+ if(forcedUpdateStatus)forcedUpdateStatus.textContent="Yeni sürüm indiriliyor. İndirme bitince uygulama güncellenecek.";
  try{
   const latest=await fetchReleaseVersion();
   const installed=await detectInstalledReleaseVersion();
@@ -2475,10 +2476,6 @@ async function retryMandatoryUpdate(){
  }
 }
 if(retryForcedUpdate)retryForcedUpdate.addEventListener("click",retryMandatoryUpdate);
-if(forcedUpdateOverlay){
- document.addEventListener("keydown",event=>{if(!forcedUpdateOverlay.hidden&&event.key==="Escape"){event.preventDefault();event.stopPropagation()}},true);
- forcedUpdateOverlay.addEventListener("click",event=>{if(event.target===forcedUpdateOverlay)event.stopPropagation()});
-}
 if("serviceWorker" in navigator&&location.protocol==="https:"){
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
   if(!updateRequested||forcedUpdateReloading)return;
@@ -2488,8 +2485,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){
   window.location.reload();
  });
  (async()=>{
-  // Reveal the homepage only after the release check. If a newer release exists,
-  // the mandatory overlay replaces the startup gate without showing the homepage.
+  // Ana sayfa açık kalır; varsa güncelleme kartı yükleme düğmesinin altında görünür.
   await checkForRequiredRelease();
   try{
    const reg=await navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"});

@@ -1,10 +1,10 @@
-
 {
   "version": "10.3.4",
   "name": "Namaz Vakti GEN",
   "released": "2026-12-29",
   "mandatory": true,
   "notes": [
-    "Sürüm numarası güncellendi. Güncelleme sistemi test ediliyor."
+    "Test güncellemesi: yalnızca sürüm numarası 10.3.4 olarak değiştirildi.",
+    "Uygulamanın tasarımı, özellikleri, hesapları ve kayıtları değiştirilmedi."
   ]
 }

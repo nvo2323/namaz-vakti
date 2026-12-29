@@ -1,19 +1,16 @@
-NAMAZ VAKTİ GEN · v10.3.3
+NAMAZ VAKTI GEN | v10.3.4 TEST GUNCELLEMESI
 
-GÜNCELLEME DENETİMİ DÜZELTMESİ
-- Eski servis çalışanı ağdan yeni index.html dosyasını gösterse bile yalnızca sayfadaki APP_VERSION ile karşılaştırma yapılmaz.
-- Uygulama, kaydedilmiş son kurulu sürümü ve eski sürümlerin önbellek sürüm adını da kontrol eder.
-- Böylece eski kurulu sürümlerde yeni index.html'in ağdan gelmesi, tam ekran güncelleme ekranını yanlışlıkla atlatmaz.
-- Yeni servis çalışanı hazır bekler; uygulamanın yeni sürüme geçirilmesi kullanıcı düğmesine basınca etkinleşir.
-- Başarılı güncellemeden sonra kurulu sürüm işareti kaydedilir; aynı sürüm için tekrar ekran gösterilmez.
+BU SURUMDE
+- Test amaciyla surum numarasi 10.3.4 olarak guncellendi.
+- Guncelleme bildirimi artik tam ekran degil; ana ekrandaki Uygulamayi Yukle bolumunun altinda bir kart olarak gorunur.
+- Guncelleme, kullanici karttaki dugmeye bastiginda etkinlestirilir.
 
 KORUNANLAR
-- 10.3.2 sürümünün sayfaları ve işlevleri.
-- 30 ek dil seçeneği (Türkçe/İngilizce arayüz çevirileri; diğer dil seçeneklerinin kayıt ve tarih yerelleştirmesi).
-- Dört tema görseli, dört 3B namaz duruş görseli ve 3B rehber görseli.
-- PWA manifesti, simgeler, Supabase entegrasyonu, hesaplar ve mevcut kullanıcı verileri.
+- Namaz vakitleri, hesaplama mantigi ve diger uygulama bolumleri.
+- Supabase baglantisi ve kullanici verileri; veritabaninda degisiklik yapilmaz.
+- Uygulama ikonlari, 3B rehber ve tema gorselleri.
 
-YÜKLEME
-- ZIP'i ayıkla ve 19 dosyanın tamamını GitHub deposunun ana dizinine yükle.
-- index.html, sw.js, version.json, manifest.webmanifest ve görseller aynı commit içinde güncellenmelidir.
-- Sadece ZIP dosyasını depoya yüklemek yeterli değildir.
+YUKLEME
+- ZIP dosyasini bilgisayarda ayiklayin.
+- Icindeki tum dosyalari GitHub deposunun main dalindaki kok dizine yukleyin; mevcut dosyalarin yerine guncel surumleri koyun.
+- ZIP dosyasini tek basina GitHub'a yuklemek yeterli degildir.
