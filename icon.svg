@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c6a50"/><stop offset="1" stop-color="#071e1a"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><circle cx="256" cy="244" r="144" fill="none" stroke="#e6c77b" stroke-width="16"/><path d="M292 112c-88 22-129 121-89 200 35 69 121 91 191 53-27 51-82 85-145 85-91 0-165-74-165-165 0-90 73-164 163-165 17 0 32 2 45 7z" fill="#e6c77b"/><path d="M128 370h256v18H128zM164 346l92-74 92 74v18H164zM236 272v-65h40v65" fill="#f4f2e9"/></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Namaz Vakti GEN app icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#164638"/><stop offset="1" stop-color="#061b17"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#fff0b2"/><stop offset="1" stop-color="#d5ad58"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="14" y="14" width="484" height="484" rx="101" fill="none" stroke="#d5ad58" stroke-width="10" opacity=".9"/>
+  <path d="M350 82 C255 91 182 166 182 256 C182 346 255 421 350 430 C302 386 274 324 274 256 C274 188 302 126 350 82 Z" fill="url(#gold)"/>
+  <path d="M397 112l13 29 32 3-24 21 7 31-28-17-28 17 7-31-24-21 32-3z" fill="#fff0b2"/>
+  <circle cx="116" cy="385" r="7" fill="#e6c77b" opacity=".72"/>
+  <circle cx="396" cy="386" r="6" fill="#e6c77b" opacity=".6"/>
+</svg>

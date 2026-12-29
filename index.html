@@ -5,14 +5,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#092e27">
-<meta name="application-name" content="Namaz Vakti Okul">
+<meta name="application-name" content="Namaz Vakti GEN">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Namaz Vakti Okul">
+<meta name="apple-mobile-web-app-title" content="Namaz Vakti GEN">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Namaz Vakti Okul | İbadet ve Eğitim Uygulaması</title>
+<title>Namaz Vakti GEN | İbadet ve Öğrenme Uygulaması</title>
 <meta name="description" content="Namaz vakitleri, ibadet takibi, Kur’an öğrenme ve 5-8. sınıflar için Din Kültürü yazılı hazırlık uygulaması.">
 <style>
 :root{
@@ -280,9 +280,159 @@ body{background-attachment:fixed}
 @media(max-width:620px){.exam-class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-class{min-height:92px}.exam-question-card{padding:16px}.app-promo{align-items:stretch}.install-button{width:100%}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Namaz Vakti GEN 10.3.0: ilk açılış kişiselleştirme ve dil seçimi */
+html.nvo-needs-onboarding,html.nvo-needs-onboarding body{overflow:hidden}
+html.nvo-needs-onboarding body>header,html.nvo-needs-onboarding body>main,html.nvo-needs-onboarding body>footer{visibility:hidden!important}
+.first-run-overlay{display:none;position:fixed;inset:0;z-index:10000;place-items:center;padding:20px;background:rgba(5,20,16,.94);overflow-y:auto}
+html.nvo-needs-onboarding .first-run-overlay{display:grid}
+.first-run-card{width:min(560px,100%);padding:clamp(22px,5vw,34px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,var(--panel),var(--bg));color:var(--text);box-shadow:0 24px 70px #0008}
+.first-run-brand{font-size:13px;letter-spacing:2px;color:var(--gold);font-weight:bold;text-transform:uppercase}
+.first-run-card h2{font-size:clamp(25px,5vw,34px);margin:10px 0}
+.first-run-card p{color:var(--muted);line-height:1.6}
+.first-run-card .field{margin:18px 0}
+.first-run-card .btn{width:100%;margin-top:8px;min-height:48px}
+.recovery-panel{margin-top:14px;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.recovery-panel[hidden]{display:none!important}
+.recovery-panel h4{margin:0 0 8px;color:var(--gold)}
+.recovery-panel .btn{margin-top:8px}
+.account-forgot-wrap{margin-top:10px}
+.account-forgot{border:0;background:transparent;color:var(--gold);padding:7px 0;text-decoration:underline;text-underline-offset:3px}
+html.nvo-lang-pending body>header,html.nvo-lang-pending body>main,html.nvo-lang-pending body>footer{visibility:hidden!important}
+@media(max-width:520px){.first-run-overlay{padding:12px}.first-run-card{border-radius:19px}}
+
+
+/* Namaz Vakti GEN 10.3.0 - yeni öğrenme alanları ve kişiselleştirme */
+.logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
+.background-customizer{margin:16px 0 4px;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel2)}
+.background-customizer h4{margin:0 0 7px;color:var(--text)}
+.background-customizer p{line-height:1.55}
+.background-picker-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:14px 0}
+.background-picker-row label{color:var(--text);font-weight:700}
+.background-picker-row input[type=color]{width:68px;height:44px;padding:4px;border-radius:11px;cursor:pointer}
+.background-swatches{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 15px}
+.background-swatch{width:35px;height:35px;border-radius:50%;padding:0;border:2px solid var(--line);background:var(--swatch);box-shadow:0 1px 5px #0002}
+.background-swatch:focus-visible,.background-swatch:hover{outline:3px solid var(--gold);outline-offset:2px}
+html[data-theme="dark"] body{background:var(--nvo-custom-background,radial-gradient(ellipse at 80% 0%,#1a4a3b 0%,transparent 38%),linear-gradient(145deg,#061b17,#0b2b24 60%,#071e1a))!important}
+html[data-theme="light"] body{background:var(--nvo-custom-background,linear-gradient(145deg,#f7f3e8,#e6f1e7))!important}
+html.nvo-custom-background-active body{color:var(--nvo-page-text,var(--text))!important}
+html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gradient(145deg,#152747,#263e68))!important}
+.prayer-lesson-hero{display:grid;grid-template-columns:1fr minmax(260px,.82fr);gap:18px;align-items:stretch;margin-bottom:18px}
+.prayer-lesson-copy,.prayer-guide-card,.moral-hero{border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,var(--panel2),var(--panel));padding:22px;min-width:0}
+.prayer-lesson-copy h2,.moral-hero h2{font-size:clamp(27px,4vw,38px);margin:10px 0}
+.prayer-lesson-copy p,.moral-hero p{line-height:1.65;color:var(--muted)}
+.prayer-guide-card{display:grid;grid-template-columns:minmax(115px,.8fr) 1.2fr;align-items:center;gap:12px;overflow:hidden;background:linear-gradient(135deg,#0a211c,#16392e)}
+.prayer-guide-visual{height:260px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:17px;background:radial-gradient(circle at 52% 32%,#2e5944 0%,#102b22 60%,#07140f 100%)}
+.prayer-guide-visual img{width:100%;height:100%;object-fit:contain;object-position:center bottom;animation:guideFloat 4.5s ease-in-out infinite}
+.prayer-guide-text span{color:#e6c77b;font-size:11px;letter-spacing:2px;font-weight:900}
+.prayer-guide-text h3{font-size:20px;color:#fff;margin:7px 0}
+.prayer-guide-text p{font-size:13px;color:#d2e0d5;line-height:1.55}
+@keyframes guideFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.prayer-step-panel{margin-bottom:18px}
+.prayer-step-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.prayer-step-top h3{margin:8px 0 4px}
+.prayer-step-count{padding:8px 12px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap}
+.prayer-step-progress{height:9px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:16px 0}
+.prayer-step-progress>div{height:100%;width:12.5%;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .25s ease}
+.prayer-step-content{min-height:210px;padding:20px;border:1px solid var(--line);border-radius:17px;background:var(--panel2)}
+.prayer-step-content h4{font-size:21px;color:var(--gold);margin:0 0 12px}
+.prayer-step-content p{line-height:1.7;color:var(--text)}
+.prayer-step-content ul{line-height:1.8;color:var(--text);padding-left:22px}
+.prayer-step-callout{margin-top:15px;padding:14px;border-left:4px solid var(--gold);border-radius:8px;background:color-mix(in srgb,var(--green) 16%,transparent);line-height:1.6}
+.prayer-step-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.prayer-step-actions button{min-height:43px}
+.prayer-reference-grid{margin-bottom:18px}
+.prayer-lesson-table{width:100%;border-collapse:collapse;margin-top:12px}
+.prayer-lesson-table th,.prayer-lesson-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+.prayer-lesson-table th{color:var(--gold)}
+.table-scroll{overflow-x:auto}
+.recitation-box{padding:13px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.recitation-box p{line-height:1.8}
+.source-box{line-height:1.65}
+.source-box a{color:var(--gold);font-weight:700;text-underline-offset:3px}
+.moral-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;margin-bottom:18px}
+.moral-guide{display:grid;grid-template-columns:128px 1fr;gap:12px;align-items:center;border-radius:17px;background:linear-gradient(135deg,#071d18,#173e30);padding:12px;overflow:hidden}
+.moral-guide img{width:100%;height:180px;object-fit:contain;object-position:center bottom}
+.moral-guide b{color:#e6c77b}
+.moral-guide p{font-size:13px;color:#d0e0d4;margin:7px 0;line-height:1.5}
+.moral-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.moral-topic{margin:0;background:var(--panel2)}
+.moral-topic summary{font-size:15px;padding:3px 0}
+.moral-topic p{line-height:1.7}
+.moral-topic p b{color:var(--gold)}
+.prayer-home-feature{display:flex;align-items:center;justify-content:space-between;gap:18px;overflow:hidden;background:linear-gradient(120deg,var(--panel2),var(--panel))}
+.prayer-home-feature-copy{max-width:680px}
+.prayer-home-feature-copy h3{margin:8px 0}
+.prayer-home-feature-copy p{line-height:1.6;color:var(--muted)}
+.prayer-home-feature img{width:150px;height:180px;object-fit:contain;object-position:center bottom;border-radius:14px;background:radial-gradient(circle at center,#244a38,#081b15)}
+.forced-update-overlay{position:fixed;inset:0;z-index:30000;display:grid;place-items:center;overflow-y:auto;padding:18px;background:rgba(3,12,10,.97);backdrop-filter:blur(14px)}
+.forced-update-overlay[hidden]{display:none!important}
+html.nvo-update-required,html.nvo-update-required body{overflow:hidden!important}
+.forced-update-card{width:min(520px,100%);padding:clamp(22px,5vw,36px);border:1px solid #b49b56;border-radius:25px;background:radial-gradient(circle at 50% 0%,#1c4a38,#0b211a 68%);color:#f7f3e8;box-shadow:0 25px 100px #000a;text-align:center}
+.forced-update-logo{width:84px;height:84px;border-radius:22px;object-fit:cover;margin:0 auto 17px;box-shadow:0 7px 25px #0006}
+.forced-update-card h2{font-size:clamp(25px,5vw,32px);margin:12px 0}
+.forced-update-card p{line-height:1.6;color:#d0dfd4}
+.forced-update-notes{list-style:none;padding:0;margin:19px 0;text-align:left;display:grid;gap:9px}
+.forced-update-notes li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:9px;border-radius:50%;background:#205b42;color:#f0d27c;font-weight:900}
+.forced-update-progress{height:10px;border-radius:99px;background:#244237;overflow:hidden;margin:20px 0 12px}
+.forced-update-progress span{display:block;width:42%;height:100%;border-radius:99px;background:linear-gradient(90deg,#96752e,#f1d27c);animation:updateProgress 1.25s ease-in-out infinite alternate}
+@keyframes updateProgress{from{transform:translateX(-25%);width:28%}to{transform:translateX(230%);width:52%}}
+.forced-update-status{min-height:24px;font-size:13px}
+.forced-update-card .btn{width:100%;min-height:48px;margin-top:8px}
+.forced-update-footnote{font-size:11px!important;color:#aabdb1!important;margin:15px 0 0}
+@media(max-width:760px){.prayer-lesson-hero,.moral-hero{grid-template-columns:1fr}.prayer-guide-card{grid-template-columns:130px 1fr}.prayer-guide-visual{height:220px}.moral-guide{grid-template-columns:112px 1fr}.moral-guide img{height:155px}}
+@media(max-width:560px){.moral-topic-grid{grid-template-columns:1fr}.prayer-step-actions button{flex:1 1 auto}.prayer-guide-card{grid-template-columns:112px 1fr;padding:13px}.prayer-guide-visual{height:190px}.prayer-guide-text h3{font-size:17px}.prayer-home-feature img{width:105px;height:145px}.prayer-home-feature{align-items:flex-end}.prayer-step-content{padding:15px;min-height:250px}}
+@media(prefers-reduced-motion:reduce){.prayer-guide-visual img,.forced-update-progress span{animation:none}}
+
 </style>
+<script>
+/* İlk çizimden önce kayıtlı tercihleri yükle; karanlık-açık tema geçişi oluşmasın. */
+(function(){
+  try {
+    var savedTheme = localStorage.getItem("namazTheme");
+    document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.content = savedTheme === "dark" ? "#092e27" : "#f7f3e8";
+    var savedLanguage = localStorage.getItem("nvoAppLanguageV1") === "en" ? "en" : "tr";
+    document.documentElement.lang = savedLanguage === "en" ? "en" : "tr";
+    if (savedLanguage === "en") document.documentElement.classList.add("nvo-lang-pending");
+    var installed = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+    if (installed && localStorage.getItem("nvoFirstRunSetupV1") !== "1") {
+      document.documentElement.classList.add("nvo-needs-onboarding");
+    }
+  } catch (_) {
+    document.documentElement.dataset.theme = "light";
+  }
+})();
+</script>
 </head>
 <body>
+
+<div class="forced-update-overlay" id="forcedUpdateOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="forcedUpdateTitle" aria-describedby="forcedUpdateMessage">
+ <div class="forced-update-card">
+  <img src="icon-512.png" alt="Namaz Vakti GEN logosu" class="forced-update-logo">
+  <div class="eyebrow">NAMAZ VAKTİ GEN · YENİ SÜRÜM</div>
+  <h2 id="forcedUpdateTitle">Uygulama güncelleniyor</h2>
+  <p id="forcedUpdateMessage">Yeni sürüm hazır. Uygulamanın güvenli ve doğru çalışması için güncelleme otomatik yüklenecek.</p>
+  <ul class="forced-update-notes"><li>Namazı Öğreniyorum bölümü</li><li>Güzel Ahlak Yolculuğu</li><li>Özelleştirilebilir arka plan rengi</li><li>Performans ve kullanım iyileştirmeleri</li></ul>
+  <div class="forced-update-progress"><span></span></div>
+  <p id="forcedUpdateStatus" class="forced-update-status" role="status" aria-live="polite">Yeni sürüm hazırlanıyor…</p>
+  <button type="button" class="btn gold" id="retryForcedUpdate">Güncellemeyi tekrar dene</button>
+  <p class="forced-update-footnote">Güncelleme tamamlandığında uygulama otomatik olarak yeniden açılır. Güncelleme için internet bağlantısı gerekir.</p>
+ </div>
+</div>
+
+<div class="first-run-overlay" id="firstRunSetup" role="dialog" aria-modal="true" aria-labelledby="firstRunTitle">
+  <div class="first-run-card">
+    <div class="first-run-brand">Namaz Vakti GEN</div>
+    <h2 id="firstRunTitle">Uygulamanı özelleştir · Customize your app</h2>
+    <p>İlk kullanımda görünüm ve dil tercihlerini belirle. You can change these choices later in Settings.</p>
+    <div class="field"><label for="firstRunTheme">Tema · Theme</label><select id="firstRunTheme"><option value="light">Açık tema · Light theme</option><option value="dark">Koyu tema · Dark theme</option></select></div>
+    <div class="field"><label for="firstRunLanguage">Dil · Language</label><select id="firstRunLanguage"><option value="tr">Türkçe</option><option value="en">English</option></select></div>
+    <button type="button" class="btn gold" id="saveFirstRunPreferences">Tercihlerimi kaydet · Save preferences</button>
+    <p class="status">Bu seçimler yalnızca bu cihazdaki uygulama tercihlerini belirler. These preferences are stored on this device.</p>
+  </div>
+</div>
 <header>
   <section class="menu-wrap" aria-label="Uygulama menüsü">
     <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuOptions" aria-label="Menüyü aç">
@@ -295,6 +445,7 @@ body{background-attachment:fixed}
       <button type="button" class="menu-option" data-page="ramadan"><span class="menu-icon">☾</span><strong>Ramazan</strong></button>
       <button type="button" class="menu-option" data-page="calendar"><span class="menu-icon">▦</span><strong>Takvim</strong></button>
       <button type="button" class="menu-option" data-page="learn"><span class="menu-icon">✦</span><strong>Öğrenme Köşesi</strong></button>
+      <button type="button" class="menu-option" data-page="prayerLearn"><span class="menu-icon">🕌</span><strong>Namazı Öğren</strong></button>
       <button type="button" class="menu-option" data-page="duas"><span class="menu-icon">🤲</span><strong>Dualar</strong></button>
       <button type="button" class="menu-option" data-page="tasbih"><span class="menu-icon">◉</span><strong>Tesbih</strong></button>
       <button type="button" class="menu-option" data-page="weekly"><span class="menu-icon">▦</span><strong>Haftalık Vakitler</strong></button>
@@ -308,14 +459,14 @@ body{background-attachment:fixed}
       <button type="button" class="menu-option" data-page="memorize"><span class="menu-icon">🧠</span><strong>Ezber Atölyesi</strong></button>
       <button type="button" class="menu-option" data-page="quiz"><span class="menu-icon">❔</span><strong>Bilgi Sınavı</strong></button>
       <button type="button" class="menu-option" data-page="schoolExam"><span class="menu-icon">🎓</span><strong>Din Yazılısına Hazırlık</strong></button>
-      <button type="button" class="menu-option" data-page="weeklyTopic"><span class="menu-icon">🌿</span><strong>Haftanın Konusu</strong></button>
+      <button type="button" class="menu-option" data-page="weeklyTopic"><span class="menu-icon">🌿</span><strong>Güzel Ahlak Yolculuğu</strong></button>
       <button type="button" class="menu-option" data-page="league"><span class="menu-icon">🏆</span><strong>Takva Ligi</strong></button>
       <button type="button" class="menu-option" data-page="settings"><span class="menu-icon">⚙</span><strong>Ayarlar</strong></button>
     </div>
   </section>
   <div class="brand">
-    <div class="logo">☾</div>
-    <div><h1>Namaz Vakti Okul</h1><small>İbadet ve öğrenme alanı</small></div>
+    <div class="logo"><img src="icon.svg" alt="Namaz Vakti GEN logosu"></div>
+    <div><h1>Namaz Vakti GEN</h1><small>İbadet ve öğrenme alanı</small></div>
   </div>
   <div class="header-date-wrap"><div class="header-date" id="headerDate">Tarih yükleniyor</div><div class="header-date hijri-header-date" id="headerHijriDate">Hicrî tarih yükleniyor</div></div>
 </header>
@@ -323,12 +474,12 @@ body{background-attachment:fixed}
 <main>
   <section class="hero">
     <div class="eyebrow">Huzur • Bilgi • İbadet</div>
-    <h2>Namaz Vakti Okul'a Hoş Geldin</h2>
+    <h2>Namaz Vakti GEN'e Hoş Geldin</h2>
     <p>Namaz vakitlerini takip et, duaları öğren, Kur'an'dan ayetler oku ve ibadet bilgilerini keşfet.</p>
     <div class="app-promo">
       <span class="app-chip">✦ Ücretsiz uygulama · Telefon ve bilgisayar</span>
       <button type="button" class="install-button" id="installAppButton">＋ Uygulamayı yükle</button>
-      <button type="button" class="install-button" id="updateAppButton" hidden>⬆ Güncelleme var · Güncelle</button>
+      
       <button type="button" class="install-button" id="prayerNotifyButton">🔔 Vakit bildirimlerini aç</button>
     </div>
     <p id="installHelpStatus" role="status" aria-live="polite" style="margin:8px 0 0;color:var(--muted);font-size:13px">Android ve bilgisayar: Chrome/Edge üzerinden yükleyebilirsin. iPhone/iPad: Safari → Paylaş → Ana Ekrana Ekle.</p>
@@ -421,10 +572,12 @@ body{background-attachment:fixed}
         <div style="margin-top:14px"><button class="btn secondary" type="button" data-open-page="progress">Tüm gelişimimi gör</button></div>
       </div>
       <div class="panel full">
-        <h3>🌿 Haftanın Konusu</h3>
+        <h3>🌿 Güzel Ahlak Yolculuğu</h3>
         <div class="weekly-topic"><h4 id="homeWeeklyTitle">Güzel ahlak ve günlük davranışlar</h4><p id="homeWeeklySummary" class="meaning">Güzel söz, dürüstlük, sabır ve yardımlaşma günlük hayatta uygulanabilecek önemli değerlerdir.</p></div>
-        <button class="btn secondary" type="button" data-open-page="weeklyTopic">Konuyu incele</button>
+        <button class="btn secondary" type="button" data-open-page="weeklyTopic">Yolculuğa başla</button>
       </div>
+
+  <div class="panel full prayer-home-feature"><div class="prayer-home-feature-copy"><div class="eyebrow">🕌 YENİ ÖĞRENME ALANI</div><h3>Namazı Öğren</h3><p>Namaza hazırlıktan selam vermeye kadar adım adım öğren. Üç ve dört rekâtlı namazların temel farklarını da incele.</p><button class="btn gold" type="button" data-open-page="prayerLearn">Namazı öğrenmeye başla →</button></div><img src="rehber-3d.png" alt="Namaz öğrenme rehberi karakteri"></div>
     </div>
   </section>
 
@@ -540,7 +693,48 @@ body{background-attachment:fixed}
     </div>
   </section>
 
-  <section class="page" id="tasbih">
+  <section class="page" id="prayerLearn">
+ <div class="prayer-lesson-hero">
+  <div class="prayer-lesson-copy">
+   <div class="eyebrow">🕌 ADIM ADIM ÖĞREN</div>
+   <h2>Namazı Öğreniyorum</h2>
+   <p>Namaza hazırlıktan selam vermeye kadar temel aşamaları sırayla öğren. Önce iki rekâtlık örnek bir namaz üzerinden ilerleyeceğiz; ardından üç ve dört rekâtlı farz namazların farklarını göreceksin.</p>
+   <div class="app-chip">Diyanet Namaz İlmihali temel alınarak hazırlanmış başlangıç rehberi</div>
+  </div>
+  <div class="prayer-guide-card">
+   <div class="prayer-guide-visual"><img src="rehber-3d.png" alt="Namaz öğrenme bölümünün kurgusal 3B rehber karakteri"></div>
+   <div class="prayer-guide-text"><span>REHBER</span><h3>Merhaba! Birlikte öğrenelim.</h3><p>Ben bu bölümde sana adımları açıklayan kurgusal eğitim rehberiyim. Takıldığın yerde adımı yeniden okuyabilir, baştan başlayabilirsin.</p></div>
+  </div>
+ </div>
+ <div class="panel prayer-step-panel">
+  <div class="prayer-step-top"><div><div class="eyebrow">UYGULAMALI ANLATIM</div><h3>İki rekât namaz nasıl kılınır?</h3><p class="muted">Örnek akış: iki rekâtlık bir namaz. Her adımı sırayla incele.</p></div><span class="prayer-step-count" id="prayerStepCounter">Adım 1 / 8</span></div>
+  <div class="prayer-step-progress"><div id="prayerStepProgressFill"></div></div>
+  <article id="prayerLessonStepContent" class="prayer-step-content" aria-live="polite"></article>
+  <div class="prayer-step-actions"><button type="button" class="btn secondary" id="prayerStepPrev" disabled>← Önceki</button><button type="button" class="btn gold" id="prayerStepNext">Sonraki adım →</button><button type="button" class="btn secondary" id="prayerLessonRestart">Baştan başla</button></div>
+  <p class="status" id="prayerLessonProgressStatus">Öğrenme ilerlemen bu cihazda saklanır.</p>
+ </div>
+ <div class="grid prayer-reference-grid">
+  <div class="panel">
+   <h3>🕰️ Beş vakit farz namaz</h3>
+   <p class="muted">Aşağıdaki tablo farz rekât sayılarını gösterir; sünnet ve vitir namazları bu sayılara dâhil değildir.</p>
+   <div class="table-scroll"><table class="prayer-lesson-table"><thead><tr><th>Vakit</th><th>Farz rekât</th></tr></thead><tbody><tr><td>Sabah</td><td>2</td></tr><tr><td>Öğle</td><td>4</td></tr><tr><td>İkindi</td><td>4</td></tr><tr><td>Akşam</td><td>3</td></tr><tr><td>Yatsı</td><td>4</td></tr></tbody></table></div>
+   <p class="status">Türkiye'de yaygın Hanefî uygulamada farzların yanında sünnet namazlar ve yatsıdan sonra vitir de bulunur.</p>
+  </div>
+  <div class="panel">
+   <h3>🧼 Namazdan önce hazırlık</h3>
+   <ol class="list"><li>Abdestli ol; gerekli durumlarda gusül veya teyemmüm hükümlerini öğren.</li><li>Bedenin, elbisen ve namaz kılacağın yer temiz olsun.</li><li>Namaz için gerekli örtünme şartlarına dikkat et.</li><li>Kıbleye yönel ve vaktin girdiğinden emin ol.</li><li>Hangi namazı kılacağına kalben niyet et.</li></ol>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>🔎 Üç ve dört rekâtlı farz namazlar</h3>
+  <details class="article"><summary><b>Üç rekâtlı akşam farzı</b></summary><p>İlk iki rekât, iki rekâtlı namaz örneğindeki gibi kılınır. İkinci rekâtın sonunda oturup yalnız Tahiyyat duasını okuduktan sonra üçüncü rekâta kalkılır. Üçüncü rekâtta Fatiha okunur; rükû ve iki secde yapılır. Son oturuşta Tahiyyat, Salli, Bârik ve bilinen dua bölümleri okunur; sağa ve sola selam verilir.</p><p class="source">Kaynak: Diyanet İşleri Başkanlığı, Namaz İlmihali, “Akşam Namazı”.</p></details>
+  <details class="article"><summary><b>Dört rekâtlı farz namaz</b></summary><p>İlk iki rekât, iki rekâtlı namazın ilk iki rekâtı gibi kılınır. İkinci rekâtın sonunda oturup Tahiyyat okunur ve üçüncü rekâta kalkılır. Hanefî uygulamadaki dört rekâtlı farz namazda üçüncü ve dördüncü rekâtlarda yalnız Fatiha okunur, zamm-ı sûre okunmaz; ardından rükû ve iki secde yapılır. Dördüncü rekâtın sonunda son oturuş ve selamla namaz tamamlanır.</p><p class="source">Kaynak: Diyanet İşleri Başkanlığı, Namaz İlmihali, “Dört Rekâtlı Namazlar”.</p></details>
+  <details class="article"><summary><b>Abdestin temel sırası</b></summary><ol class="list"><li>Abdeste niyet etmek güzel bir başlangıçtır; ellerini yıka.</li><li>Ağza ve burna su ver.</li><li>Yüzü yıka.</li><li>Kolları dirseklerle birlikte yıka.</li><li>Başın meshini yap.</li><li>Ayakları topuklarla birlikte yıka.</li></ol><p class="muted">Bu, temel bir özetidir. Abdestin farzları ve sünnetleri hakkında ayrıntılar ilmihal kaynaklarından öğrenilmelidir.</p><p class="source">Kaynak: Diyanet İşleri Başkanlığı, Namaz İlmihali, “Abdest”.</p></details>
+  <details class="article"><summary><b>Namazda okunan temel ifadeler</b></summary><div class="recitation-box"><b>Başlangıç duası (Sübhâneke)</b><p class="arabic">سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ</p><p>Sübhâneke allâhümme ve bi-hamdik, ve tebârekesmük, ve teâlâ ceddük, ve lâ ilâhe ğayrük.</p></div><div class="recitation-box"><b>Rükû tesbihi</b><p class="arabic">سُبْحَانَ رَبِّيَ الْعَظِيمِ</p><p>Sübhâne rabbiye'l-azîm. (Genellikle üç defa.)</p></div><div class="recitation-box"><b>Secde tesbihi</b><p class="arabic">سُبْحَانَ رَبِّيَ الْأَعْلَى</p><p>Sübhâne rabbiye'l-a'lâ. (Genellikle üç defa.)</p></div><div class="recitation-box"><b>Selam</b><p>Es-selâmü aleyküm ve rahmetullâh. Sağa ve sola selam verilir.</p></div><p class="status">Fatiha, Tahiyyat, Salli ve Bârik gibi sûre ve duaları doğru telaffuzla öğrenmek için güvenilir bir öğreticiden dinleyerek tekrar et. Uygulamadaki “Dualar” ve “Kur'an Öğrenme” bölümlerini de kullanabilirsin.</p></details>
+ </div>
+ <div class="article source-box"><b>Kaynak ve yöntem notu</b><p>Bu başlangıç rehberi, Diyanet İşleri Başkanlığı'nın “Namaz İlmihali” eserindeki iki, üç ve dört rekâtlı namaz anlatımlarını temel alan özgün bir özettir. Türkiye'de yaygın Hanefî uygulama esas alınmıştır. Mezheplere ve kişisel durumlara göre bazı uygulama ayrıntıları değişebilir; bu sayfa kişisel dinî danışmanlığın yerine geçmez.</p><a href="https://dijital.diyanet.gov.tr/File/Download?id=394&path=namaz_ilmihali.pdf" target="_blank" rel="noopener noreferrer">Diyanet Namaz İlmihali'ni aç ↗</a></div>
+</section>
+<section class="page" id="tasbih">
     <div class="grid">
       <div class="panel center">
         <h3>📿 Dijital Tesbih</h3>
@@ -670,6 +864,26 @@ body{background-attachment:fixed}
       <div class="panel">
         <h3>⚙ Ayarlar</h3><p class="muted">Gizlilik açıklaması, telif hakları ve üçüncü taraf kaynakların kullanım koşulları bu sayfanın alt bölümündedir.</p>
         <div class="preference-row"><label for="themeSelect">Görünüm</label><select id="themeSelect"><option value="light">Açık tema</option><option value="dark">Koyu tema</option></select></div>
+   <div class="background-customizer">
+    <h4>🎨 Arka plan rengini özelleştir</h4>
+    <p class="muted">Seçtiğin renk ana sayfa dâhil bütün ekranların arka planında kullanılır. Tercihin bu cihazda saklanır.</p>
+    <div class="background-picker-row">
+     <label for="customBackgroundColor">Kendi rengini seç</label>
+     <input id="customBackgroundColor" type="color" value="#f7f3e8" aria-label="Uygulama arka plan rengini seç">
+    </div>
+    <div class="background-swatches" aria-label="Hazır arka plan renkleri">
+     <button type="button" class="background-swatch" data-bg-color="#f7f3e8" style="--swatch:#f7f3e8" aria-label="Krem" title="Krem"></button>
+     <button type="button" class="background-swatch" data-bg-color="#dcece1" style="--swatch:#dcece1" aria-label="Adaçayı" title="Adaçayı"></button>
+     <button type="button" class="background-swatch" data-bg-color="#dce9f5" style="--swatch:#dce9f5" aria-label="Açık mavi" title="Açık mavi"></button>
+     <button type="button" class="background-swatch" data-bg-color="#f2dfe5" style="--swatch:#f2dfe5" aria-label="Gül kurusu" title="Gül kurusu"></button>
+     <button type="button" class="background-swatch" data-bg-color="#e8e0f5" style="--swatch:#e8e0f5" aria-label="Lavanta" title="Lavanta"></button>
+     <button type="button" class="background-swatch" data-bg-color="#1c3028" style="--swatch:#1c3028" aria-label="Orman yeşili" title="Orman yeşili"></button>
+     <button type="button" class="background-swatch" data-bg-color="#202b3d" style="--swatch:#202b3d" aria-label="Gece mavisi" title="Gece mavisi"></button>
+    </div>
+    <button type="button" class="btn secondary" id="resetBackgroundColor">Varsayılan arka planı kullan</button>
+    <p class="status" id="backgroundColorStatus" role="status" aria-live="polite">Arka plan tercihi yalnızca bu cihazda saklanır.</p>
+   </div>
+        <div class="preference-row"><label for="languageSelect">Dil / Language</label><select id="languageSelect"><option value="tr">Türkçe</option><option value="en">English</option></select></div>
         <div class="preference-row"><span>Sıradaki vakit sayacında saniyeleri göster</span><input type="checkbox" id="showSeconds" checked></div>
         <div class="preference-row"><span>Kaydedilmiş konum</span><strong id="savedLocationLabel">Seçilmedi</strong></div>
         <div class="preference-row"><span>Konum izni durumu</span><strong id="permissionLabel">Kontrol ediliyor</strong></div>
@@ -687,10 +901,12 @@ body{background-attachment:fixed}
         <div class="field"><label for="accountEmail">E-posta</label><input id="accountEmail" type="email" autocomplete="email" placeholder="E-posta adresin"></div>
         <div class="field"><label for="accountPassword">Şifre</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="En az 6 karakter"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="accountSignUp" type="button">Hesap oluştur</button><button class="btn secondary" id="accountSignIn" type="button">Giriş yap</button><button class="btn danger" id="accountSignOut" type="button" hidden>Çıkış yap</button></div>
+        
+        
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti Okul · Sürüm 10.1.1 · Güncelleme denetimi</p>
+        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.0 · Güncelleme denetimi</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -700,7 +916,7 @@ body{background-attachment:fixed}
             <p><b>Veri kümesinin üst kaynakları:</b> Open Admin Data Türkiye için kaynak olarak <a href="https://data.humdata.org/dataset/cod-ab-tur" target="_blank" rel="noopener noreferrer">OCHA COD-AB (HDX)</a> ve <a href="https://github.com/isubas/iller_ve_ilceler" target="_blank" rel="noopener noreferrer">isubas/iller_ve_ilceler</a> kaynaklarını listeler. Open Admin Data, kendi yayımladığı birleştirilmiş Türkiye veri kümesi için CC BY 4.0 lisansını ilan eder. Bu uygulama, yalnızca Open Admin Data'nın yayımladığı bu veri kümesini kullanır; üst kaynakların ayrı materyallerini bağımsız olarak kopyalamaz. Kaynak zinciri ve lisans bilgileri için <a href="https://openadmindata.org/about/" target="_blank" rel="noopener noreferrer">Open Admin Data kaynak açıklaması</a> ve <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">veri kümesi deposu</a> esas alınır.</p>
             <p><b>CC BY 4.0 atıf koşulları:</b> Veri yeniden kullanılırken kaynak, lisans bağlantısı ve değişiklik yapıldıysa bunun açıklanması gerekir. Bu uygulama, veri alanlarını il/ilçe seçimine uygun biçime dönüştürür ve yaklaşık merkez koordinatlarını kullanır. Lisans, uygun atıf koşuluyla paylaşma ve uyarlamaya izin verir. Tam metin: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Bu lisans yalnızca Open Admin Data tarafından bu veri kümesi için ilan edilen kapsamda uygulanır; başka üçüncü taraf materyallerin lisanslarını değiştirmez.</p>
             <p><b>OpenStreetMap ve yakındaki camiler:</b> Cami bölümü doğrudan Overpass API sorgusu göndermez. Kullanıcı konum iznini verdikten sonra yaklaşık koordinatla bir <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> harita bağlantısı oluşturulur; koordinat yalnızca kullanıcı bağlantıyı açtığında OpenStreetMap'e iletilir. OpenStreetMap harita verileri <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a> koşullarına tabidir. Harita alanında © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> atfı gösterilir. OSM'nin ODbL lisansı, Open Admin Data koordinat veri kümesinin CC BY 4.0 lisansından ayrı bir lisans katmanıdır.</p>
-            <p><b>Uygulamaya ait özgün içerikler:</b> Namaz Vakti Okul'un kendine ait özgün HTML/CSS/JavaScript kodu, arayüz düzeni, görsel kimliği ve özgün metinleri proje sahibinin hakları kapsamındadır. Bu hak bildirimi Open Admin Data veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf materyallerini kapsamaz.</p>
+            <p><b>Uygulamaya ait özgün içerikler:</b> Namaz Vakti GEN'in kendine ait özgün HTML/CSS/JavaScript kodu, arayüz düzeni, görsel kimliği ve özgün metinleri proje sahibinin hakları kapsamındadır. Bu hak bildirimi Open Admin Data veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf materyallerini kapsamaz.</p>
             <p><b>Supabase JavaScript kütüphanesi:</b> Oturum açma ve veri bağlantısı için <a href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" target="_blank" rel="noopener noreferrer">Supabase JavaScript istemcisi (v2)</a> jsDelivr üzerinden yüklenir. Kütüphanenin lisansı <a href="https://github.com/supabase/supabase-js/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>'tir. Bu lisans yalnızca Supabase istemci kütüphanesine uygulanır; uygulamanın tamamının lisansı değildir. Uygulamada yalnızca genel Publishable Key kullanılır; service_role/secret anahtarı istemci kodunda bulunmaz.</p>
             <p><b>Kur'an, hadis ve dua içerikleri:</b> Ayetler sure/ayet numarasıyla; hadis anlam özetleri Buhârî ve Müslim kaynak bilgileriyle belirtilir. Türkçe açıklamalar uygulama için hazırlanmış kısa anlam özetleri olarak sunulur; belirli bir yayınevinin mealinden veya çevirisinden alıntı yapıldığı iddia edilmez. Herhangi bir çeviri veya yayımlanmış açıklama eklenirse ayrıca kaynak ve kullanım izni kaydedilmelidir.</p>
             <p><b>Din Kültürü sınav hazırlığı:</b> 5–8. sınıf soruları çalışma amacıyla hazırlanmıştır. Genel ders kazanımları ve olgular ile başka yayınların özgün soru cümleleri birbirinden ayrıdır. Bir kaynaktan birebir alınan veya uyarlanan soru varsa ilgili kaynak ve izin/lisans koşulu ayrıca belirtilmelidir. Bu bölüm resmî MEB sınavı veya soru bankası değildir.</p>
@@ -720,12 +936,12 @@ body{background-attachment:fixed}
         <div class="policy-note" id="rightsNotice">
           <h3>© Proje hakları ve ücretsiz kullanım</h3>
           <div class="credits">
-            <p><strong>© 2026 Namaz Vakti Okul. Tüm hakları saklıdır (üçüncü taraf unsurlar hariç).</strong> Bu bildirim yalnızca Namaz Vakti Okul için oluşturulmuş özgün kaynak kodu, özgün arayüz düzeni, görsel kimlik, projeye özgü grafik/tasarım öğeleri ve özgün metinler gibi hak sahibi tarafından kontrol edilen unsurları kapsar. Open Admin Data koordinat veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf lisanslarıyla sunulan içerikleri kapsamaz.</p>
-            <p><strong>Ücretsiz indirme ve kullanım:</strong> Herkes Namaz Vakti Okul'un herkese açık web adresini ziyaret edebilir, bağlantıyı paylaşabilir ve destekleyen tarayıcılarda uygulamayı telefonuna veya bilgisayarına ücretsiz olarak yükleyebilir. Bu izin, uygulamayı kişisel amaçlarla kullanmayı kapsar; üyelik açmak zorunlu değildir.</p>
+            <p><strong>© 2026 Namaz Vakti GEN. Tüm hakları saklıdır (üçüncü taraf unsurlar hariç).</strong> Bu bildirim yalnızca Namaz Vakti GEN için oluşturulmuş özgün kaynak kodu, özgün arayüz düzeni, görsel kimlik, projeye özgü grafik/tasarım öğeleri ve özgün metinler gibi hak sahibi tarafından kontrol edilen unsurları kapsar. Open Admin Data koordinat veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf lisanslarıyla sunulan içerikleri kapsamaz.</p>
+            <p><strong>Ücretsiz indirme ve kullanım:</strong> Herkes Namaz Vakti GEN'in herkese açık web adresini ziyaret edebilir, bağlantıyı paylaşabilir ve destekleyen tarayıcılarda uygulamayı telefonuna veya bilgisayarına ücretsiz olarak yükleyebilir. Bu izin, uygulamayı kişisel amaçlarla kullanmayı kapsar; üyelik açmak zorunlu değildir.</p>
             <p><strong>Kaynak kodu ve özgün içerikler:</strong> Ücretsiz yükleme/kullanım izni; proje sahibinin haklarını kontrol ettiği özgün kaynak kodunu, tasarımı, ikonları veya metinleri başka bir ürünün parçası olarak yeniden yayımlama, değiştirilmiş sürümünü dağıtma ya da satma izni vermez. GitHub deposunun herkese açık olması, projeye ayrıca bir açık kaynak lisansı verildiği anlamına gelmez. Üçüncü taraf açık lisanslarının kendi koşulları bu sınırlamadan ayrıdır.</p>
             <p>Bu bildirim, yürürlükteki mevzuatın izin verdiği zorunlu istisnaları ortadan kaldırmaz. Kullanım, alıntı, yeniden yayınlama veya dağıtım izni için uygulamanın sahibi/yayıncısından önceden yazılı izin alınmalıdır. Üçüncü taraf açık lisansları kapsamındaki bileşenler için ise ilgili lisansın verdiği haklar ve şartlar geçerlidir.</p>
-            <p><strong>Önemli:</strong> Bu telif bildirimi Namaz Vakti Okul'a ait özgün unsurları korumayı amaçlar; tek başına üçüncü taraf kaynakların lisans koşullarına uyulduğunu, her türlü kullanıma izin verildiğini veya sıfır hukuki risk bulunduğunu garanti etmez.</p>
-            <p><strong>Üçüncü taraf hakları ve açık lisans istisnası:</strong> Open Admin Data tarafından yayımlanan il/ilçe koordinat veri kümesi CC BY 4.0; OpenStreetMap harita verileri ODbL 1.0 koşullarına tabidir. İl/ilçe verisi için Open Admin Data atfı, harita için OpenStreetMap atfı ayrı ayrı gösterilir. Uygulamanın bu kaynaklara yaptığı istekler ilgili servislerin kendi şartlarına tabidir. Namaz Vakti Okul'un özgün unsurları üzerindeki hak iddiası bu üçüncü taraf unsurlara genişletilmez. Üçüncü taraf materyalleri yalnızca kendilerine uygulanan lisansların verdiği haklar ve şartlar ölçüsünde kullanılabilir. CC BY 4.0 atfı il/ilçe koordinat verisinin yanında; OSM atfı ve ODbL bağlantısı ise harita içeriğinin yanında görünür tutulur.</p>
+            <p><strong>Önemli:</strong> Bu telif bildirimi Namaz Vakti GEN'e ait özgün unsurları korumayı amaçlar; tek başına üçüncü taraf kaynakların lisans koşullarına uyulduğunu, her türlü kullanıma izin verildiğini veya sıfır hukuki risk bulunduğunu garanti etmez.</p>
+            <p><strong>Üçüncü taraf hakları ve açık lisans istisnası:</strong> Open Admin Data tarafından yayımlanan il/ilçe koordinat veri kümesi CC BY 4.0; OpenStreetMap harita verileri ODbL 1.0 koşullarına tabidir. İl/ilçe verisi için Open Admin Data atfı, harita için OpenStreetMap atfı ayrı ayrı gösterilir. Uygulamanın bu kaynaklara yaptığı istekler ilgili servislerin kendi şartlarına tabidir. Namaz Vakti GEN'in özgün unsurları üzerindeki hak iddiası bu üçüncü taraf unsurlara genişletilmez. Üçüncü taraf materyalleri yalnızca kendilerine uygulanan lisansların verdiği haklar ve şartlar ölçüsünde kullanılabilir. CC BY 4.0 atfı il/ilçe koordinat verisinin yanında; OSM atfı ve ODbL bağlantısı ise harita içeriğinin yanında görünür tutulur.</p>
           </div>
         </div>
         
@@ -781,13 +997,26 @@ body{background-attachment:fixed}
   </section>
 
   <section class="page" id="weeklyTopic">
-    <div class="panel">
-      <h3>🌿 Haftanın İslami Konusu</h3>
-      <div class="weekly-topic"><h4>Güzel ahlak: Dürüstlük, sabır ve yardımlaşma</h4><p class="meaning">Güzel ahlak, insanlarla ilişkilerde doğruluğu, adaleti, nezaketi ve merhameti gözetmektir. Günlük hayatta verilen sözü tutmak, başkasının hakkına saygı göstermek, ihtiyaç sahibine destek olmak ve öfke anında ölçülü davranmak bu konunun örnekleridir.</p></div>
-      <div class="article"><h4>Bu hafta deneyebileceğin küçük adımlar</h4><ul class="list"><li>Bir konuda doğruyu söylemeye özellikle dikkat et.</li><li>Bir kişiyi dikkatle dinle ve sözünü kesme.</li><li>Yapabileceğin küçük bir yardımı karşılık beklemeden yap.</li><li>Bir anlaşmazlıkta adil ve nazik bir dil kullan.</li></ul></div>
-      <div class="article"><h4>Kendini değerlendir</h4><p class="meaning">Bu hafta güzel ahlak konusunda öğrendiğin bir davranışı not et. Bu alan kişisel not olarak cihazında saklanır.</p><textarea id="weeklyReflection" rows="4" placeholder="Bu hafta öğrendiğim / uyguladığım davranış..."></textarea><button class="btn secondary" type="button" id="saveReflection">Notumu kaydet</button><p id="reflectionStatus" class="status"></p></div>
-    </div>
-  </section>
+ <div class="moral-hero">
+  <div><div class="eyebrow">🌿 KENDİNİ GELİŞTİR</div><h2>Güzel Ahlak Yolculuğu</h2><p>Bu bölüm kimseyi yargılamak için değil; günlük davranışlarımızı fark etmek, hatalarımızı onarmak ve daha güzel alışkanlıklar geliştirmek için hazırlandı.</p><div class="app-chip">Samimi sohbet · Ayetler · Hadisler · Günlük örnekler</div></div>
+  <div class="moral-guide"><img src="rehber-3d.png" alt="Güzel Ahlak Yolculuğu için kurgusal 3B rehber karakteri"><div><b>Rehber'den bir not</b><p>Değişim bir anda olmak zorunda değil. Küçük ama samimi adımlar da kıymetlidir.</p></div></div>
+ </div>
+ <div class="panel"><h3>Bir konuyu seç ve birlikte düşünelim</h3><p class="muted">Her başlıkta samimi bir açıklama, Kur'an'dan bir hatırlatma, konuyla ilişkili hadis veya genel bir Peygamber öğüdü, günlük örnek ve uygulanabilir bir adım bulacaksın.</p>
+  <div class="moral-topic-grid">
+   <details class="article moral-topic"><summary><b>1. Yalan söylemek</b></summary><p><b>Samimi sohbet:</b> Bazen hata yaptığımızda kızılmamak için gerçeği saklamak isteyebiliriz. Fakat yalan, küçük görünse bile güveni zedeler. Doğruyu söylemek her zaman kolay olmayabilir; yine de yanlışımızı dürüstçe düzeltmek yeni bir başlangıçtır.</p><p><b>Kur'an'dan:</b> Ahzâb sûresi 33:70, müminlere Allah'a karşı sorumluluk bilinciyle hareket etmeyi ve doğru söz söylemeyi öğütler.</p><p><b>Hadisten:</b> “Doğruluk iyiliğe, iyilik de cennete götürür.” (Sahih al-Bukhari 6094).</p><p><b>Günlük örnek:</b> Ödevini yapmadığında “Yaptım” demek yerine, “Yetiştiremedim, telafi edeceğim” demek.</p><p><b>Deneyebileceğin adım:</b> Yanlış bir şey söylediğini fark edersen geciktirmeden düzelt: “Az önce doğru söylemedim; doğrusu şu.”</p></details>
+   <details class="article moral-topic"><summary><b>2. Gıybet</b></summary><p><b>Samimi sohbet:</b> Bir insanın arkasından, duyduğunda hoşlanmayacağı bir özelliğini konuşmak gıybettir. “Ama söylediğim şey doğru” demek bunu gıybet olmaktan çıkarmaz. Birinin hakkını korumak için gerekli ve ölçülü bir konuşma ise ayrı değerlendirilir.</p><p><b>Kur'an'dan:</b> Hucurât sûresi 49:12, gıybeti ağır bir benzetmeyle sakındırır.</p><p><b>Hadisten:</b> Peygamberimiz gıybeti, kişinin kardeşini hoşlanmayacağı bir şeyle anması olarak açıklamıştır. (Sahih Muslim 2589).</p><p><b>Günlük örnek:</b> Arkadaşın sınıfta yokken onun özel bir hatasını eğlence konusu yapmak.</p><p><b>Deneyebileceğin adım:</b> Konuşma gıybete dönerse konuyu değiştir veya “Bunu onun yanında da söyleyebilir miyiz?” diye sor.</p></details>
+   <details class="article moral-topic"><summary><b>3. İftira ve doğrulanmamış söz</b></summary><p><b>Samimi sohbet:</b> Birine yapmadığı bir şeyi yüklemek veya doğruluğunu bilmediğimiz bir haberi kesinmiş gibi yaymak ciddi haksızlık doğurabilir. Bilmediğimiz konuda susmak zayıflık değil, sorumluluktur.</p><p><b>Kur'an'dan:</b> Hucurât sûresi 49:6, bir haber geldiğinde onu araştırmayı; İsrâ sûresi 17:36 ise hakkında bilgi bulunmayan şeyin peşine düşmemeyi hatırlatır.</p><p><b>Peygamberimizin genel öğüdü:</b> “Müslüman, elinden ve dilinden Müslümanların emin olduğu kimsedir.” (Sahih al-Bukhari 10).</p><p><b>Günlük örnek:</b> Bir arkadaşın hakkında duyduğun söylentiyi, doğrulamadan sınıf grubuna göndermek.</p><p><b>Deneyebileceğin adım:</b> Paylaşmadan önce kaynağı ve doğruluğu kontrol et. Yanlış bilgi yaydıysan aynı yerde açıkça düzelt.</p></details>
+   <details class="article moral-topic"><summary><b>4. Alay etmek ve küçümsemek</b></summary><p><b>Samimi sohbet:</b> Şaka yapmak ile birini küçük düşürmek aynı şey değildir. Karşındaki gülmüyorsa, rahatsız olduğunu söylüyorsa veya kendini kötü hissediyorsa o şakayı sürdürmemek gerekir.</p><p><b>Kur'an'dan:</b> Hucurât sûresi 49:11, insanların birbirleriyle alay etmemelerini ve birbirlerini kötü lakaplarla çağırmamalarını öğütler.</p><p><b>Peygamberimizin genel öğüdü:</b> İnsanların dilinden ve davranışından güvende olmasına önem verilmiştir. (Sahih al-Bukhari 10).</p><p><b>Günlük örnek:</b> Bir arkadaşının konuşması, notu, kıyafeti veya yaptığı hata üzerinden sürekli espri yapmak.</p><p><b>Deneyebileceğin adım:</b> Şaka yapmadan önce “Bu söz onu incitir mi?” diye düşün; kırdıysan savunmaya geçmeden özür dile.</p></details>
+   <details class="article moral-topic"><summary><b>5. Kibir ve kendini üstün görmek</b></summary><p><b>Samimi sohbet:</b> Bir konuda başarılı olmak sevindiricidir. Fakat başarı, başkalarını değersiz görme hakkı vermez. Tevazu, kendini küçültmek değil; insanlara saygıyla yaklaşmaktır.</p><p><b>Kur'an'dan:</b> Lokmân sûresi 31:18-19, insanlara küçümseyerek yüz çevirmemeyi ve yürüyüşte ölçülü olmayı öğütler.</p><p><b>Hadisten:</b> Sahih Müslim'de kibir, hakkı reddetmek ve insanları küçümsemek olarak açıklanır. (Sahih Muslim 91a).</p><p><b>Günlük örnek:</b> Bir derste başarılı olduğun için arkadaşının sorusuyla alay etmek.</p><p><b>Deneyebileceğin adım:</b> Birinden bir şey öğrendiğinde teşekkür et; bilmediğin bir konuda “Bilmiyorum, öğrenebilirim” demeyi dene.</p></details>
+   <details class="article moral-topic"><summary><b>6. Öfke ve kırıcı sözler</b></summary><p><b>Samimi sohbet:</b> Öfkelenmek bir duygu; önemli olan öfkeliyken ne yaptığımızdır. Biraz durmak, ortamdan kısa süreli uzaklaşmak ve sakinleşince konuşmak ilişkileri koruyabilir.</p><p><b>Kur'an'dan:</b> Âl-i İmrân sûresi 3:134, öfkelerini kontrol eden ve insanları affeden kimseleri över.</p><p><b>Hadisten:</b> “Güçlü kimse, güreşte başkasını yenen değil, öfkelendiğinde kendine hâkim olandır.” (Sahih al-Bukhari 6114).</p><p><b>Günlük örnek:</b> Bir arkadaşın seni kızdırdığında hemen hakaret etmek veya kırıcı bir mesaj göndermek.</p><p><b>Deneyebileceğin adım:</b> Cevap vermeden önce kısa bir ara ver; sakinleşince neye üzüldüğünü saygılı bir dille anlat.</p></details>
+   <details class="article moral-topic"><summary><b>7. Haset ve kıskançlık</b></summary><p><b>Samimi sohbet:</b> Başkasının başarısını görünce içimizde kıskançlık hissi oluşabilir. Bu duyguyu fark etmek, o kişiye zarar vermemek ve kendi gelişimimize yönelmek için bir fırsattır.</p><p><b>Kur'an'dan:</b> Felak sûresi 113:5, haset eden kişinin hasedinden Allah'a sığınmayı öğretir.</p><p><b>Peygamberimizin genel öğüdü:</b> Müslümanların birbirine haset ve düşmanlık beslememesi, kardeşlik bağını koruması öğütlenir. (Sahih Muslim 2563a).</p><p><b>Günlük örnek:</b> Bir arkadaşın ödül kazandığında onun sevincini bozacak sözler söylemek.</p><p><b>Deneyebileceğin adım:</b> Başkasının başarısını tebrik et; ardından kendi ulaşabileceğin küçük bir hedef belirle.</p></details>
+   <details class="article moral-topic"><summary><b>8. İsraf ve nimeti boşa harcamak</b></summary><p><b>Samimi sohbet:</b> İsraf yalnızca para harcamak değildir. Yiyeceği, suyu, elektriği, zamanı ve eşyaları gereksiz yere tüketmek de kaynakları boşa kullanmaktır.</p><p><b>Kur'an'dan:</b> A'râf sûresi 7:31, yiyip içmeyi fakat israf etmemeyi öğütler.</p><p><b>Peygamberimizin genel öğüdü:</b> Faydalı olana yönelmek ve nimetin kıymetini bilmek güzel ahlakın parçalarıdır.</p><p><b>Günlük örnek:</b> İhtiyacın olmadığı hâlde yeni bir eşya almak veya kullanabileceğin yiyeceği çöpe atmak.</p><p><b>Deneyebileceğin adım:</b> Bir hafta boyunca suyu, elektriği ve yiyeceği daha dikkatli kullanmaya çalış.</p></details>
+  </div>
+ </div>
+ <div class="panel"><h3>🌱 Bugünün güzel davranışı</h3><p class="meaning">Bugün seçtiğin bir davranışı uygulamayı dene. Küçük bir adım da gelişimin parçasıdır.</p><div class="field"><label for="moralDailyAction">Bugün deneyeceğim davranış</label><select id="moralDailyAction"><option value="Doğru ve dürüst konuşacağım.">Doğru ve dürüst konuşacağım.</option><option value="Gıybetten uzak duracağım.">Gıybetten uzak duracağım.</option><option value="Birini incitmeden konuşacağım.">Birini incitmeden konuşacağım.</option><option value="Öfkelenince durup düşüneceğim.">Öfkelenince durup düşüneceğim.</option><option value="Birine yardım edeceğim.">Birine yardım edeceğim.</option><option value="İsraf etmemeye dikkat edeceğim.">İsraf etmemeye dikkat edeceğim.</option></select></div><button type="button" class="btn gold" id="saveMoralAction">Bugünün hedefini kaydet</button><p class="status" id="moralActionStatus" role="status" aria-live="polite"></p></div>
+ <div class="panel"><h3>✍️ Kendini değerlendir</h3><p class="meaning">Kendini suçlamadan düşün: Bu hafta hangi davranışını geliştirmek istiyorsun? Yazdığın not yalnızca bu cihazda saklanır.</p><textarea id="weeklyReflection" placeholder="Bu hafta öğrendiğim / uyguladığım davranış..." rows="4"></textarea><button class="btn secondary" id="saveReflection" type="button">Notumu kaydet</button><p class="status" id="reflectionStatus"></p></div>
+ <div class="article source-box"><b>Kaynak notu</b><p>Ayet numaraları Kur'an-ı Kerim sure ve ayet numaralarıyla verilmiştir. Hadis kaynakları başlıkların yanında belirtilmiştir. Anlatımlar özgün özetlerdir; dinî hüküm veya kişisel fetva yerine geçmez.</p><a href="https://kuran.diyanet.gov.tr/" target="_blank" rel="noopener noreferrer">Diyanet Kur'an Platformu ↗</a></div>
+</section>
 
   <section class="page" id="league">
     <div class="panel">
@@ -875,7 +1104,7 @@ body{background-attachment:fixed}
 
 </main>
 
-<footer>© 2026 Namaz Vakti Okul · Sürüm 10.1.1 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.0 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -907,6 +1136,146 @@ const CITY_FALLBACK = [
 function safeGet(key){try{return localStorage.getItem(key)}catch{return null}}
 function safeSet(key,value){try{localStorage.setItem(key,value)}catch{}}
 function safeRemove(key){try{localStorage.removeItem(key)}catch{}}
+
+/* Namaz Vakti GEN: cihazda çalışan Türkçe / İngilizce arayüz metinleri. */
+const APP_LANGUAGE_KEY="nvoAppLanguageV1";
+let appLanguage=safeGet(APP_LANGUAGE_KEY)==="en"?"en":"tr";
+const EN_TEXT={
+"Uygulamanı özelleştir · Customize your app":"Customize your app",
+"İlk kullanımda görünüm ve dil tercihlerini belirle. You can change these choices later in Settings.":"Choose your theme and language for your first use. You can change these choices later in Settings.",
+"Tema · Theme":"Theme","Açık tema · Light theme":"Light theme","Koyu tema · Dark theme":"Dark theme","Dil · Language":"Language",
+"Türkçe":"Turkish","English":"English","Tercihlerimi kaydet · Save preferences":"Save preferences",
+"Bu seçimler yalnızca bu cihazdaki uygulama tercihlerini belirler. These preferences are stored on this device.":"These preferences are stored only on this device.",
+"Menü":"Menu","Ana Sayfa":"Home","Namaz Vakitleri":"Prayer Times","Kıble Bul":"Qibla","Ramazan":"Ramadan","Takvim":"Calendar","Öğrenme Köşesi":"Learning Corner","Namazı Öğren":"Learn Prayer","Güzel Ahlak Yolculuğu":"Journey in Good Character","Dualar":"Prayers","Tesbih":"Tasbih","Haftalık Vakitler":"Weekly Times","Namaz Takibi":"Prayer Tracker","Nafile Takibi":"Voluntary Worship","Cuma Köşesi":"Friday Corner","Üç Aylar":"Three Holy Months","Camiler":"Mosques","Kur'an Öğrenme":"Learn the Quran","Gelişimim":"My Progress","Ezber Atölyesi":"Memorization Workshop","Bilgi Sınavı":"Knowledge Quiz","Din Yazılısına Hazırlık":"Religion Exam Prep","Haftanın Konusu":"Topic of the Week","Takva Ligi":"Takva League","Ayarlar":"Settings",
+"İbadet ve öğrenme alanı":"Worship and learning","Tarih yükleniyor":"Loading date","Hicrî tarih yükleniyor":"Loading Hijri date","Huzur • Bilgi • İbadet":"Peace • Knowledge • Worship","Namaz Vakti GEN'e Hoş Geldin":"Welcome to Namaz Vakti GEN","Namaz vakitlerini takip et, duaları öğren, Kur'an'dan ayetler oku ve ibadet bilgilerini keşfet.":"Follow prayer times, learn prayers, read Quran verses and explore worship topics.","✦ Ücretsiz uygulama · Telefon ve bilgisayar":"✦ Free app · Phone and computer","＋ Uygulamayı yükle":"＋ Install app","⬆ Güncelleme var · Güncelle":"⬆ Update available · Update","🔔 Vakit bildirimlerini aç":"🔔 Enable prayer notifications","⌂ Ana Sayfa":"⌂ Home","◷ Namaz":"◷ Prayer","✦ Öğrenme":"✦ Learn","◉ Tesbih":"◉ Tasbih","⌂ Camiler":"⌂ Mosques",
+"📍 Konumunu seç":"📍 Choose your location","İl ve ilçeni seçerek bulunduğun bölgenin namaz vakitlerini görüntüle.":"Choose your province and district to view prayer times for your area.","İl":"Province","İller yükleniyor...":"Loading provinces...","İlçe":"District","Önce il seç":"Select a province first","Namaz Vakitlerini Getir":"Get Prayer Times","Konumumu Bul":"Find My Location","İlçe koordinat listesi yükleniyor...":"Loading district coordinates...","🕰️ Sıradaki Namaz":"🕰️ Next Prayer","Konum seçildiğinde vakitler burada görünür.":"Prayer times will appear here after you choose a location.","Sıradaki namaz":"Next prayer","Vakit bilgisi bekleniyor.":"Waiting for prayer time information.","Henüz vakit verisi alınmadı.":"No prayer time data has been loaded yet.","Bugünün Namaz Vakitleri":"Today's Prayer Times","Tarih bekleniyor":"Waiting for date","İmsak":"Fajr","Güneş":"Sunrise","Öğle":"Dhuhr","İkindi":"Asr","Akşam":"Maghrib","Yatsı":"Isha",
+"🌙 Ramazan Takvimi":"🌙 Ramadan Calendar","Ramazan tarihi hesaplanıyor.":"Calculating Ramadan date...","📖 Günün Hatırlatması":"📖 Daily Reminder","📊 Günlük Gelişim Özeti":"📊 Daily Progress Summary","İlerlemelerini yüzdelik olarak takip et. Kayıtların bu tarayıcıda, giriş yaptıysan namaz işaretlerin hesabında da saklanır.":"Track your progress by percentage. Records are stored in this browser; prayer checkmarks are also synced to your account when signed in.","Namaz takibi":"Prayer tracking","Bugünkü tamamlanma":"Today's completion","Kur'an harfleri":"Quran letters","Alıştırma ilerlemesi":"Practice progress","Ezber çalışması":"Memorization","Öğrenilen kartlar":"Cards learned","Bilgi sınavı":"Knowledge quiz","En iyi sonuç":"Best result","Genel gelişim ortalaman":"Overall progress average","Tüm gelişimimi gör":"View all my progress","🌿 Haftanın Konusu":"🌿 Topic of the Week","Güzel ahlak ve günlük davranışlar":"Good character and daily conduct","Konuyu incele":"Explore topic","Namaz Vakitleri":"Prayer Times",
+"📚 Öğrenme Köşesi":"📚 Learning Corner","Temel dini bilgileri başlıkları açarak inceleyebilirsin.":"Explore basic religious knowledge by opening the sections.","📖 Ayetler":"📖 Verses","🌿 Hadisler":"🌿 Hadith","🤲 Dualar":"🤲 Prayers","🕌 Namazın Temelleri":"🕌 Basics of Prayer","🕋 İslam'ın Beş Şartı":"🕋 Five Pillars of Islam","📿 Dijital Tesbih":"📿 Digital Tasbih","Sayacını kullanarak zikirlerini takip edebilirsin.":"Use the counter to keep track of your dhikr.","+1 SAY":"COUNT +1","Sıfırla":"Reset","Hatırlatma":"Reminder","🕌 Yakındaki Camiler":"🕌 Nearby Mosques","Yakınımdaki Camileri Haritada Gör":"View Nearby Mosques on Map","Henüz harita bağlantısı oluşturulmadı.":"No map link has been created yet.","🧭 Kıble Bulucu":"🧭 Qibla Finder","Kıble yönünü hesaplamak için önce konumunu belirle. Pusula sensörü desteklenmiyorsa derece bilgisi gösterilir.":"Set your location to calculate the Qibla direction. If the compass sensor is unsupported, the direction is shown in degrees.","Konum bekleniyor.":"Waiting for location.","Pusulayı Etkinleştir":"Enable Compass","Nasıl kullanılır?":"How to use","Bilgi":"Information",
+"🌙 Ramazan Takvimi":"🌙 Ramadan Calendar","İftar ve imsak bilgisi":"Iftar and Fajr information","İftar (Akşam)":"Iftar (Maghrib)","▦ Takvim":"▦ Calendar","Gün seç":"Select a day","Takvimden bir tarih seç.":"Select a date from the calendar.","🗓️ Haftalık Namaz Vakitleri":"🗓️ Weekly Prayer Times","Tarih":"Date","Önce il ve ilçe seçerek vakitleri yükle.":"Choose a province and district first to load prayer times.","✓ Günlük Namaz Takip Çizelgesi":"✓ Daily Prayer Tracker","Bugün kıldığın namazları işaretleyebilirsin. Giriş yaptıysan işaretlerin hesabına kaydedilir; giriş yapmadıysan bu tarayıcıda saklanır.":"Mark the prayers you have performed today. If signed in, your checkmarks are saved to your account; otherwise, they stay in this browser.","Henüz işaretleme yapılmadı.":"Nothing has been marked yet.","Bugünkü işaretleri sıfırla":"Reset today's checkmarks","📿 Nafile İbadet Kayıtları":"📿 Voluntary Worship Records","İbadet türü":"Worship type","Adet / sayı":"Amount / count","Kaydı kaydet":"Save record","Kayıtları görmek için Supabase hesabına giriş yap.":"Sign in to your Supabase account to view records.","Henüz kayıt yüklenmedi.":"No records loaded yet.","🕌 Cuma Köşesi":"🕌 Friday Corner","Cuma günü için hatırlatmalar":"Friday reminders","Kehf Suresi":"Surah Al-Kahf","🌙 Mübarek Üç Aylar":"🌙 The Three Holy Months","Hicrî ay bilgisi":"Hijri month information","🌿 Recep":"🌿 Rajab","🤍 Şaban":"🤍 Sha'ban","🌙 Ramazan":"🌙 Ramadan","Küçük hedefler":"Small goals",
+"⚙ Ayarlar":"⚙ Settings","Gizlilik açıklaması, telif hakları ve üçüncü taraf kaynakların kullanım koşulları bu sayfanın alt bölümündedir.":"Privacy information, copyright notices and third-party source terms are listed below.","Görünüm":"Appearance","Açık tema":"Light theme","Koyu tema":"Dark theme","Sıradaki vakit sayacında saniyeleri göster":"Show seconds in the next-prayer countdown","Kaydedilmiş konum":"Saved location","Seçilmedi":"Not selected","Konum izni durumu":"Location permission status","Kontrol ediliyor":"Checking","Konum İznini Kontrol Et":"Check Location Permission","Bağlantı ve veriler":"Connection and data","Koordinat listesini yenile":"Refresh coordinate list","Liste Önbelleğini Temizle":"Clear List Cache","Supabase hesap bağlantısı":"Supabase account connection","E-posta":"Email","Şifre":"Password","E-posta adresin":"Your email address","En az 6 karakter":"At least 6 characters","Hesap oluştur":"Create account","Giriş yap":"Sign in","Çıkış yap":"Sign out","Dil / Language":"Language",
+"✦ Kur'an Öğrenme":"✦ Learn the Quran","Harfler ve okunuşları":"Letters and pronunciation","Harekeler":"Vowel marks","Harf alıştırması":"Letter practice","Sonraki soru":"Next question","🧠 Ezber Atölyesi":"🧠 Memorization Workshop","Kart 1":"Card 1","Cevabı göster":"Show answer","Öğrendim":"I learned it","Sonraki kart":"Next card","Ezber kartları ilerlemesi":"Memorization progress","❔ İslami Bilgi Sınavı":"❔ Islamic Knowledge Quiz","Soru 1 / 5":"Question 1 / 5","Sonraki soru":"Next question","En iyi sınav sonucum":"My best quiz result","🌿 Haftanın İslami Konusu":"🌿 Islamic Topic of the Week","Bu hafta deneyebileceğin küçük adımlar":"Small steps to try this week","Kendini değerlendir":"Reflect on your progress","Notumu kaydet":"Save my note","🏆 Takva Ligi":"🏆 Takva League","Katılımcı profilin":"Your participant profile","Ligde görünecek ad":"Name shown in the league","Avatar görünümü":"Avatar style","Avatar önizlemesi":"Avatar preview","Görünümünü seç ve kaydet.":"Choose your appearance and save it.","Ligden Ayrıl":"Leave the League","Namaz takibine git":"Go to Prayer Tracker","Katılımcı puan tablosu":"Participant leaderboard","Tabloyu yenile":"Refresh leaderboard","Sıra":"Rank","Katılımcı":"Participant","Bugünkü kişisel takip":"Today's personal tracker","🎓 Ortaokul · Din Kültürü ve Ahlak Bilgisi":"🎓 Middle School · Religious Culture and Ethics","Din Yazılısına Hazırlık":"Religious Studies Exam Prep","Hangi sınıftasın?":"Which grade are you in?","Sınava başla":"Start exam","Sınav tamamlandı":"Exam completed","Doğru":"Correct","Yanlış":"Incorrect","Aynı sınıfta yeniden çöz":"Try again in the same grade","Sınıfı değiştir":"Change grade","Soru yükleniyor...":"Loading question...","Güncelleme denetimi":"Update checker",
+"E-posta adresini gir ve kod iste.":"Enter your email address and request a code.",
+"Geçerli bir e-posta adresi gir.":"Enter a valid email address.",
+"E-posta isteği gönderiliyor...":"Sending email request...",
+"Supabase bağlantısı kurulamadı.":"Could not connect to Supabase.",
+"Eğer bu adres kayıtlıysa şifre sıfırlama e-postası gönderildi. Gelen 6 haneli kodu gir. E-postada kod yoksa Supabase Password Recovery şablonunu {{ .Token }} olarak ayarlamalısın.":"If this address is registered, a password reset email has been sent. Enter the 6-digit code. If the email contains no code, set the Supabase Password Recovery template to use {{ .Token }}.",
+"Kod gönderilemedi: ":"Could not send the code: ",
+"Önce e-posta adresini gir ve kod iste.":"Enter your email address and request a code first.",
+"E-postadaki 6 haneli kodu doğru biçimde gir.":"Enter the 6-digit code from your email.",
+"Yeni şifre en az 6 karakter olmalı.":"The new password must contain at least 6 characters.",
+"Yeni şifreler birbiriyle eşleşmiyor.":"The new passwords do not match.",
+"Kod doğrulanıyor...":"Verifying code...",
+"Kod doğrulandı. Yeni şifre kaydediliyor...":"Code verified. Saving the new password...",
+"Şifren başarıyla değiştirildi. Yeni şifrenle giriş yapabilirsin.":"Your password has been changed. You can now sign in with your new password.",
+"Şifre sıfırlama tamamlandı. Yeni şifrenle giriş yapabilirsin.":"Password reset complete. You can now sign in with your new password.",
+"Şifre değiştirilemedi: ":"Could not change password: ",
+"Kod geçersiz veya süresi dolmuş olabilir.":"The code may be invalid or expired.",
+"E-posta ve şifre alanlarını doldur.":"Complete the email and password fields.",
+"Giriş başarılı.":"Sign-in successful.",
+
+
+"Beş Vakit Namaz":"Five Daily Prayers",
+"Sabah:":"Fajr:","İmsak vaktinden güneş doğuşuna kadar.":"From dawn (Fajr) until sunrise.",
+"Öğle:":"Dhuhr:","Güneşin tepe noktasını geçmesinden sonra.":"After the sun passes its highest point.",
+"İkindi:":"Asr:","Öğle vaktinden sonra giren namaz vakti.":"The prayer time that begins after Dhuhr.",
+"Akşam:":"Maghrib:","Güneş battıktan sonra giren vakit.":"The time that begins after sunset.",
+"Yatsı:":"Isha:","Akşam vaktinden sonra giren vakit.":"The time that begins after Maghrib.",
+"Namaz vakitlerinin başlangıç ve bitiş hükümleri için güvenilir ilmihal bilgilerine başvur.":"Consult a reliable Islamic guide for detailed rulings about the start and end of prayer times.",
+"Bakara Suresi, 153":"Surah Al-Baqarah, 153","İnşirah Suresi, 5-6":"Surah Ash-Sharh, 5–6","Bakara Suresi, 286":"Surah Al-Baqarah, 286","Bakara Suresi, 201":"Surah Al-Baqarah, 201",
+"Anlam özeti: İnananlara sabır ve namaz yoluyla Allah'tan yardım dilemeleri öğütlenir; sabredenlerin Allah'ın desteğiyle olduğu bildirilir.":"Meaning summary: Believers are encouraged to seek help from God through patience and prayer, and are reminded that God is with those who are patient.",
+"Anlam özeti: İnsanlara kolaylık göstermenin, işleri gereksiz yere zorlaştırmamanın ve umut veren bir üslup kullanmanın önemi vurgulanır.":"Meaning summary: The importance of being considerate, avoiding unnecessary difficulty and speaking in an encouraging way is emphasized.",
+"Anlam özeti: Bu dua, dünya ve ahiret için iyilik istemeyi ve azaptan korunmayı bir arada dile getirir.":"Meaning summary: This supplication asks for goodness in this life and the Hereafter, and for protection from punishment.",
+"Hadis kaynakları: Buhârî, İlim, 11; Müslim, Cihâd, 6 · Özgün anlam özeti":"Hadith sources: Bukhari, Knowledge, 11; Muslim, Jihad, 6 · Original meaning summary",
+"Hadis kaynakları: Buhârî, Rikāk, 18; Müslim, Müsâfirîn, 216 · Özgün anlam özeti":"Hadith sources: Bukhari, Riqaq, 18; Muslim, Travelers, 216 · Original meaning summary",
+"Rabbena Âtinâ Duası":"Rabbana Atina Supplication","Rabbena Âtinâ":"Rabbana Atina","İstiğfar":"Seeking Forgiveness","Yemek Duası":"Supplication Before/After a Meal","Anlamı: Allah'tan bağışlanma dilerim.":"Meaning: I ask God for forgiveness.","Anlamı: Bizi yediren, içiren ve Müslümanlardan kılan Allah'a hamdolsun.":"Meaning: Praise be to God, who has fed us, given us drink and made us Muslims.",
+"Namazın temel bölümleri":"Main parts of the prayer","Niyet etmek.":"Make the intention.","İftitah tekbiri almak.":"Say the opening takbir.","Ayakta kıraat etmek.":"Recite while standing.","Rükûya gitmek.":"Bow (ruku).","Secde etmek.":"Prostrate (sujud).","Son oturuşu yapmak.":"Perform the final sitting.","Selam vermek.":"End with the salams.",
+"Bu liste temel bir bilgilendirmedir. Namazın farzları ve uygulama ayrıntıları mezhep ve ilmihal kaynaklarına göre ayrıca öğrenilmelidir.":"This is a basic overview. The obligatory elements and practical details of prayer should be studied further using reliable Islamic references and the relevant school of jurisprudence.",
+"Kelime-i şehadet getirmek.":"To recite the declaration of faith.","Namaz kılmak.":"To perform the prayers.","Ramazan orucunu tutmak.":"To fast during Ramadan.","Zekât vermek.":"To give zakat.","Gücü yetenin hacca gitmesi.":"To perform Hajj if able.",
+"Hedef: 33":"Target: 33","Subhanallah: Allah'ı her türlü eksiklikten tenzih ederim.":"Subhanallah: Glory be to God, who is free from all imperfection.","Elhamdülillah: Hamd Allah'a mahsustur.":"Alhamdulillah: All praise belongs to God.","Allahu ekber: Allah en büyüktür.":"Allahu Akbar: God is the Greatest.","Estağfirullah: Allah'tan bağışlanma dilerim.":"Astaghfirullah: I ask God for forgiveness.",
+"D":"E","B":"W","Konumumu Kullan":"Use My Location","Hicrî takvim hesaplanıyor.":"Calculating Hijri calendar...","Günlük hayatta okunabilecek bazı dualar ve anlamları.":"Some supplications for everyday life and their meanings.",
+"Seçtiğin ilçe için önümüzdeki yedi günün yaklaşık vakitleri.":"Approximate prayer times for the next seven days in your selected district.","Vakitler seçilen konumun yaklaşık astronomik hesabından üretilir.":"Prayer times are generated using an approximate astronomical calculation for the selected location.",
+"Giriş yaptıysan kayıtların hesabına özel olarak Supabase'e kaydedilir.":"When you are signed in, your records are saved to your personal Supabase account.",
+"Cuma namazı için bulunduğun yerdeki resmî vakti kontrol et.":"Check the official local time for Friday prayer.","Temizliğe ve camiye zamanında gitmeye özen göster.":"Observe cleanliness and try to arrive at the mosque on time.","Salavat, dua ve Kur’an okumaya vakit ayır.":"Set aside time for sending blessings, supplication and reading the Quran.","Yakınlarınla ve ihtiyaç sahipleriyle dayanışmayı hatırla.":"Remember to support those close to you and people in need.",
+"Açık veya koyu temayı Ayarlar bölümünden seçebilirsin.":"You can choose a light or dark theme in Settings.","Hicrî tarih bilgisi yükleniyor.":"Loading Hijri date information...","Her gün kısa bir Kur'an okuma zamanı ayır.":"Set aside a little time to read the Quran each day.","Düzenli dua ve zikir alışkanlığı oluştur.":"Build a regular habit of supplication and dhikr.","İhtiyaç sahiplerine yardım et ve güzel davranışları çoğalt.":"Help people in need and practice more acts of kindness.","Önemli dinî günlerin tarihlerini resmî takvimden kontrol et.":"Check the dates of important religious days against the official calendar.","Hicrî ay başlangıçları hilal gözlemi ve resmî takvimlere göre değişebilir.":"The start of Hijri months may vary according to the crescent moon sighting and official calendars.",
+"Kıble yönünü hesaplamak için önce konumunu belirle. Pusula sensörü desteklenmiyorsa derece bilgisi gösterilir.":"Set your location first to calculate the Qibla direction. If a compass sensor is not supported, the direction will be shown in degrees.",
+"Telefonunda yön sensörü varsa pusulayı etkinleştir. Sensör izni veya desteği yoksa dereceyi kullanarak yönünü belirleyebilirsin.":"If your phone has a direction sensor, enable the compass. If the sensor is unavailable or permission is denied, use the displayed angle to find the direction.",
+"Kıble açısı kuzeyden saat yönünde ölçülür. GPS koordinatı bu cihazda işlenir ve kıble hesaplamak için harici bir konum servisine gönderilmez.":"The Qibla bearing is measured clockwise from north. GPS coordinates are processed on this device and are not sent to an external location service for the calculation.",
+"Seçtiğin konum için cihazda hesaplanan yaklaşık imsak ve akşam saatleri burada gösterilir. Ramazan başlangıcı ve dinî günler resmî takvimle kontrol edilmelidir.":"Approximate Fajr and Maghrib times calculated on this device are shown here for your selected location. The start of Ramadan and religious dates should be checked against the official calendar.",
+"Bir güne dokunarak seçili tarihin yaklaşık vakitlerini görebilirsin. Hesaplamada seçili konumun koordinatları ve Türkiye için ayarlanmış astronomik yöntem kullanılır.":"Select a day to view approximate prayer times for that date. The calculation uses your selected location's coordinates and an astronomical method configured for Türkiye.",
+"Kehf Suresi'ni okumak, cuma günüyle ilişkilendirilen güzel ameller arasında anılır. Okuma ve anlamını öğrenme için güvenilir bir mushaf veya meal kullanabilirsin.":"Reading Surah Al-Kahf is commonly associated with Friday. Use a reliable Quran text or translation to read it and study its meaning.",
+"Manevî hazırlık, dua ve iyilikleri artırmak için bir fırsat. Regaib ve Miraç geceleri bu ayla ilişkilendirilir; tarihleri resmî takvimden kontrol et.":"A time for spiritual preparation, supplication and increasing good deeds. Laylat al-Raghaib and Laylat al-Miraj are associated with this month; check their dates against the official calendar.",
+"Ramazan'a hazırlık ayı. İbadet düzenini gözden geçirmek, Kur'an okumaya ve yardımlaşmaya zaman ayırmak için değerlendirilebilir. Berat gecesi bu ayda yer alır.":"A month of preparation for Ramadan. It can be a time to review worship routines, read the Quran and help others. Laylat al-Bara'ah falls in this month.",
+"Oruç, Kur'an, dua, paylaşma ve dayanışma ayı. İmsak ve iftar saatlerini bulunduğun yerin resmî takviminden doğrula.":"A month of fasting, Quran, supplication, sharing and solidarity. Check Fajr and Iftar times against the official calendar for your location.",
+"İl ve ilçe adları ile yaklaşık merkez koordinatları açık veri kaynağından indirilir ve bu tarayıcıda önbelleğe alınır. Namaz vakitleri hiçbir namaz vakti API'sinden alınmaz; bu cihazda özgün astronomik hesaplama koduyla üretilir.":"Province and district names and approximate centre coordinates are downloaded from an open data source and cached in this browser. Prayer times are not fetched from a prayer-time API; they are calculated on this device using the app's own astronomical code.",
+"Supabase bağlantısı otomatik kurulur. Hesabını bir kez açıp giriş yaptıktan sonra bu tarayıcıda oturumun korunur. Secret veya service_role anahtarı kullanılmaz.":"The Supabase connection is established automatically. After you create an account and sign in once, your session is kept in this browser. No secret or service_role key is used.",
+"Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.":"This is not an official application of the Presidency of Religious Affairs (Diyanet) and is not endorsed by that institution. Prayer times are calculated on this device using an approximate astronomical method configured for Türkiye; they are not official Diyanet data and exact agreement is not guaranteed. The Europe/Istanbul (UTC+3) time zone is used.",
+"Namaz takibinin günlük, haftalık ve aylık yüzdelerini incele. Yüzdeler yalnızca kaydedilmiş işaretlere dayanır; ibadetin değerini ölçmez.":"Review your daily, weekly and monthly prayer-tracking percentages. These percentages are based only on saved checkmarks and do not measure the value of worship.",
+"Kısa bilgi kartlarıyla hatırlama çalışması yap. Önce soruyu düşün, ardından cevabı aç. Öğrendiklerini işaretleyerek ilerlemeni kaydet.":"Practise recall with short information cards. Think about the question first, then reveal the answer. Mark what you have learned to save your progress.",
+"Temel bilgilerden oluşan kısa bir tekrar sınavı. Sorular öğretici amaçlıdır; ayrıntılı dinî hükümler için güvenilir kaynaklara başvur.":"A short revision quiz covering basic information. The questions are educational; consult reliable sources for detailed religious rulings.",
+"Güzel ahlak, insanlarla ilişkilerde doğruluğu, adaleti, nezaketi ve merhameti gözetmektir. Günlük hayatta verilen sözü tutmak, başkasının hakkına saygı göstermek, ihtiyaç sahibine destek olmak ve öfke anında ölçülü davranmak bu konunun örnekleridir.":"Good character means practising honesty, fairness, kindness and compassion in relationships. Keeping promises, respecting others' rights, helping people in need and responding calmly when angry are everyday examples.",
+"Bu hafta güzel ahlak konusunda öğrendiğin bir davranışı not et. Bu alan kişisel not olarak cihazında saklanır.":"Write down one good-character practice you learned this week. This note is stored on your device.",
+"Katılım isteğe bağlıdır. Ligde yalnızca seçtiğin takma ad, avatarın ve toplam K.N. sayın görünür. Gün gün hangi namazları işaretlediğin gösterilmez.":"Joining is optional. The league displays only the nickname you choose, your avatar and your total prayer count. It does not show which prayers you marked each day.",
+"Avatarını dilediğin zaman buradan değiştirebilirsin. Gerçek adını veya e-posta adresini lig adı olarak kullanma.":"You can change your avatar here at any time. Do not use your real name or email address as your league name.",
+"5, 6, 7 ve 8. sınıflar için sınıf düzeyine uygun 20 soruluk yazılı provası. Yalnızca sınıfını seç; ad, okul veya başka kişisel bilgi istenmez.":"A 20-question practice exam for grades 5, 6, 7 and 8, adapted to each grade level. Select only your grade; no name, school or other personal information is requested.",
+"Bu hafta güzel ahlak konusunda öğrendiğin bir davranışı not et. Bu alan kişisel not olarak cihazında saklanır.":"Write down one good-character practice you learned this week. This note is stored on your device.",
+"Namaz Vakti GEN · Sürüm 10.3.0 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.0 · Update checker"
+};
+const originalTextNodes=new WeakMap();
+const originalAttributes=new WeakMap();
+function translateVisibleText(text){
+  const trimmed=text.trim();
+  if(!trimmed)return text;
+  const translated=EN_TEXT[trimmed];
+  if(!translated)return text;
+  const start=text.indexOf(trimmed);
+  return text.slice(0,start)+translated+text.slice(start+trimmed.length);
+}
+function translateAppTree(root=document.body){
+  if(!root)return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode())){
+    const parent=node.parentElement;
+    if(!parent||/^(SCRIPT|STYLE|TEXTAREA|CODE|NOSCRIPT)$/.test(parent.tagName))continue;
+    if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
+    const original=originalTextNodes.get(node)||"";
+    const next=appLanguage==="en"?translateVisibleText(original):original;
+    if(node.nodeValue!==next)node.nodeValue=next;
+  }
+  const attrNames=["placeholder","title","aria-label"];
+  root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach(el=>{
+    let saved=originalAttributes.get(el);if(!saved){saved={};originalAttributes.set(el,saved)}
+    for(const name of attrNames){
+      if(!el.hasAttribute(name))continue;
+      if(!(name in saved))saved[name]=el.getAttribute(name);
+      const original=saved[name];const next=appLanguage==="en"?(EN_TEXT[original]||original):original;
+      if(el.getAttribute(name)!==next)el.setAttribute(name,next);
+    }
+  });
+}
+function setAppLanguage(value){
+  appLanguage=value==="en"?"en":"tr";
+  safeSet(APP_LANGUAGE_KEY,appLanguage);
+  document.documentElement.lang=appLanguage==="en"?"en":"tr";
+  document.title=appLanguage==="en"?"Namaz Vakti GEN | Prayer & Learning App":"Namaz Vakti GEN | İbadet ve Öğrenme Uygulaması";
+  const descriptionMeta=document.querySelector('meta[name="description"]');
+  if(descriptionMeta)descriptionMeta.content=appLanguage==="en"?"Prayer times, worship tracking and religious learning app.":"Namaz vakitleri, ibadet takibi, Kur’an öğrenme ve 5-8. sınıflar için Din Kültürü yazılı hazırlık uygulaması.";
+  translateAppTree();
+  const select=$("languageSelect");if(select)select.value=appLanguage;
+  const firstSelect=$("firstRunLanguage");if(firstSelect)firstSelect.value=appLanguage;
+  if($("headerDate"))$("headerDate").textContent=new Intl.DateTimeFormat(appLanguage==="en"?"en-GB":"tr-TR",{timeZone:"Europe/Istanbul",dateStyle:"full"}).format(new Date());
+  document.documentElement.classList.remove("nvo-lang-pending");
+}
+let appTranslationObserver=null;
+function startAppTranslationObserver(){
+  if(appTranslationObserver||!document.body)return;
+  translateAppTree();
+  appTranslationObserver=new MutationObserver(()=>translateAppTree());
+  appTranslationObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+}
+setAppLanguage(appLanguage);
+startAppTranslationObserver();
+
 function cacheRead(key,maxAge=CACHE_TTL){
   try{const raw=safeGet(key);if(!raw)return null;const item=JSON.parse(raw);if(!item||Date.now()-item.savedAt>maxAge)return null;return item.data}catch{return null}
 }
@@ -1333,6 +1702,59 @@ function applyTheme(value){
 }
 const themeSelect=$("themeSelect");themeSelect.value=safeGet("namazTheme")==="dark"?"dark":"light";applyTheme(themeSelect.value);
 themeSelect.addEventListener("change",()=>{applyTheme(themeSelect.value);safeSet("namazTheme",themeSelect.value)});
+
+/* Kişiselleştirilebilir sayfa arka planı: tüm sayfalara uygulanır ve cihazda saklanır. */
+const customBackgroundColor=$("customBackgroundColor");
+const backgroundColorStatus=$("backgroundColorStatus");
+const CUSTOM_BACKGROUND_KEY="namazCustomBackgroundV1";
+function isValidHexColor(value){return /^#[0-9a-f]{6}$/i.test(String(value||""))}
+function applyCustomBackground(value,save=true){
+  if(!isValidHexColor(value))return false;
+  const rgb=value.slice(1).match(/.{2}/g).map(part=>parseInt(part,16));
+  const luminance=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;
+  document.documentElement.style.setProperty("--nvo-custom-background",value);
+  document.documentElement.classList.add("nvo-custom-background-active");
+  document.documentElement.style.setProperty("--nvo-page-text",luminance>0.56?"#18352b":"#f4f2e9");
+  if(customBackgroundColor)customBackgroundColor.value=value;
+  if(save)safeSet(CUSTOM_BACKGROUND_KEY,value);
+  document.querySelectorAll(".background-swatch").forEach(button=>button.classList.toggle("selected",button.dataset.bgColor.toLowerCase()===value.toLowerCase()));
+  if(backgroundColorStatus)backgroundColorStatus.textContent="Arka plan rengi bütün sayfalara uygulandı ve bu cihaza kaydedildi.";
+  return true;
+}
+function resetCustomBackground(){
+  document.documentElement.style.removeProperty("--nvo-custom-background");
+  document.documentElement.style.removeProperty("--nvo-page-text");
+  document.documentElement.classList.remove("nvo-custom-background-active");
+  safeRemove(CUSTOM_BACKGROUND_KEY);
+  if(customBackgroundColor)customBackgroundColor.value=themeSelect.value==="dark"?"#071e1a":"#f7f3e8";
+  document.querySelectorAll(".background-swatch").forEach(button=>button.classList.remove("selected"));
+  if(backgroundColorStatus)backgroundColorStatus.textContent="Varsayılan tema arka planı geri yüklendi.";
+}
+const savedCustomBackground=safeGet(CUSTOM_BACKGROUND_KEY);
+if(savedCustomBackground&&isValidHexColor(savedCustomBackground))applyCustomBackground(savedCustomBackground,false);
+if(customBackgroundColor)customBackgroundColor.addEventListener("input",()=>applyCustomBackground(customBackgroundColor.value));
+document.querySelectorAll(".background-swatch").forEach(button=>button.addEventListener("click",()=>applyCustomBackground(button.dataset.bgColor)));
+const resetBackgroundColor=$("resetBackgroundColor");
+if(resetBackgroundColor)resetBackgroundColor.addEventListener("click",resetCustomBackground);
+
+const languageSelect=$("languageSelect");
+if(languageSelect){languageSelect.value=appLanguage;languageSelect.addEventListener("change",()=>setAppLanguage(languageSelect.value));}
+const firstRunTheme=$("firstRunTheme"),firstRunLanguage=$("firstRunLanguage"),saveFirstRunPreferences=$("saveFirstRunPreferences");
+if(document.documentElement.classList.contains("nvo-needs-onboarding")){
+  if(firstRunTheme)firstRunTheme.value=themeSelect.value;
+  if(firstRunLanguage)firstRunLanguage.value=appLanguage;
+}
+if(saveFirstRunPreferences){
+  saveFirstRunPreferences.addEventListener("click",()=>{
+    const chosenTheme=firstRunTheme?.value==="dark"?"dark":"light";
+    const chosenLanguage=firstRunLanguage?.value==="en"?"en":"tr";
+    themeSelect.value=chosenTheme;applyTheme(chosenTheme);safeSet("namazTheme",chosenTheme);
+    setAppLanguage(chosenLanguage);
+    safeSet("nvoFirstRunSetupV1","1");
+    document.documentElement.classList.remove("nvo-needs-onboarding");
+  });
+}
+
 // Önceki sürümün yalnızca bu projeye ait bildirim servis çalışanını kaldır.
 try{if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(reg=>{if(reg.active?.scriptURL.includes("namaz-bildirim-sw.js")||reg.waiting?.scriptURL.includes("namaz-bildirim-sw.js"))reg.unregister()}));}catch{}
 
@@ -1469,6 +1891,9 @@ $("accountSignIn").addEventListener("click",async()=>{
   if(!email||!password){setSupabaseStatus("E-posta ve şifre alanlarını doldur.",true);return}
   try{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;updateAccountUI(data.user);await syncUserProfile(data.user);await loadNaflRecords();await loadTakvaProfile();setSupabaseStatus("Giriş başarılı.")}catch(error){setSupabaseStatus("Giriş yapılamadı: "+(error.message||"Bilinmeyen hata"),true)}
 });
+
+/* Bu sürümde e-posta/şifre sıfırlama akışı bulunmaz. Hesap oluşturma ve giriş korunur. */
+
 $("accountSignOut").addEventListener("click",async()=>{
   if(!supabaseClient)return;
   try{const {error}=await supabaseClient.auth.signOut();if(error)throw error;updateAccountUI(null);leagueOptedIn=false;setNaflStatus("Kayıtları görmek için giriş yap.");$("naflRecords").textContent="";setLeagueStatus("Oturum kapatıldı. Lige katılmak için giriş yap.");setSupabaseStatus("Oturum kapatıldı.")}catch(error){setSupabaseStatus("Çıkış yapılamadı: "+(error.message||"Bilinmeyen hata"),true)}
@@ -1749,7 +2174,7 @@ function showInstallState(){
     installButton.textContent="✓ Uygulama zaten yüklü";
     installButton.disabled=true;
     installButton.setAttribute("aria-label","Uygulama zaten yüklü");
-    setInstallHelp("Namaz Vakti Okul bu cihazda uygulama olarak açık.");
+    setInstallHelp("Namaz Vakti GEN bu cihazda uygulama olarak açık.");
   }else{
     installButton.disabled=false;
     installButton.textContent="＋ Uygulamayı yükle";
@@ -1798,70 +2223,116 @@ if(installButton){
     setInstallHelp(platformInstallHelp());
   });
 }
+
+
+/* Namazı Öğren: 2 rekât örnek akışında sekiz adımlı, cihazda ilerleme kaydeden rehber. */
+const prayerLessonSteps=[
+ {title:"1. Namaza hazırlan",text:"Namazdan önce vaktin girdiğinden emin ol. Abdestini al; bedeninin, elbisenin ve namaz kılacağın yerin temiz olmasına dikkat et. Namaz için gerekli örtünme şartlarını yerine getir, kıbleye yönel ve hangi namazı kılacağına kalben niyet et.",bullets:["Vakit girmiş olmalı.","Abdest ve temizlik şartlarına dikkat edilmeli.","Kıbleye yönelip kalben niyet edilmeli."],note:"Niyetin esas yeri kalptir. Niyet ederken hangi namazı kılacağını bilmen yeterlidir; bunu sesli söylemek zorunlu değildir."},
+ {title:"2. Başlama tekbiri ve kıyam",text:"Namaza başlarken ellerini kaldırarak “Allâhü ekber” dersin ve ayakta duruşuna geçersin. Ellerini bağlama biçimi, mezhep ve fıkıh uygulamalarına göre farklı ayrıntılar gösterebilir. Ardından Sübhaneke duası okunur.",phrase:"Allâhü ekber — Allah en büyüktür.\nSübhâneke allâhümme ve bi-hamdik, ve tebârekesmük, ve teâlâ ceddük, ve lâ ilâhe ğayrük.",note:"Bu rehber Türkiye'de yaygın Hanefî anlatımı temel alır. El kaldırma, el bağlama ve bazı beden duruşu ayrıntıları mezhebe ve kadın/erkek uygulamasına göre değişebilir; kendi mezhep/ilmihal öğretimini takip et."},
+ {title:"3. Fatiha ve kısa sûre",text:"İlk rekâtta Sübhaneke'den sonra Eûzü ve Besmele çekilir. Fatiha sûresi okunur ve ardından Kur'an'dan bildiğin kısa bir sûre veya yeterli miktarda ayet okunur. İkinci rekâtta da Besmele, Fatiha ve kısa sûre okunur.",phrase:"Eûzü billâhi mine'ş-şeytânirracîm.\nBismillâhirrahmânirrahîm.\nFatiha sûresi ve ardından bildiğin kısa bir sûre (örnek: İhlâs).",note:"Sûreleri doğru telaffuzla öğrenmek için güvenilir bir okuyuşu dinleyerek tekrar et. Emin olmadığın telaffuzları bir öğreticiye sor."},
+ {title:"4. Rükûya eğil",text:"“Allâhü ekber” diyerek rükûya eğil. Rükûda sakin ve dengeli dur; eller dizlere yerleşir. “Sübhâne rabbiye'l-azîm” tesbihini üç defa söyle. Rükûdan doğrulurken “Semi'allâhü limen hamideh”, doğrulunca “Rabbenâ leke'l-hamd” denir.",phrase:"Sübhâne rabbiye'l-azîm. (3 defa)\nSemi'allâhü limen hamideh.\nRabbenâ leke'l-hamd.",note:"Hareketleri acele etmeden, her duruşta sakinleşerek yap."},
+ {title:"5. Birinci rekâtın iki secdesi",text:"“Allâhü ekber” diyerek secdeye git. Secdede “Sübhâne rabbiye'l-a'lâ” tesbihini üç defa söyle. Tekbirle oturur hâle gel, kısa bir duruştan sonra tekrar secdeye git ve aynı tesbihi oku. İkinci secdeden sonra tekbirle ayağa kalk.",phrase:"Sübhâne rabbiye'l-a'lâ. (Her secdede 3 defa)",note:"Bir rekât; kıyam, kıraat, rükû ve iki secdeyi kapsar. İkinci secdeyle ilk rekât tamamlanır."},
+ {title:"6. İkinci rekât",text:"İkinci rekâta kalkınca Besmele çek, Fatiha sûresini ve bildiğin kısa bir sûreyi oku. Sonra ilk rekâttaki gibi rükûya eğil, doğrul ve iki secdeyi tamamla. İkinci secdeden sonra son oturuş için otur.",phrase:"Besmele → Fatiha → kısa sûre → rükû → doğrulma → iki secde.",note:"İki rekâtlı namazda ikinci rekâtın iki secdesinden sonra son oturuş yapılır."},
+ {title:"7. Son oturuş ve dualar",text:"Son oturuşta Tahiyyat duası okunur. Ardından Salli ve Bârik duaları ile bilinen dua bölümleri okunur. Üç ve dört rekâtlı namazlarda ara oturuşların yeri ve okunan dualar farklılaşır; sonraki açıklamalara da bak.",phrase:"Tahiyyat → Salli → Bârik → Rabbenâ âtinâ ve bilinen dualar.",note:"Duaları ezberlemekte zorlanıyorsan parçalara ayırarak çalış. Yanlış okumaktan korkup öğrenmeyi bırakma; doğru okuyuş için destek al."},
+ {title:"8. Selam ver ve namazı tamamla",text:"Başını önce sağa çevirerek “Es-selâmü aleyküm ve rahmetullâh”, sonra sola çevirerek aynı selamı ver. Böylece iki rekâtlı namaz tamamlanır.",phrase:"Es-selâmü aleyküm ve rahmetullâh. (Sağa ve sola)",note:"Tebrikler! İki rekâtlık örnek akışın temel sırasını öğrendin. İstersen baştan tekrar ederek adımları pekiştirebilirsin."}
+];
+let prayerLessonIndex=Math.max(0,Math.min(prayerLessonSteps.length-1,Number(safeGet("nvoPrayerLessonStepV1")||0)));
+function renderPrayerLessonStep(){
+ const item=prayerLessonSteps[prayerLessonIndex];
+ const content=$("prayerLessonStepContent");if(!content)return;
+ $("prayerStepCounter").textContent=`Adım ${prayerLessonIndex+1} / ${prayerLessonSteps.length}`;
+ $("prayerStepProgressFill").style.width=((prayerLessonIndex+1)/prayerLessonSteps.length*100)+"%";
+ content.innerHTML=`<h4>${item.title}</h4><p>${item.text}</p><ul>${item.bullets?item.bullets.map(x=>`<li>${x}</li>`).join(""):""}</ul><div class="prayer-step-callout"><b>${item.phrase?"Okunuş / hatırlatma":"Hatırlatma"}</b><br>${(item.phrase||item.note).replace(/\n/g,"<br>")}</div>${item.note?`<p class="status">${item.note}</p>`:""}`;
+ $("prayerStepPrev").disabled=prayerLessonIndex===0;
+ $("prayerStepNext").disabled=prayerLessonIndex===prayerLessonSteps.length-1;
+ $("prayerStepNext").textContent=prayerLessonIndex===prayerLessonSteps.length-1?"Son adım tamamlandı":"Sonraki adım →";
+ safeSet("nvoPrayerLessonStepV1",String(prayerLessonIndex));
+}
+if($("prayerStepPrev"))$("prayerStepPrev").addEventListener("click",()=>{if(prayerLessonIndex>0){prayerLessonIndex--;renderPrayerLessonStep()}});
+if($("prayerStepNext"))$("prayerStepNext").addEventListener("click",()=>{if(prayerLessonIndex<prayerLessonSteps.length-1){prayerLessonIndex++;renderPrayerLessonStep()}});
+if($("prayerLessonRestart"))$("prayerLessonRestart").addEventListener("click",()=>{prayerLessonIndex=0;renderPrayerLessonStep();$("prayerLessonProgressStatus").textContent="Rehber baştan başladı. İlk adımı yeniden inceleyebilirsin."});
+renderPrayerLessonStep();
+
+/* Güzel Ahlak Yolculuğu: günlük küçük hedef cihazda saklanır. */
+const moralDailyAction=$("moralDailyAction");
+const moralActionStatus=$("moralActionStatus");
+const savedMoralAction=safeGet("nvoMoralDailyActionV1");
+if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option=>option.value===savedMoralAction))moralDailyAction.value=savedMoralAction;
+if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
+if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
+
 let appServiceWorkerRegistration=null;
-const updateAppButton=$("updateAppButton");
-let isReloadingForUpdate=false;
-let updateWasRequested=false;
-function showUpdateAvailable(){
-  if(!updateAppButton)return;
-  updateAppButton.hidden=false;
-  updateAppButton.disabled=false;
-  updateAppButton.textContent="⬆ Güncelleme var · Güncelle";
-  setInstallHelp("Yeni sürüm indirildi. Güncelle düğmesine dokunarak etkinleştirebilirsin.");
+let forcedUpdateReloading=false;
+let forcedUpdateActivationRequested=false;
+const forcedUpdateOverlay=$("forcedUpdateOverlay");
+const forcedUpdateStatus=$("forcedUpdateStatus");
+const retryForcedUpdate=$("retryForcedUpdate");
+function showForcedUpdate(message){
+ if(!forcedUpdateOverlay)return;
+ forcedUpdateOverlay.hidden=false;
+ document.documentElement.classList.add("nvo-update-required");
+ if(message&&forcedUpdateStatus)forcedUpdateStatus.textContent=message;
 }
-function hideUpdateButton(){if(updateAppButton){updateAppButton.hidden=true;updateAppButton.disabled=false}}
+function requestWaitingWorkerActivation(worker){
+ if(!worker)return false;
+ showForcedUpdate("Yeni sürüm indirildi. Güncelleme otomatik olarak yükleniyor…");
+ forcedUpdateActivationRequested=true;
+ try{worker.postMessage({type:"SKIP_WAITING"});return true}catch(error){
+  if(forcedUpdateStatus)forcedUpdateStatus.textContent="Güncelleme başlatılamadı. Tekrar dene.";
+  return false;
+ }
+}
 function watchServiceWorkerRegistration(reg){
+ appServiceWorkerRegistration=reg;
+ if(reg.waiting&&navigator.serviceWorker.controller)requestWaitingWorkerActivation(reg.waiting);
+ reg.addEventListener("updatefound",()=>{
+  const installing=reg.installing;
+  if(!installing)return;
+  if(navigator.serviceWorker.controller)showForcedUpdate("Yeni sürüm indiriliyor. Uygulama güncelleme tamamlanınca otomatik yenilenecek…");
+  installing.addEventListener("statechange",()=>{
+   if(installing.state==="installed"&&navigator.serviceWorker.controller){
+    showForcedUpdate("Yeni sürüm hazırlandı. Uygulama şimdi otomatik olarak yenilenecek…");
+    if(reg.waiting)requestWaitingWorkerActivation(reg.waiting);
+   }
+   if(installing.state==="redundant"&&forcedUpdateOverlay&&!forcedUpdateOverlay.hidden&&forcedUpdateStatus){
+    forcedUpdateStatus.textContent="Güncelleme tamamlanamadı. İnternet bağlantını kontrol edip tekrar dene.";
+   }
+  });
+ });
+ reg.update().catch(()=>{});
+ window.setInterval(()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})},30*60*1000);
+}
+async function retryMandatoryUpdate(){
+ showForcedUpdate("Yeni sürüm yeniden kontrol ediliyor…");
+ try{
+  const reg=appServiceWorkerRegistration||await navigator.serviceWorker.getRegistration("./");
+  if(!reg){if(forcedUpdateStatus)forcedUpdateStatus.textContent="Güncelleme kaydı bulunamadı. Sayfayı yenileyip internet bağlantını kontrol et.";return;}
   appServiceWorkerRegistration=reg;
-  if(reg.waiting && navigator.serviceWorker.controller)showUpdateAvailable();
-  reg.addEventListener("updatefound",()=>{
-    const installing=reg.installing;
-    if(!installing)return;
-    installing.addEventListener("statechange",()=>{
-      if(installing.state==="installed" && navigator.serviceWorker.controller)showUpdateAvailable();
-    });
-  });
-  // Kontrol her uygulama açılışında, görünür olduğunda ve yaklaşık saatte bir yenilenir.
-  reg.update().catch(()=>{});
-  window.setInterval(()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})},60*60*1000);
+  if(reg.waiting){requestWaitingWorkerActivation(reg.waiting);return;}
+  await reg.update();
+  if(reg.waiting){requestWaitingWorkerActivation(reg.waiting);return;}
+  if(forcedUpdateStatus)forcedUpdateStatus.textContent="Güncelleme denetimi yapıldı. Yeni sürüm hazırlanıyorsa otomatik olarak yüklenecek.";
+ }catch(error){
+  if(forcedUpdateStatus)forcedUpdateStatus.textContent="Güncelleme sunucusuna ulaşılamadı. İnternet bağlantını kontrol edip yeniden dene.";
+ }
 }
-if(updateAppButton){
-  updateAppButton.addEventListener("click",async()=>{
-    const reg=appServiceWorkerRegistration||await navigator.serviceWorker.getRegistration("./");
-    if(!reg){updateAppButton.textContent="Güncelleme kontrol edilemedi";return}
-    let waitingWorker=reg.waiting;
-    if(!waitingWorker){
-      try{await reg.update()}catch(error){console.warn("Güncelleme kontrolü başarısız:",error)}
-      waitingWorker=reg.waiting;
-    }
-    if(waitingWorker){
-      updateWasRequested=true;
-      updateAppButton.disabled=true;
-      updateAppButton.textContent="Güncelleniyor…";
-      waitingWorker.postMessage({type:"SKIP_WAITING"});
-    }else{
-      updateAppButton.textContent="Yeni sürüm henüz hazır değil";
-      window.setTimeout(hideUpdateButton,3000);
-    }
-  });
-}
-if("serviceWorker" in navigator && location.protocol==="https:"){
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    // İlk kurulumda sayfayı yeniden yükleme; yalnızca kullanıcı güncelleme istediğinde yenile.
-    if(!updateWasRequested||isReloadingForUpdate)return;
-    isReloadingForUpdate=true;
-    window.location.reload();
-  });
-  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>{
-    watchServiceWorkerRegistration(reg);
-    showInstallState();
-    if(isPrayerReminderEnabled())startPrayerReminderChecks();
-    document.addEventListener("visibilitychange",()=>{
-      if(document.visibilityState==="visible")reg.update().catch(()=>{});
-    });
-  }).catch(error=>{
-    console.error("PWA servis çalışanı kaydedilemedi:",error);
-    setInstallHelp("Uygulama güncelleme ve yükleme denetimi yapılamadı. İnternet bağlantısını kontrol edip tekrar dene.");
-  }));
+if(retryForcedUpdate)retryForcedUpdate.addEventListener("click",retryMandatoryUpdate);
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(!forcedUpdateOverlay||forcedUpdateOverlay.hidden||forcedUpdateReloading)return;
+  forcedUpdateReloading=true;
+  if(forcedUpdateStatus)forcedUpdateStatus.textContent="Yeni sürüm etkinleştirildi. Uygulama açılıyor…";
+  window.location.reload();
+ });
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"}).then(reg=>{
+  watchServiceWorkerRegistration(reg);
+  showInstallState();
+  if(isPrayerReminderEnabled())startPrayerReminderChecks();
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")reg.update().catch(()=>{})});
+ }).catch(error=>{
+  console.error("PWA servis çalışanı kaydedilemedi:",error);
+  setInstallHelp("Uygulama güncelleme ve yükleme denetimi yapılamadı. İnternet bağlantısını kontrol edip tekrar deneyebilirsin.");
+ }));
 }
 
 /* Namaz hatırlatmaları: izin kullanıcının düğme tıklamasıyla alınır.
@@ -1972,7 +2443,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 renderMemoryCard();renderQuiz();updateQuizProgress();updateDevelopmentDashboard();
 
 /* Başlangıç */
-$("headerDate").textContent=new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",dateStyle:"full"}).format(new Date());
+$("headerDate").textContent=new Intl.DateTimeFormat(appLanguage==="en"?"en-GB":"tr-TR",{timeZone:"Europe/Istanbul",dateStyle:"full"}).format(new Date());
 calendarYear=Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric"}).format(new Date()));calendarMonth=Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",month:"numeric"}).format(new Date()))-1;
 safeRemove("namazPrayerCacheV2");
 safeRemove("namazGeoDirectoryV1");

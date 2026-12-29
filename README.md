@@ -1,25 +1,16 @@
-# Namaz Vakti GEN — Sürüm 11.1
+# Namaz Vakti GEN v10.3.0
 
-## GitHub Pages'e yükleme
-ZIP'i ayıkladıktan sonra içindeki şu dosyaları deponun ana dizinine yükleyin:
+## Dosyalar
+GitHub Pages için bu klasörün içindeki tüm dosyaları deponun kök dizinine yükle. `index.html`, `sw.js`, `manifest.webmanifest`, `icon.svg`, `icon-192.png`, `icon-512.png` ve `rehber-3d.png` birlikte bulunmalıdır.
 
-- `index.html`
-- `sw.js`
-- `manifest.webmanifest`
-- `icon.svg`
-- `icon-192.png`
-- `icon-512.png`
+## Yayınlama
+1. Mevcut depo dosyalarını önce yedekle.
+2. Bu paketteki dosyaları GitHub deposunun kök dizinine yükle ve eskilerinin üzerine yaz.
+3. GitHub Pages dağıtımının tamamlanmasını bekle.
+4. Siteyi çevrimiçi aç. İlk yeni sürüm kontrolünde servis çalışanı güncellemeyi indirip uygulamayı otomatik yeniler.
 
-`README.md` ve `KAYNAKLAR-VE-LISANSLAR.md` bilgilendirme dosyalarıdır; istenirse depoda tutulabilir.
-Mevcut veritabanına veya Supabase tablolarına dokunulmaz. Dosyaları yüklerken depo içindeki ilgisiz dosyaları silmeyin.
+## Zorunlu güncelleme davranışı
+Yeni `sw.js` önce uygulama dosyalarının tamamını önbelleğe alır. Yeni servis çalışanı kurulduğunda etkinleşir; açık uygulama tam ekran güncelleme ekranı gösterir ve yeni sürüm kontrolörü devreye girince kendini yeniler. Bu akış çevrim içi kontrol gerektirir.
 
-## Uygulama içi güncelleme
-Yeni bir sürümde hem `index.html` hem de `sw.js` güncellenmelidir. Yeni servis çalışanı yeni uygulama dosyalarını indirir ve hazır olduğunda uygulamada **Güncelleme var · Güncelle** düğmesini gösterir. Kullanıcı düğmeye bastığında yeni servis çalışanı etkinleşir ve açık uygulama sayfası bir kez yenilenir. Uygulama kaldırılmaz veya yeniden kurulmaz; PWA kurulumu cihazda kalır.
-
-İlk kurulumda bekleyen eski servis çalışanı bulunmadığı için güncelleme düğmesi görünmez. Sonraki sürümlerde kullanıcı denetimli güncelleme görünür.
-
-## Namaz bildirimleri
-Bildirim izni kullanıcı tarafından düğmeye basılarak açılır. Öğle, İkindi, Akşam ve Yatsı vaktinden 10 dakika önce bildirim kontrol edilir; İmsak ve Güneş bu listede değildir. Mevcut zamanlayıcı site/PWA çalışırken kontrol yapar. Tarayıcı sekmesi veya uygulama tamamen kapalıyken bildirim garanti edilmez. Tam kapalıyken güvenilir bildirim için VAPID anahtarlı Web Push aboneliği ve sunucu taraflı zamanlanmış gönderim altyapısı ayrıca kurulmalıdır.
-
-## Lisans ve kaynaklar
-Üçüncü taraf kaynakların lisansları `KAYNAKLAR-VE-LISANSLAR.md` dosyasındadır. Supabase kullanıcı oturumu ve verileri bu dosya güncellemesi nedeniyle silinmez veya değiştirilmez.
+## Güvenlik
+Supabase `service_role` veya başka gizli yönetici anahtarlarını bu statik siteye ekleme. Sadece tarayıcıda kullanılmak üzere tasarlanan public/anon key ve uygun RLS politikaları kullanılmalıdır.

@@ -1,0 +1,12 @@
+NAMAZ VAKTİ GEN · v10.3.0
+
+YENİLİKLER
+- Namazı Öğreniyorum: iki rekât örnek akışında 8 adımlı rehber; üç ve dört rekâtlı farz namazların açıklamaları; abdest ve temel okunuş hatırlatmaları.
+- Güzel Ahlak Yolculuğu: yalan, gıybet, iftira, alay, kibir, öfke, haset ve israf konuları.
+- Arka plan rengini özelleştirme: hazır palet, özel renk seçici ve varsayılana dönme. Tercih cihazda saklanır ve bütün sayfalara uygulanır.
+- Yeni sürüm hazır olduğunda otomatik tam ekran güncelleme ve otomatik yeniden yükleme. Güncellemeyi kapatma/atlama seçeneği yoktur.
+- Mevcut logo ve uygulama özellikleri korunmuştur.
+- E-posta/şifre sıfırlama arayüzü ve kod akışı kaldırılmıştır; hesap oluşturma ve normal giriş korunmuştur.
+
+NOT
+Zorunlu güncelleme denetimi internet bağlantısı ve GitHub Pages üzerinde yeni sw.js dosyasının yayımlanmasını gerektirir. Cihaz çevrimdışıyken yeni sürümü uzaktan öğrenemez; internet geldiğinde yeniden denetler.

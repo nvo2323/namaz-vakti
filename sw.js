@@ -1,10 +1,13 @@
-const CACHE_NAME = "namaz-vakti-okul-v10-1-1-shell";
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const CACHE_NAME = "namaz-vakti-gen-v10-3-0-shell";
+const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png", "./rehber-3d.png"];
 
 self.addEventListener("install", event => {
-  // Download the complete app shell first. Do not replace the running app until
-  // the user presses the in-app Update button.
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
+  // Install only after the complete app shell is cached, then activate the new version.
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("message", event => {
@@ -15,7 +18,7 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys
-        .filter(key => key.startsWith("namaz-vakti-okul-") && key !== CACHE_NAME)
+        .filter(key => (key.startsWith("namaz-vakti-okul-") || key.startsWith("namaz-vakti-gen-")) && key !== CACHE_NAME)
         .map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
