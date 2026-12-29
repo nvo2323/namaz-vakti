@@ -1,13 +1,10 @@
+
 {
-  "version": "10.3.3",
+  "version": "10.3.4",
   "name": "Namaz Vakti GEN",
   "released": "2026-12-29",
   "mandatory": true,
   "notes": [
-    "Eski sürümler yeni index.html dosyasını ağdan alsa bile kurulu sürüm/önbellek bilgisiyle karşılaştırılır.",
-    "Güncelleme varsa ana sayfa açılmadan tam ekran güncelleme ekranı gösterilir.",
-    "İndirme ve etkinleştirme yalnızca kullanıcı Güncellemeyi yükle düğmesine bastığında başlar.",
-    "Güncel sürümü kurmuş kullanıcılar aynı güncelleme ekranını tekrar görmez.",
-    "10.3.2 özellikleri, görselleri, temaları, 3B namaz rehberi ve mevcut içerik korunmuştur."
+    "Sürüm numarası güncellendi. Güncelleme sistemi test ediliyor."
   ]
 }
