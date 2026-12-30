@@ -1,15 +1,13 @@
 {
-  "version": "10.3.5",
+  "version": "10.3.6",
   "name": "Namaz Vakti GEN",
   "released": "2026-12-30",
-  "mandatory": true,
+  "mandatory": false,
   "notes": [
-    "Ana sayfadaki mavi hero kapsülündeki bütün yazılar beyaz yapıldı; kapsül çerçevesi ve arka plan kontrastı iyileştirildi. Koyu kırmızı yanlış cevap durumunda yazılar da beyazdır.",
-    "Mavi ve yüksek kontrastlı arayüz; yeşil zemin üzerindeki metinlerde beyaz yazı.",
-    "Ana ekranda Ana Sayfa, Namazı Öğren, Hicri Takvim, Kıble Bul ve Takva Ligi için beş hızlı erişim kartı.",
-    "Modern Hicri takvim, Miladi tarih gösterimi ve ±1 gün düzeltmesi.",
-    "60 dil seçeneği, yerel tarih biçimleri ve sağdan sola yazım desteği. Tam arayüz çevirileri bu aşamada Türkçe ve İngilizce; diğer dillerde eksik metinler Türkçe yedek metinle gösterilir.",
-    "Çeviri izleyicisi artık yalnızca değişen metin düğümlerini işler; ağır blur/animasyonlar ve gereksiz arka plan kontrolleri azaltıldı.",
-    "Servis çalışanı önbelleği sınırlandırıldı ve bildirim tıklama hedefleri aynı kaynakla sınırlandırıldı."
+    "Güncelleme artık kullanıcı onayı olmadan etkinleşmez.",
+    "Yeni sürüm ayrı bir yayın yolunda önbelleğe alınır; eski sürüm kullanıcı Güncelle düğmesine basana kadar çalışmaya devam eder.",
+    "İndirme tamamlanınca yeni sürüm beklemede kalır. Yalnızca Güncelle düğmesi servis çalışanını etkinleştirir.",
+    "Yeni sürüme geçiş sırasında önceki sürümün önbelleği, onay verilmeden silinmez.",
+    "Yeni ziyaretçiler ilk kurulumda güncel sürümü alır; bu, eski sürümden güncelleme sayılmaz."
   ]
 }
