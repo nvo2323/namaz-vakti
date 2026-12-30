@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#092e27">
+<meta name="theme-color" content="#edf3fb">
 <meta name="application-name" content="Namaz Vakti GEN">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,9 +16,9 @@
 <meta name="description" content="Namaz vakitleri, ibadet takibi, Kur’an öğrenme ve 5-8. sınıflar için Din Kültürü yazılı hazırlık uygulaması.">
 <style>
 :root{
-  --bg:#071e1a;--panel:#10352d;--panel2:#164338;
-  --green:#1b6a50;--gold:#e6c77b;--text:#f4f2e9;
-  --muted:#b5c9bd;--line:#2b5749;--danger:#ffaaa0;
+  --bg:#0b1930;--panel:#132849;--panel2:#1b365d;
+  --green:#2d6eb0;--gold:#a9c9ef;--text:#f6f9ff;
+  --muted:#c2d1e5;--line:#3a587c;--danger:#ffb2b2;
 }
 *{box-sizing:border-box}
 body{
@@ -175,16 +175,16 @@ header{position:sticky;top:0;z-index:40;overflow:visible;gap:14px}
 
 
 /* 5.0: Tema ve Ramazan süslemeleri */
-html[data-theme="light"]{color-scheme:light;--bg:#f7f3e8;--panel:#fffdf6;--panel2:#e6f1e7;--green:#23674e;--gold:#79551b;--text:#18352b;--muted:#456052;--line:#c2d5c5;--danger:#962d24}
-html[data-theme="light"] body{background:linear-gradient(145deg,#f7f3e8,#e6f1e7);color:var(--text)}
-html[data-theme="light"] header{background:#fffdf4f2}
-html[data-theme="light"] .hero,html[data-theme="light"] .panel,html[data-theme="light"] .card{background:linear-gradient(135deg,#fffdf6,#e6f1e7);border-color:var(--line)}
-html[data-theme="light"] .menu-options,html[data-theme="light"] .menu-option,html[data-theme="light"] .menu-toggle,html[data-theme="light"] .tab,html[data-theme="light"] .btn.secondary,html[data-theme="light"] .prayer,html[data-theme="light"] .countdown,html[data-theme="light"] .calendar-day,html[data-theme="light"] select,html[data-theme="light"] input:not([type=checkbox]),html[data-theme="light"] textarea{background:#f7f8ed;color:var(--text);border-color:var(--line)}
-html[data-theme="light"] .menu-option.active,html[data-theme="light"] .tab.active,html[data-theme="light"] .calendar-day.selected,html[data-theme="light"] .btn:not(.secondary):not(.gold):not(.danger){background:#23674e;color:white}
-html[data-theme="light"] .prayer.next{background:#d9ead9;border-color:#94712c}
-html[data-theme="light"] .arabic,html[data-theme="light"] .meaning{color:#294c38}
-html[data-theme="light"] .hero:after{color:#94712c20}
-html[data-theme="light"] .btn.gold{color:#17271d;background:#e5c878}
+html[data-theme="light"]{color-scheme:light;--bg:#edf3fb;--panel:#ffffff;--panel2:#e7eff9;--green:#245d9c;--gold:#245d9c;--text:#172b46;--muted:#425b78;--line:#c7d6e8;--danger:#a02f36}
+html[data-theme="light"] body{background:linear-gradient(145deg,#f3f7fd,#e7eff9);color:var(--text)}
+html[data-theme="light"] header{background:#ffffffef}
+html[data-theme="light"] .hero,html[data-theme="light"] .panel,html[data-theme="light"] .card{background:linear-gradient(135deg,#ffffff,#edf3fb);border-color:var(--line)}
+html[data-theme="light"] .menu-options,html[data-theme="light"] .menu-option,html[data-theme="light"] .menu-toggle,html[data-theme="light"] .tab,html[data-theme="light"] .btn.secondary,html[data-theme="light"] .prayer,html[data-theme="light"] .countdown,html[data-theme="light"] .calendar-day,html[data-theme="light"] select,html[data-theme="light"] input:not([type=checkbox]),html[data-theme="light"] textarea{background:#f5f8fd;color:var(--text);border-color:var(--line)}
+html[data-theme="light"] .menu-option.active,html[data-theme="light"] .tab.active,html[data-theme="light"] .calendar-day.selected,html[data-theme="light"] .btn:not(.secondary):not(.gold):not(.danger){background:#245d9c;color:white}
+html[data-theme="light"] .prayer.next{background:#dceafa;border-color:#4779b4;color:#17385e}
+html[data-theme="light"] .arabic,html[data-theme="light"] .meaning{color:#243f60}
+html[data-theme="light"] .hero:after{color:#245d9c18}
+html[data-theme="light"] .btn.gold{color:#ffffff;background:#245d9c;border-color:#245d9c}
 html[data-theme="light"] .btn.danger{color:white}
 .ramadan-art{display:block;width:min(100%,480px);height:auto;max-height:170px;margin:8px auto 0;pointer-events:none;position:relative}
 .hero .ramadan-art{margin-right:0}
@@ -240,9 +240,9 @@ html[data-theme="light"] .btn.danger{color:white}
 .achievement .medal{font-size:25px;display:block;margin-bottom:6px}
 .quiz-choice{display:block;width:100%;text-align:left;margin:8px 0;white-space:normal}
 .weekly-topic{border-left:4px solid var(--gold);padding:14px 16px;background:var(--panel2);border-radius:0 14px 14px 0}
-html[data-theme="light"] .feature-tile,html[data-theme="light"] .weekly-topic{background:#edf4e9}
-html[data-theme="light"] .memory-card{background:linear-gradient(145deg,#e5f1e7,#fffdf6)}
-html[data-theme="light"] .memory-answer{color:#18352b}
+html[data-theme="light"] .feature-tile,html[data-theme="light"] .weekly-topic{background:#eaf1fa}
+html[data-theme="light"] .memory-card{background:linear-gradient(145deg,#244d7e,#142a49)}
+html[data-theme="light"] .memory-answer{color:#ffffff}
 @media(max-width:560px){.feature-grid{grid-template-columns:1fr 1fr}.memory-card{padding:16px}}
 
 
@@ -281,7 +281,7 @@ body{background-attachment:fixed}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-/* Namaz Vakti GEN 10.3.4: ilk açılış kişiselleştirme ve dil seçimi */
+/* Namaz Vakti GEN 10.3.5: ilk açılış kişiselleştirme ve dil seçimi */
 html.nvo-needs-onboarding,html.nvo-needs-onboarding body{overflow:hidden}
 html.nvo-needs-onboarding body>header,html.nvo-needs-onboarding body>main,html.nvo-needs-onboarding body>footer{visibility:hidden!important}
 .first-run-overlay{display:none;position:fixed;inset:0;z-index:10000;place-items:center;padding:20px;background:rgba(5,20,16,.94);overflow-y:auto}
@@ -302,7 +302,7 @@ html.nvo-lang-pending body>header,html.nvo-lang-pending body>main,html.nvo-lang-
 @media(max-width:520px){.first-run-overlay{padding:12px}.first-run-card{border-radius:19px}}
 
 
-/* Namaz Vakti GEN 10.3.4 - yeni öğrenme alanları ve kişiselleştirme */
+/* Namaz Vakti GEN 10.3.5 - yeni öğrenme alanları ve kişiselleştirme */
 .logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
 .background-customizer{margin:16px 0 4px;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel2)}
 .background-customizer h4{margin:0 0 7px;color:var(--text)}
@@ -397,6 +397,91 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
 @media(max-width:560px){.moral-topic-grid{grid-template-columns:1fr}.prayer-step-actions button{flex:1 1 auto}.prayer-guide-card{grid-template-columns:112px 1fr;padding:13px}.prayer-guide-visual{height:190px}.prayer-guide-text h3{font-size:17px}.prayer-home-feature img{width:105px;height:145px}.prayer-home-feature{align-items:flex-end}.prayer-step-content{padding:15px;min-height:250px}}
 @media(prefers-reduced-motion:reduce){.prayer-guide-visual img,.forced-update-progress span{animation:none}}
 
+
+/* 10.3.5 — mavi tema, yüksek kontrast ve hafif arayüz */
+:root{--bg:#0b1930;--panel:#132849;--panel2:#1b365d;--green:#2d6eb0;--gold:#a9c9ef;--text:#f6f9ff;--muted:#c2d1e5;--line:#3a587c;--danger:#ffb2b2}
+html[data-theme="light"]{--bg:#edf3fb;--panel:#fff;--panel2:#e7eff9;--green:#245d9c;--gold:#245d9c;--text:#172b46;--muted:#425b78;--line:#c7d6e8}
+html[data-theme="dark"] body{background:linear-gradient(145deg,#08162c,#102747 65%,#0b1930)!important}
+html[data-theme="light"] body{background:linear-gradient(145deg,#f3f7fd,#e7eff9)!important}
+html[data-theme="light"] header{background:#ffffffef!important;border-color:#c7d6e8}
+html[data-theme="light"] .hero{background:linear-gradient(125deg,#1d4f83,#245d9c 70%,#3476b5)!important;color:#fff;border-color:#6d96c1}
+html[data-theme="light"] .hero h2,html[data-theme="light"] .hero p,html[data-theme="light"] .hero .eyebrow{color:#fff!important}
+html[data-theme="light"] .panel,html[data-theme="light"] .card{background:#fff!important;color:#172b46;border-color:#c7d6e8}
+html[data-theme="light"] .panel p,html[data-theme="light"] .panel label,html[data-theme="light"] .status,html[data-theme="light"] .credit-line{color:#425b78}
+html[data-theme="light"] .menu-option.active,html[data-theme="light"] .tab.active,html[data-theme="light"] .calendar-day.selected,html[data-theme="light"] .exam-class.selected,html[data-theme="light"] .btn:not(.secondary):not(.danger),html[data-theme="light"] .exam-option.correct{background:#245d9c!important;color:#fff!important;border-color:#245d9c}
+html[data-theme="light"] .btn.gold,html[data-theme="light"] .install-button{background:#245d9c!important;color:#fff!important;border-color:#245d9c}
+html[data-theme="light"] .prayer.next{background:#dceafa!important;color:#17385e!important;border-color:#4779b4}
+html[data-theme="light"] .calendar-day,html[data-theme="light"] .prayer,html[data-theme="light"] .countdown,html[data-theme="light"] .article,html[data-theme="light"] select,html[data-theme="light"] input:not([type=checkbox]),html[data-theme="light"] textarea{background:#f5f8fd;color:#172b46;border-color:#c7d6e8}
+html[data-theme="light"] .arabic,html[data-theme="light"] .meaning{color:#243f60}
+html[data-theme="light"] .quran-letter-card,html[data-theme="light"] .prayer-guide-card,html[data-theme="light"] .memory-card{color:#fff!important}
+html[data-theme="light"] .quran-letter-card *,html[data-theme="light"] .prayer-guide-card *,html[data-theme="light"] .memory-card *{color:#fff!important}
+html[data-theme="dark"] .menu-option.active,html[data-theme="dark"] .tab.active,html[data-theme="dark"] .calendar-day.selected,html[data-theme="dark"] .exam-class.selected,html[data-theme="dark"] .btn:not(.secondary):not(.danger),html[data-theme="dark"] .exam-option.correct{background:#2d6eb0!important;color:#fff!important}
+html[data-theme="dark"] .panel,html[data-theme="dark"] .card{background:#132849!important;color:#f6f9ff}
+html[data-theme="dark"] .home-shortcut{color:#fff!important}
+.home-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.home-shortcut{min-width:0;min-height:126px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:16px;border:1px solid #b8cde5;border-radius:18px;background:linear-gradient(145deg,#285f98,#173b67);color:#fff!important;text-align:left;box-shadow:0 5px 14px #18395a16;cursor:pointer}
+.home-shortcut .shortcut-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#ffffff24;color:#fff;font-size:25px;font-weight:800}
+.home-shortcut .shortcut-label{font-size:14px;font-weight:800;color:#fff!important;line-height:1.25}
+.home-shortcut .shortcut-caption{font-size:11px;line-height:1.35;color:#e6f0fc!important}
+.home-shortcut.active{outline:3px solid #7ea9d8;outline-offset:1px;background:linear-gradient(145deg,#397ebc,#214b7e)}
+.home-shortcut:focus-visible{outline:3px solid #e2efff;outline-offset:3px}
+.hijri-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px;margin:14px 0;border:1px solid #b8cde5;border-radius:18px;background:linear-gradient(125deg,#173d69,#245d9c);color:#fff}
+.hijri-summary>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hijri-kicker{font-size:10px;font-weight:800;letter-spacing:1.3px;color:#dbeaff}
+.hijri-summary strong{font-size:clamp(17px,2.5vw,24px);color:#fff;line-height:1.3}
+.hijri-gregorian{font-size:13px;color:#e5effc}
+.hijri-adjust{display:flex;flex-direction:column;gap:6px;min-width:145px;color:#fff!important;font-size:12px}
+.hijri-adjust select{background:#fff!important;color:#173657!important;border-color:#d8e6f7!important;padding:9px}
+.hijri-day-detail{margin:0 0 10px;color:var(--green);font-weight:700}
+.calendar-grid{gap:7px}
+.calendar-day{min-height:66px;border-radius:12px;font-weight:800}
+.calendar-day small{font-weight:500}
+.calendar-weekday{color:var(--green);font-weight:800}
+.forced-update-progress span{animation:none;width:100%;background:#2d6eb0}
+
+html[data-theme="dark"] header{background:#0b1930ed!important;border-color:#355477}
+html[data-theme="dark"] .hero{background:linear-gradient(125deg,#1a3e68,#102747 70%,#1b4778)!important;border-color:#527da9}
+html[data-theme="dark"] .quran-letter-card,html[data-theme="dark"] .prayer-guide-card,html[data-theme="dark"] .memory-card{background:linear-gradient(145deg,#183d68,#102747)!important;color:#fff!important}
+html[data-theme="light"] .quran-letter-card,html[data-theme="light"] .prayer-guide-card,html[data-theme="light"] .memory-card{background:linear-gradient(145deg,#244f82,#17365e)!important;color:#fff!important}
+html[data-theme="light"] .tracker-item{background:#214b78!important;color:#fff!important;border-color:#4776a7}
+html[data-theme="dark"] .tracker-item{background:#1b365d!important;color:#fff!important}
+html[data-theme="light"] .tracker-item label,html[data-theme="light"] .tracker-item span,html[data-theme="light"] .tracker-item strong{color:#fff!important}
+html[data-theme="light"] .league-table,html[data-theme="dark"] .league-table{background:#1d4f83!important;color:#fff!important}
+html[data-theme="light"] .league-table th,html[data-theme="dark"] .league-table th{background:#153b66!important;color:#fff!important}
+html[data-theme="light"] .progress-track,html[data-theme="dark"] .progress-track{background:#183b62!important}
+html[data-theme="light"] .progress-fill,html[data-theme="dark"] .progress-fill{background:linear-gradient(90deg,#4d91d0,#a9c9ef)!important}
+html[data-theme="light"] .menu-option,html[data-theme="light"] .btn.secondary,html[data-theme="light"] .tab{color:#24415f}
+html[data-theme="light"] .menu-option.active,html[data-theme="light"] .tab.active{color:#fff!important}
+
+/* Reduce repaints, blur, shadows and motion on slower devices. */
+header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body{background-attachment:scroll!important}
+.panel,.hero,.feature-tile,.article,.menu-options{box-shadow:0 4px 14px #00000010;transition:none!important}
+.panel:hover,.feature-tile:hover{transform:none!important;box-shadow:0 4px 14px #00000010}
+.btn,.menu-option,.tab,.home-shortcut{transition:background-color .12s ease,border-color .12s ease!important}
+.btn:hover,.menu-option:hover,.tab:hover,.home-shortcut:hover{transform:none!important;filter:none}
+.page.active{animation:none!important}
+.prayer-guide-visual img{animation:none!important}
+@media(max-width:850px){.home-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-shortcut{min-height:112px;padding:12px}.home-shortcut:first-child{grid-column:1/-1;min-height:92px}.hijri-summary{align-items:stretch;flex-direction:column}.hijri-adjust{min-width:0}.calendar-day{min-height:53px}}
+@media(prefers-reduced-motion:reduce){.home-shortcut,.calendar-day{scroll-behavior:auto!important;transition:none!important}}
+/* Tarih yardımcı metinleri koyu zeminde mavi değil beyaz; açık zeminde lacivert. */
+html[data-theme="dark"] .hijri-day-detail,html[data-theme="dark"] .calendar-weekday,
+html[data-theme="friday"] .hijri-day-detail,html[data-theme="friday"] .calendar-weekday{color:#fff!important}
+html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-weekday{color:#245d9c!important}
+
+
+/* 10.3.5-r1: Renkli zeminlerde kapsül etiketleri ve durum metinleri yüksek kontrastlı olsun. */
+.hero .app-chip,
+.hero .app-chip * { color: #ffffff !important; }
+.hero .app-chip {
+  background: rgba(255,255,255,.12) !important;
+  border-color: rgba(255,255,255,.88) !important;
+  text-shadow: 0 1px 2px rgba(8,22,44,.35);
+}
+/* Yanlış cevap durumu koyu kırmızı zeminde de okunaklı kalır. */
+.exam-option.wrong,
+.exam-option.wrong * { color: #ffffff !important; }
 </style>
 <script>
 /* Sürüm bilgisi erken alınır; ana sayfa gizlenmez, güncelleme kartı yükleme düğmesinin altında gösterilir. */
@@ -424,8 +509,8 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
     var savedTheme = localStorage.getItem("namazTheme");
     document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
     var themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.content = savedTheme === "dark" ? "#092e27" : "#f7f3e8";
-    var knownLanguages = ["tr","en","ar","de","fr","es","ru","zh-CN","ja","ko","it","pt","nl","fa","ur","az","id","ms","bn","hi","sq","bs","kk","ky","sv","no","da","fi","pl","uk","ro","bg"];
+    if (themeMeta) themeMeta.content = savedTheme === "dark" ? "#102544" : "#edf3fb";
+    var knownLanguages = ["tr","en","ar","de","fr","es","ru","zh-CN","ja","ko","it","pt","nl","fa","ur","az","id","ms","bn","hi","sq","bs","kk","ky","sv","no","da","fi","pl","uk","ro","bg","hr","sr","cs","sk","sl","hu","el","et","lv","lt","is","ga","cy","mt","sw","am","ha","yo","so","ps","ku","he","ta","te","mr","ne","si","my"];
     var storedLanguage = localStorage.getItem("nvoAppLanguageV1");
     var savedLanguage = knownLanguages.indexOf(storedLanguage) >= 0 ? storedLanguage : "tr";
     document.documentElement.lang = savedLanguage;
@@ -510,7 +595,7 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
               </div>
             </div>
             <p id="forcedUpdateMessage">Yeni sürüm yüklenmeye hazır.</p>
-            <ul class="forced-update-notes"><li>Test güncellemesi: yalnızca sürüm numarası 10.3.4 olarak değiştirildi.</li></ul>
+            <ul class="forced-update-notes"><li>Mavi arayüz ve daha okunaklı metin renkleri</li><li>Ana sayfada beş hızlı erişim kartı</li><li>Modern Hicri takvim ve tarih düzeltmesi</li><li>Çeviri sistemi ve performans iyileştirmeleri</li></ul>
             <div class="forced-update-progress" id="forcedUpdateProgress" hidden><span></span></div>
             <p id="forcedUpdateStatus" class="forced-update-status" role="status" aria-live="polite">Yeni sürüm kontrol edildi.</p>
             <button type="button" class="btn gold" id="retryForcedUpdate">⬇ Güncellemeyi yükle</button>
@@ -546,6 +631,13 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
   </nav>
 
   <section class="page active" id="home">
+    <section class="home-shortcuts" aria-label="Hızlı erişim">
+      <button type="button" class="home-shortcut active" data-page="home"><span class="shortcut-icon" aria-hidden="true">⌂</span><span class="shortcut-label">Ana Sayfa</span><span class="shortcut-caption">Namaz vakitlerin ve özetin</span></button>
+      <button type="button" class="home-shortcut" data-page="prayerLearn"><span class="shortcut-icon" aria-hidden="true">📖</span><span class="shortcut-label">Namazı Öğren</span><span class="shortcut-caption">Adım adım namaz rehberi</span></button>
+      <button type="button" class="home-shortcut" data-page="calendar"><span class="shortcut-icon" aria-hidden="true">▦</span><span class="shortcut-label">Hicri Takvim</span><span class="shortcut-caption">Hicri ve miladi tarihler</span></button>
+      <button type="button" class="home-shortcut" data-page="qibla"><span class="shortcut-icon" aria-hidden="true">🧭</span><span class="shortcut-label">Kıble Bul</span><span class="shortcut-caption">Kıble yönünü görüntüle</span></button>
+      <button type="button" class="home-shortcut" data-page="league"><span class="shortcut-icon" aria-hidden="true">🏆</span><span class="shortcut-label">Takva Ligi</span><span class="shortcut-caption">İlerlemeni takip et</span></button>
+    </section>
     <div class="grid">
       <div class="panel">
         <h3>📍 Konumunu seç</h3>
@@ -851,8 +943,12 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
 
   <section class="page" id="calendar">
     <div class="panel">
-      <h3>▦ Takvim</h3>
-      <p>Bir güne dokunarak seçili tarihin yaklaşık vakitlerini görebilirsin. Hesaplamada seçili konumun koordinatları ve Türkiye için ayarlanmış astronomik yöntem kullanılır.</p>
+      <h3>🌙 Hicri Takvim</h3>
+      <p>Hicri ve miladi tarihleri birlikte görüntüle; takvimden bir gün seçerek o günün kayıtlı vakitlerine bak.</p>
+      <div class="hijri-summary" aria-live="polite">
+        <div><span class="hijri-kicker">BUGÜNÜN HİCRİ TARİHİ</span><strong id="hijriTodayLabel">Hicri tarih hesaplanıyor…</strong><span id="gregorianTodayLabel" class="hijri-gregorian"></span></div>
+        <label class="hijri-adjust">Tarih düzeltmesi <select id="hijriAdjustmentSelect" aria-label="Hicri tarih düzeltmesi"><option value="-1">1 gün geri</option><option value="0" selected>Varsayılan</option><option value="1">1 gün ileri</option></select></label>
+      </div>
       <div class="calendar-head">
         <button class="btn secondary" id="calendarPrev" aria-label="Önceki ay">‹</button>
         <strong id="calendarMonthLabel">Takvim</strong>
@@ -908,10 +1004,10 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
     <p class="muted">Seçtiğin renk ana sayfa dâhil bütün ekranların arka planında kullanılır. Tercihin bu cihazda saklanır.</p>
     <div class="background-picker-row">
      <label for="customBackgroundColor">Kendi rengini seç</label>
-     <input id="customBackgroundColor" type="color" value="#f7f3e8" aria-label="Uygulama arka plan rengini seç">
+     <input id="customBackgroundColor" type="color" value="#edf3fb" aria-label="Uygulama arka plan rengini seç">
     </div>
     <div class="background-swatches" aria-label="Hazır arka plan renkleri">
-     <button type="button" class="background-swatch" data-bg-color="#f7f3e8" style="--swatch:#f7f3e8" aria-label="Krem" title="Krem"></button>
+     <button type="button" class="background-swatch" data-bg-color="#edf3fb" style="--swatch:#edf3fb" aria-label="Açık mavi" title="Açık mavi"></button>
      <button type="button" class="background-swatch" data-bg-color="#dcece1" style="--swatch:#dcece1" aria-label="Adaçayı" title="Adaçayı"></button>
      <button type="button" class="background-swatch" data-bg-color="#dce9f5" style="--swatch:#dce9f5" aria-label="Açık mavi" title="Açık mavi"></button>
      <button type="button" class="background-swatch" data-bg-color="#f2dfe5" style="--swatch:#f2dfe5" aria-label="Gül kurusu" title="Gül kurusu"></button>
@@ -930,7 +1026,7 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
     <button type="button" class="btn secondary" id="resetBackgroundColor">Varsayılan arka planı kullan</button>
     <p class="status" id="backgroundColorStatus" role="status" aria-live="polite">Arka plan tercihi yalnızca bu cihazda saklanır.</p>
    </div>
-        <div class="preference-row"><label for="languageSelect">Dil / Language</label><select id="languageSelect"><option value="tr">Türkçe</option><option value="en">English</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option><option value="zh-CN">中文（简体）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="az">Azərbaycanca</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="sq">Shqip</option><option value="bs">Bosanski</option><option value="kk">Қазақша</option><option value="ky">Кыргызча</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="ro">Română</option><option value="bg">Български</option></select></div><p class="language-beta-note">30 yeni dil seçeneği eklendi. Şu anda tam arayüz çevirisi Türkçe ve İngilizce için etkin; diğer diller seçilebilir ve tercih olarak kaydedilir. Dinî içerikler doğrulanmış Türkçe kaynak metin olarak korunur.</p>
+        <div class="preference-row"><label for="languageSelect">Dil / Language</label><select id="languageSelect"><option value="tr">Türkçe</option><option value="en">English</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ru">Русский</option><option value="zh-CN">中文（简体）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="fa">فارسی</option><option value="ur">اردو</option><option value="az">Azərbaycanca</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option><option value="sq">Shqip</option><option value="bs">Bosanski</option><option value="kk">Қазақша</option><option value="ky">Кыргызча</option><option value="sv">Svenska</option><option value="no">Norsk</option><option value="da">Dansk</option><option value="fi">Suomi</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="ro">Română</option><option value="bg">Български</option></select></div><p class="language-beta-note">60 dil seçeneği, yerel tarih biçimi ve sağdan sola yazım desteği eklendi. Tam arayüz metin çevirileri şu aşamada Türkçe ve İngilizce için etkindir; diğer dillerin metin paketleri hazırlanırken eksik metinler Türkçe gösterilir. Dinî içerikler doğrulanmış Türkçe kaynak metin olarak korunur.</p>
         <div class="preference-row"><span>Sıradaki vakit sayacında saniyeleri göster</span><input type="checkbox" id="showSeconds" checked></div>
         <div class="preference-row"><span>Kaydedilmiş konum</span><strong id="savedLocationLabel">Seçilmedi</strong></div>
         <div class="preference-row"><span>Konum izni durumu</span><strong id="permissionLabel">Kontrol ediliyor</strong></div>
@@ -953,7 +1049,7 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.4 · Güncelleme denetimi</p>
+        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.5 · Güncelleme denetimi</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -964,7 +1060,7 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
             <p><b>CC BY 4.0 atıf koşulları:</b> Veri yeniden kullanılırken kaynak, lisans bağlantısı ve değişiklik yapıldıysa bunun açıklanması gerekir. Bu uygulama, veri alanlarını il/ilçe seçimine uygun biçime dönüştürür ve yaklaşık merkez koordinatlarını kullanır. Lisans, uygun atıf koşuluyla paylaşma ve uyarlamaya izin verir. Tam metin: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Bu lisans yalnızca Open Admin Data tarafından bu veri kümesi için ilan edilen kapsamda uygulanır; başka üçüncü taraf materyallerin lisanslarını değiştirmez.</p>
             <p><b>OpenStreetMap ve yakındaki camiler:</b> Cami bölümü doğrudan Overpass API sorgusu göndermez. Kullanıcı konum iznini verdikten sonra yaklaşık koordinatla bir <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> harita bağlantısı oluşturulur; koordinat yalnızca kullanıcı bağlantıyı açtığında OpenStreetMap'e iletilir. OpenStreetMap harita verileri <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a> koşullarına tabidir. Harita alanında © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> atfı gösterilir. OSM'nin ODbL lisansı, Open Admin Data koordinat veri kümesinin CC BY 4.0 lisansından ayrı bir lisans katmanıdır.</p>
             <p><b>Uygulamaya ait özgün içerikler:</b> Namaz Vakti GEN'in kendine ait özgün HTML/CSS/JavaScript kodu, arayüz düzeni, görsel kimliği ve özgün metinleri proje sahibinin hakları kapsamındadır. Bu hak bildirimi Open Admin Data veri kümesini, OpenStreetMap verilerini veya başka üçüncü taraf materyallerini kapsamaz.</p>
-            <p><b>Supabase JavaScript kütüphanesi:</b> Oturum açma ve veri bağlantısı için <a href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" target="_blank" rel="noopener noreferrer">Supabase JavaScript istemcisi (v2)</a> jsDelivr üzerinden yüklenir. Kütüphanenin lisansı <a href="https://github.com/supabase/supabase-js/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>'tir. Bu lisans yalnızca Supabase istemci kütüphanesine uygulanır; uygulamanın tamamının lisansı değildir. Uygulamada yalnızca genel Publishable Key kullanılır; service_role/secret anahtarı istemci kodunda bulunmaz.</p>
+            <p><b>Supabase JavaScript kütüphanesi:</b> Oturum açma ve veri bağlantısı için <a href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" target="_blank" rel="noopener noreferrer">Supabase JavaScript istemcisi (v2.121.0)</a> jsDelivr üzerinden yüklenir. Kütüphanenin lisansı <a href="https://github.com/supabase/supabase-js/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>'tir. Bu lisans yalnızca Supabase istemci kütüphanesine uygulanır; uygulamanın tamamının lisansı değildir. Uygulamada yalnızca genel Publishable Key kullanılır; service_role/secret anahtarı istemci kodunda bulunmaz.</p>
             <p><b>Kur'an, hadis ve dua içerikleri:</b> Ayetler sure/ayet numarasıyla; hadis anlam özetleri Buhârî ve Müslim kaynak bilgileriyle belirtilir. Türkçe açıklamalar uygulama için hazırlanmış kısa anlam özetleri olarak sunulur; belirli bir yayınevinin mealinden veya çevirisinden alıntı yapıldığı iddia edilmez. Herhangi bir çeviri veya yayımlanmış açıklama eklenirse ayrıca kaynak ve kullanım izni kaydedilmelidir.</p>
             <p><b>Din Kültürü sınav hazırlığı:</b> 5–8. sınıf soruları çalışma amacıyla hazırlanmıştır. Genel ders kazanımları ve olgular ile başka yayınların özgün soru cümleleri birbirinden ayrıdır. Bir kaynaktan birebir alınan veya uyarlanan soru varsa ilgili kaynak ve izin/lisans koşulu ayrıca belirtilmelidir. Bu bölüm resmî MEB sınavı veya soru bankası değildir.</p>
             <p><b>Görsel ve yazı tipi dosyaları:</b> Bu sürümde ayrı bir harici fotoğraf, müzik, video veya font dosyası yüklenmez. Uygulama simgeleri ve arayüz çizimleri proje paketindeki yerel SVG/PNG dosyalarıdır. Üçüncü taraf bir görsel daha sonra eklenirse üretici, kaynak ve lisans bilgisi eklenmelidir.</p>
@@ -1151,9 +1247,9 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
 
 </main>
 
-<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.4 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.5 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
 "use strict";
 
@@ -1185,8 +1281,20 @@ function safeSet(key,value){try{localStorage.setItem(key,value)}catch{}}
 function safeRemove(key){try{localStorage.removeItem(key)}catch{}}
 
 /* Namaz Vakti GEN: cihazda çalışan Türkçe / İngilizce arayüz metinleri. */
+const APP_LANGUAGE_OPTIONS=[["tr","Türkçe"],["en","English"],["ar","العربية"],["de","Deutsch"],["fr","Français"],["es","Español"],["ru","Русский"],["zh-CN","中文（简体）"],["ja","日本語"],["ko","한국어"],["it","Italiano"],["pt","Português"],["nl","Nederlands"],["fa","فارسی"],["ur","اردو"],["az","Azərbaycanca"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["bn","বাংলা"],["hi","हिन्दी"],["sq","Shqip"],["bs","Bosanski"],["kk","Қазақша"],["ky","Кыргызча"],["sv","Svenska"],["no","Norsk"],["da","Dansk"],["fi","Suomi"],["pl","Polski"],["uk","Українська"],["ro","Română"],["bg","Български"],["hr","Hrvatski"],["sr","Српски"],["cs","Čeština"],["sk","Slovenčina"],["sl","Slovenščina"],["hu","Magyar"],["el","Ελληνικά"],["et","Eesti"],["lv","Latviešu"],["lt","Lietuvių"],["is","Íslenska"],["ga","Gaeilge"],["cy","Cymraeg"],["mt","Malti"],["sw","Kiswahili"],["am","አማርኛ"],["ha","Hausa"],["yo","Yorùbá"],["so","Soomaali"],["ps","پښتو"],["ku","Kurdî"],["he","עברית"],["ta","தமிழ்"],["te","తెలుగు"],["mr","मराठी"],["ne","नेपाली"],["si","සිංහල"],["my","မြန်မာ"]];
 const APP_LANGUAGE_KEY="nvoAppLanguageV1";
-const SUPPORTED_APP_LANGUAGES=new Set(["tr","en","ar","de","fr","es","ru","zh-CN","ja","ko","it","pt","nl","fa","ur","az","id","ms","bn","hi","sq","bs","kk","ky","sv","no","da","fi","pl","uk","ro","bg"]);
+const SUPPORTED_APP_LANGUAGES=new Set(APP_LANGUAGE_OPTIONS.map(([code])=>code));
+const RTL_APP_LANGUAGES=new Set(["ar","fa","ur","ps","he"]);
+function populateLanguageSelect(select){
+  if(!select)return;
+  const chosen=select.value;
+  const fragment=document.createDocumentFragment();
+  APP_LANGUAGE_OPTIONS.forEach(([code,label])=>{const option=document.createElement("option");option.value=code;option.textContent=label;fragment.appendChild(option)});
+  select.replaceChildren(fragment);
+  select.value=SUPPORTED_APP_LANGUAGES.has(chosen)?chosen:"tr";
+}
+populateLanguageSelect(document.getElementById("languageSelect"));
+populateLanguageSelect(document.getElementById("firstRunLanguage"));
 let appLanguage=SUPPORTED_APP_LANGUAGES.has(safeGet(APP_LANGUAGE_KEY))?safeGet(APP_LANGUAGE_KEY):"tr";
 const EN_TEXT={
 "Uygulamanı özelleştir · Customize your app":"Customize your app",
@@ -1266,7 +1374,7 @@ const EN_TEXT={
 "Avatarını dilediğin zaman buradan değiştirebilirsin. Gerçek adını veya e-posta adresini lig adı olarak kullanma.":"You can change your avatar here at any time. Do not use your real name or email address as your league name.",
 "5, 6, 7 ve 8. sınıflar için sınıf düzeyine uygun 20 soruluk yazılı provası. Yalnızca sınıfını seç; ad, okul veya başka kişisel bilgi istenmez.":"A 20-question practice exam for grades 5, 6, 7 and 8, adapted to each grade level. Select only your grade; no name, school or other personal information is requested.",
 "Bu hafta güzel ahlak konusunda öğrendiğin bir davranışı not et. Bu alan kişisel not olarak cihazında saklanır.":"Write down one good-character practice you learned this week. This note is stored on your device.",
-"Namaz Vakti GEN · Sürüm 10.3.4 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.4 · Update checker"
+"Namaz Vakti GEN · Sürüm 10.3.5 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.5 · Update checker"
 };
 const originalTextNodes=new WeakMap();
 const originalAttributes=new WeakMap();
@@ -1278,33 +1386,51 @@ function translateVisibleText(text){
   const start=text.indexOf(trimmed);
   return text.slice(0,start)+translated+text.slice(start+trimmed.length);
 }
-function translateAppTree(root=document.body){
-  if(!root)return;
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  let node;
-  while((node=walker.nextNode())){
-    const parent=node.parentElement;
-    if(!parent||/^(SCRIPT|STYLE|TEXTAREA|CODE|NOSCRIPT)$/.test(parent.tagName))continue;
-    if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
-    const original=originalTextNodes.get(node)||"";
-    const next=appLanguage==="en"?translateVisibleText(original):original;
-    if(node.nodeValue!==next)node.nodeValue=next;
-  }
+function translateTextNode(node){
+  if(!node||node.nodeType!==Node.TEXT_NODE)return;
+  const parent=node.parentElement;
+  if(!parent||/^(SCRIPT|STYLE|TEXTAREA|CODE|NOSCRIPT)$/.test(parent.tagName))return;
+  const current=node.nodeValue||"";
+  let state=originalTextNodes.get(node);
+  if(!state){state={original:current,applied:null};originalTextNodes.set(node,state)}
+  else if(state.applied!==null&&current!==state.applied){state.original=current}
+  const next=appLanguage==="en"?translateVisibleText(state.original):state.original;
+  if(current!==next){state.applied=next;node.nodeValue=next}else{state.applied=next}
+}
+function translateElementAttributes(root){
+  if(!root||root.nodeType!==Node.ELEMENT_NODE)return;
   const attrNames=["placeholder","title","aria-label"];
-  root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach(el=>{
+  const elements=[];
+  if(root.matches?.("[placeholder],[title],[aria-label]"))elements.push(root);
+  root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach(el=>elements.push(el));
+  elements.forEach(el=>{
     let saved=originalAttributes.get(el);if(!saved){saved={};originalAttributes.set(el,saved)}
     for(const name of attrNames){
       if(!el.hasAttribute(name))continue;
-      if(!(name in saved))saved[name]=el.getAttribute(name);
-      const original=saved[name];const next=appLanguage==="en"?(EN_TEXT[original]||original):original;
-      if(el.getAttribute(name)!==next)el.setAttribute(name,next);
+      const current=el.getAttribute(name);
+      let state=saved[name];
+      if(!state){state={original:current,applied:null};saved[name]=state}
+      else if(state.applied!==null&&current!==state.applied){state.original=current}
+      const next=appLanguage==="en"?(EN_TEXT[state.original]||state.original):state.original;
+      if(current!==next)el.setAttribute(name,next);
+      state.applied=next;
     }
   });
 }
+function translateAppTree(root=document.body){
+  if(!root)return;
+  if(root.nodeType===Node.TEXT_NODE){translateTextNode(root);return}
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;while((node=walker.nextNode()))translateTextNode(node);
+  if(root.nodeType===Node.ELEMENT_NODE)translateElementAttributes(root);
+  root.querySelectorAll?.("[placeholder],[title],[aria-label]").forEach(translateElementAttributes);
+}
+
 function setAppLanguage(value){
   appLanguage=SUPPORTED_APP_LANGUAGES.has(value)?value:"tr";
   safeSet(APP_LANGUAGE_KEY,appLanguage);
   document.documentElement.lang=appLanguage;
+  document.documentElement.dir=RTL_APP_LANGUAGES.has(appLanguage)?"rtl":"ltr";
   document.title=appLanguage==="en"?"Namaz Vakti GEN | Prayer & Learning App":"Namaz Vakti GEN | İbadet ve Öğrenme Uygulaması";
   const descriptionMeta=document.querySelector('meta[name="description"]');
   if(descriptionMeta)descriptionMeta.content=appLanguage==="en"?"Prayer times, worship tracking and religious learning app.":"Namaz vakitleri, ibadet takibi, Kur’an öğrenme ve 5-8. sınıflar için Din Kültürü yazılı hazırlık uygulaması.";
@@ -1315,10 +1441,24 @@ function setAppLanguage(value){
   document.documentElement.classList.remove("nvo-lang-pending");
 }
 let appTranslationObserver=null;
+let translationFramePending=false;
+const translationTargets=new Set();
 function startAppTranslationObserver(){
   if(appTranslationObserver||!document.body)return;
-  translateAppTree();
-  appTranslationObserver=new MutationObserver(()=>translateAppTree());
+  translateAppTree(document.body);
+  appTranslationObserver=new MutationObserver(records=>{
+    for(const record of records){
+      if(record.type==="characterData")translationTargets.add(record.target);
+      else record.addedNodes.forEach(node=>{if(node.nodeType===Node.ELEMENT_NODE||node.nodeType===Node.TEXT_NODE)translationTargets.add(node)});
+    }
+    if(translationFramePending||!translationTargets.size)return;
+    translationFramePending=true;
+    requestAnimationFrame(()=>{
+      translationFramePending=false;
+      const targets=Array.from(translationTargets);translationTargets.clear();
+      targets.forEach(target=>translateAppTree(target));
+    });
+  });
   appTranslationObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
 }
 setAppLanguage(appLanguage);
@@ -1474,17 +1614,30 @@ function findToday(records){const today=todayISOInTurkey();return records.find(r
 function prayerDateTime(record,time){const iso=recordDateISO(record);if(!iso||!/^\d{1,2}:\d{2}$/.test(String(time||"")))return null;return new Date(`${iso}T${time}:00+03:00`)}
 function setPrayerCards(gridId,day){const grid=$(gridId);if(!grid)return;grid.innerHTML=prayerList.map(([label,key])=>`<div class="prayer" data-prayer="${key}"><span>${label}</span><strong>${escapeHtml(day?.[key]||"--:--")}</strong></div>`).join("")}
 function renderPrayerGrid(day){setPrayerCards("prayerGrid",day);setPrayerCards("prayerGrid2",day)}
+let countdownScheduleSource=null;
+let countdownSchedule=[];
+function getNextCountdownEvent(now){
+  // Vakit listesini her saniye yeniden sıralama. Yeni bir namaz veri dizisi
+  // yüklendiğinde olayları bir kez hazırla; sayaçta ikili arama kullan.
+  if(countdownScheduleSource!==prayerRecords){
+    countdownScheduleSource=prayerRecords;
+    countdownSchedule=[];
+    for(const record of prayerRecords){
+      for(const [name,key,label] of countdownPrayers){
+        const date=prayerDateTime(record,record[key]);
+        if(date)countdownSchedule.push({name,key,label,date,record});
+      }
+    }
+    countdownSchedule.sort((a,b)=>a.date.getTime()-b.date.getTime());
+  }
+  let low=0,high=countdownSchedule.length;
+  while(low<high){const mid=(low+high)>>1;if(countdownSchedule[mid].date.getTime()<=now)low=mid+1;else high=mid;}
+  return countdownSchedule[low]||null;
+}
 function updateCountdown(){
   if(!prayerRecords.length)return;
-  const now=Date.now();let upcoming=null;
-  const records=[...prayerRecords].sort((a,b)=>(recordDateISO(a)||"").localeCompare(recordDateISO(b)||""));
-  for(const record of records){
-    for(const [name,key,label] of countdownPrayers){
-      const date=prayerDateTime(record,record[key]);
-      if(date&&date.getTime()>now){upcoming={name,key,label,date,record};break}
-    }
-    if(upcoming)break;
-  }
+  const now=Date.now();
+  const upcoming=getNextCountdownEvent(now);
   if(!upcoming){$("nextName").textContent="Vakit verisi sona erdi";$("remaining").textContent="--:--:--";$("nextHint").textContent="Yeni vakit verisi henüz bulunamadı.";return}
   const diff=Math.max(0,upcoming.date.getTime()-now);const hours=Math.floor(diff/3600000),minutes=Math.floor((diff%3600000)/60000),seconds=Math.floor((diff%60000)/1000);
   $("nextName").textContent=upcoming.label;
@@ -1575,7 +1728,7 @@ async function loadPrayerTimes(){
     saveLocation();refreshSavedLocationLabel();renderCalendar();
   }catch(error){
     if(requestToken!==prayerLoadToken)return;
-    prayerRecords=[];renderPrayerGrid(null);renderWeekly();
+    prayerRecords=[];countdownScheduleSource=null;countdownSchedule=[];renderPrayerGrid(null);renderWeekly();
     if(countdownTimer)clearInterval(countdownTimer);countdownTimer=null;
     $("nextName").textContent="Sıradaki namaz";$("remaining").textContent="--:--:--";
     $("nextHint").textContent="Vakitler hesaplanamadı.";
@@ -1634,7 +1787,7 @@ async function loadProvinces(force=false){
 province.addEventListener("change",()=>{
   currentPosition=null;
   prayerLoadToken++;
-  prayerRecords=[];
+  prayerRecords=[];countdownScheduleSource=null;countdownSchedule=[];
   if(countdownTimer)clearInterval(countdownTimer);
   renderPrayerGrid(null);
   $("timesTitle").textContent="İlçe seçildiğinde vakitler burada görünür.";
@@ -1683,14 +1836,27 @@ function handleOrientation(e){let heading=null;if(typeof e.webkitCompassHeading=
 $("enableCompass").addEventListener("click",enableCompass);
 
 /* Ramazan sayacı */
-function hijriParts(date){const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{timeZone:"Europe/Istanbul",month:"numeric",day:"numeric",year:"numeric"});const o={};f.formatToParts(date).forEach(p=>o[p.type]=p.value);return o}
+const HIJRI_ADJUSTMENT_KEY="nvoHijriDayAdjustmentV1";
+let hijriDayAdjustment=[-1,0,1].includes(Number(safeGet(HIJRI_ADJUSTMENT_KEY)))?Number(safeGet(HIJRI_ADJUSTMENT_KEY)):0;
+function adjustedHijriDate(date){const adjusted=new Date(date.getTime());adjusted.setDate(adjusted.getDate()+hijriDayAdjustment);return adjusted}
+function hijriParts(date){const target=adjustedHijriDate(date);const f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{timeZone:"Europe/Istanbul",month:"numeric",day:"numeric",year:"numeric"});const o={};f.formatToParts(target).forEach(p=>o[p.type]=p.value);return o}
+function activeLocale(){return appLanguage==="en"?"en-GB":appLanguage}
+function hijriLocale(){return activeLocale()+"-u-ca-islamic-umalqura"}
+function refreshHijriCalendarSummary(){
+ const now=new Date(),adjusted=adjustedHijriDate(now);
+ const hijriLabel=$("hijriTodayLabel"),gregorianLabel=$("gregorianTodayLabel"),adjustSelect=$("hijriAdjustmentSelect");
+ if(adjustSelect)adjustSelect.value=String(hijriDayAdjustment);
+ try{if(hijriLabel)hijriLabel.textContent=new Intl.DateTimeFormat(hijriLocale(),{dateStyle:"full",timeZone:"Europe/Istanbul"}).format(adjusted)}catch{if(hijriLabel)hijriLabel.textContent=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{dateStyle:"full",timeZone:"Europe/Istanbul"}).format(adjusted)}
+ if(gregorianLabel)gregorianLabel.textContent=new Intl.DateTimeFormat(activeLocale(),{dateStyle:"long",timeZone:"Europe/Istanbul"}).format(now);
+}
 function updateRamadan(){try{const current=hijriParts(new Date()),month=Number(current.month),day=Number(current.day);let count,text;if(month===9){count=day+". Gün";text="Ramazan ayındayız. Hayırlı Ramazanlar."}else{const start=new Date();start.setHours(12,0,0,0);let target=null;for(let i=1;i<=370;i++){const d=new Date(start);d.setDate(start.getDate()+i);const parts=hijriParts(d);if(Number(parts.month)===9&&Number(parts.day)===1){target=d;break}}if(target){count=String(Math.ceil((target-start)/86400000));text="Ramazan ayına yaklaşık kalan gün."}else{count="—";text="Takvim bilgisi alınamadı."}}$("ramadanCount").textContent=count;$("ramadanText").textContent=text;$("ramadanCountPage").textContent=count;$("ramadanTextPage").textContent=text}catch{$("ramadanCount").textContent="—";$("ramadanText").textContent="Tarayıcı Hicrî takvimi desteklemiyor.";$("ramadanCountPage").textContent="—";$("ramadanTextPage").textContent="Tarayıcı Hicrî takvimi desteklemiyor."}}
 
 /* Takvim: seçilen tarihin vakti yalnızca servis kaydında varsa gösterilir. */
-function renderCalendar(){const grid=$("calendarGrid");if(!grid)return;const first=new Date(calendarYear,calendarMonth,1),last=new Date(calendarYear,calendarMonth+1,0);$("calendarMonthLabel").textContent=new Intl.DateTimeFormat("tr-TR",{month:"long",year:"numeric"}).format(first);grid.innerHTML="";["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].forEach(d=>{const el=document.createElement("div");el.className="calendar-weekday";el.textContent=d;grid.appendChild(el)});const offset=(first.getDay()+6)%7;for(let i=0;i<offset;i++){const blank=document.createElement("div");grid.appendChild(blank)}const todayKey=todayISOInTurkey();for(let day=1;day<=last.getDate();day++){const date=new Date(calendarYear,calendarMonth,day),key=`${calendarYear}-${String(calendarMonth+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;const btn=document.createElement("button");btn.type="button";btn.className="calendar-day"+(key===todayKey?" today":"")+(key===selectedCalendarDate?" selected":"");const hijri=hijriParts(date);btn.innerHTML=`${day}<small>${hijri.day||""} H</small>`;btn.addEventListener("click",()=>showCalendarDay(key));grid.appendChild(btn)} }
-function showCalendarDay(key){selectedCalendarDate=key;renderCalendar();const record=prayerRecords.find(r=>recordDateISO(r)===key);const date=new Date(key+"T12:00:00");const label=new Intl.DateTimeFormat("tr-TR",{dateStyle:"full",timeZone:"Europe/Istanbul"}).format(date);if(!record){$("calendarDayInfo").innerHTML=`<h4>${escapeHtml(label)}</h4><p class="meaning">Bu tarih için henüz hesaplanmış vakit bulunamadı. Önce il ve ilçe seçerek yerel hesaplamayı başlat.</p>`;return}$("calendarDayInfo").innerHTML=`<h4>${escapeHtml(label)}</h4><div class="prayer-grid">${prayerList.map(([name,key])=>`<div class="prayer"><span>${name}</span><strong>${escapeHtml(record[key]||"--:--")}</strong></div>`).join("")}</div>`}
+function renderCalendar(){const grid=$("calendarGrid");if(!grid)return;refreshHijriCalendarSummary();const first=new Date(calendarYear,calendarMonth,1),last=new Date(calendarYear,calendarMonth+1,0);$("calendarMonthLabel").textContent=new Intl.DateTimeFormat(activeLocale(),{month:"long",year:"numeric"}).format(first);grid.replaceChildren();const weekdayFmt=new Intl.DateTimeFormat(activeLocale(),{weekday:"short",timeZone:"Europe/Istanbul"});const monday=new Date(2024,0,1);for(let i=0;i<7;i++){const day=new Date(monday);day.setDate(monday.getDate()+i);const el=document.createElement("div");el.className="calendar-weekday";el.textContent=weekdayFmt.format(day);grid.appendChild(el)}const offset=(first.getDay()+6)%7;for(let i=0;i<offset;i++){const blank=document.createElement("div");blank.className="calendar-blank";grid.appendChild(blank)}const todayKey=todayISOInTurkey();for(let day=1;day<=last.getDate();day++){const date=new Date(calendarYear,calendarMonth,day),key=`${calendarYear}-${String(calendarMonth+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;const btn=document.createElement("button");btn.type="button";btn.className="calendar-day"+(key===todayKey?" today":"")+(key===selectedCalendarDate?" selected":"");btn.setAttribute("aria-label",new Intl.DateTimeFormat(activeLocale(),{dateStyle:"full"}).format(date));const hijri=hijriParts(date);btn.append(document.createTextNode(String(day)));const small=document.createElement("small");small.textContent=(hijri.day||"")+" H";btn.appendChild(small);btn.addEventListener("click",()=>showCalendarDay(key));grid.appendChild(btn)}}
+function showCalendarDay(key){selectedCalendarDate=key;renderCalendar();const record=prayerRecords.find(r=>recordDateISO(r)===key);const date=new Date(key+"T12:00:00");const label=new Intl.DateTimeFormat(activeLocale(),{dateStyle:"full",timeZone:"Europe/Istanbul"}).format(date);const hijriLabel=new Intl.DateTimeFormat(hijriLocale(),{dateStyle:"long",timeZone:"Europe/Istanbul"}).format(adjustedHijriDate(date));if(!record){$("calendarDayInfo").innerHTML=`<h4>${escapeHtml(label)}</h4><p class="hijri-day-detail">${escapeHtml(hijriLabel)}</p><p class="meaning">Bu tarih için henüz hesaplanmış vakit bulunamadı. Önce il ve ilçe seçerek yerel hesaplamayı başlat.</p>`;return}$("calendarDayInfo").innerHTML=`<h4>${escapeHtml(label)}</h4><p class="hijri-day-detail">${escapeHtml(hijriLabel)}</p><div class="prayer-grid">${prayerList.map(([name,key])=>`<div class="prayer"><span>${name}</span><strong>${escapeHtml(record[key]||"--:--")}</strong></div>`).join("")}</div>`}
 $("calendarPrev").addEventListener("click",()=>{calendarMonth--;if(calendarMonth<0){calendarMonth=11;calendarYear--}renderCalendar()});
 $("calendarNext").addEventListener("click",()=>{calendarMonth++;if(calendarMonth>11){calendarMonth=0;calendarYear++}renderCalendar()});
+$("hijriAdjustmentSelect").addEventListener("change",event=>{const value=Number(event.target.value);hijriDayAdjustment=[-1,0,1].includes(value)?value:0;safeSet(HIJRI_ADJUSTMENT_KEY,String(hijriDayAdjustment));renderCalendar();updateRamadan();if(selectedCalendarDate)showCalendarDay(selectedCalendarDate)});
 
 /* Tesbih sayacı */
 let tasbihCount=Math.max(0,Number(safeGet("tasbihCount")||0)||0),tasbihTarget=33;
@@ -1725,8 +1891,8 @@ function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"
 $("findMosques").addEventListener("click",findNearbyMosques);
 
 /* Menü ve sekme navigasyonu */
-function openPage(pageId){const page=$(pageId);if(!page)return;if(pageId==="league"){updateLeaguePreview();loadTakvaLeaderboard().catch(error=>setLeagueStatus("Puan tablosu yüklenemedi: "+error.message,true))}document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));page.classList.add("active");document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===pageId));document.querySelectorAll(".menu-option").forEach(t=>t.classList.toggle("active",t.dataset.page===pageId));window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".tab,.menu-option").forEach(button=>button.addEventListener("click",()=>{
+function openPage(pageId){const page=$(pageId);if(!page)return;if(pageId==="league"){updateLeaguePreview();loadTakvaLeaderboard().catch(error=>setLeagueStatus("Puan tablosu yüklenemedi: "+error.message,true))}document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));page.classList.add("active");document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===pageId));document.querySelectorAll(".menu-option").forEach(t=>t.classList.toggle("active",t.dataset.page===pageId));document.querySelectorAll(".home-shortcut").forEach(t=>t.classList.toggle("active",t.dataset.page===pageId));window.scrollTo({top:0,behavior:"auto"})}
+document.querySelectorAll(".tab,.menu-option,.home-shortcut").forEach(button=>button.addEventListener("click",()=>{
   openPage(button.dataset.page);
   menuOpen=false;$("menuOptions").hidden=true;$("menuToggle").setAttribute("aria-expanded","false");$("menuToggle").setAttribute("aria-label","Menüyü aç");
 }));
@@ -1746,7 +1912,7 @@ $("clearAppCache").addEventListener("click",()=>{if(!confirm("İl/ilçe koordina
 /* Tema: cuma günleri otomatik özel görünüm */
 function applyTheme(value){
  document.documentElement.dataset.theme=value==='dark'?'dark':'light';
- document.querySelector('meta[name="theme-color"]').content=value==='dark'?'#092e27':'#f7f3e8';
+ document.querySelector('meta[name="theme-color"]').content=value==='dark'?'#102544':'#edf3fb';
 }
 const themeSelect=$("themeSelect");themeSelect.value=safeGet("namazTheme")==="dark"?"dark":"light";applyTheme(themeSelect.value);
 themeSelect.addEventListener("change",()=>{applyTheme(themeSelect.value);safeSet("namazTheme",themeSelect.value)});
@@ -1775,7 +1941,7 @@ function resetCustomBackground(){
   document.documentElement.style.removeProperty("--nvo-page-text");
   document.documentElement.classList.remove("nvo-custom-background-active");
   safeRemove(CUSTOM_BACKGROUND_KEY);
-  if(customBackgroundColor)customBackgroundColor.value=themeSelect.value==="dark"?"#071e1a":"#f7f3e8";
+  if(customBackgroundColor)customBackgroundColor.value=themeSelect.value==="dark"?"#0b1930":"#edf3fb";
   document.querySelectorAll(".background-swatch").forEach(button=>button.classList.remove("selected"));
   document.querySelectorAll(".theme-image-button").forEach(button=>button.setAttribute("aria-pressed","false"));
   if(backgroundColorStatus)backgroundColorStatus.textContent="Varsayılan tema arka planı geri yüklendi.";
@@ -1789,7 +1955,7 @@ const resetBackgroundColor=$("resetBackgroundColor");
 if(resetBackgroundColor)resetBackgroundColor.addEventListener("click",resetCustomBackground);
 
 const languageSelect=$("languageSelect");
-if(languageSelect){languageSelect.value=appLanguage;languageSelect.addEventListener("change",()=>setAppLanguage(languageSelect.value));}
+if(languageSelect){languageSelect.value=appLanguage;languageSelect.addEventListener("change",()=>{setAppLanguage(languageSelect.value);renderCalendar();updateRamadan()})}
 const firstRunTheme=$("firstRunTheme"),firstRunLanguage=$("firstRunLanguage"),saveFirstRunPreferences=$("saveFirstRunPreferences");
 if(document.documentElement.classList.contains("nvo-needs-onboarding")){
   if(firstRunTheme)firstRunTheme.value=themeSelect.value;
@@ -1810,7 +1976,7 @@ if(saveFirstRunPreferences){
 try{if("serviceWorker" in navigator)navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(reg=>{if(reg.active?.scriptURL.includes("namaz-bildirim-sw.js")||reg.waiting?.scriptURL.includes("namaz-bildirim-sw.js"))reg.unregister()}));}catch{}
 
 /* Haftalık vakit tablosu: loadPrayerTimes tarafından doldurulan aynı hesap kayıtlarını kullanır. */
-function renderWeekly(){const body=$("weeklyRows");if(!body)return;if(!prayerRecords.length){body.innerHTML='<tr><td colspan="7">Önce il ve ilçe seçerek vakitleri yükle.</td></tr>';return}const today=todayISOInTurkey();const rows=prayerRecords.filter(r=>r.date>=today).slice(0,7);body.innerHTML=rows.map(r=>`<tr><td>${escapeHtml(r.date)}</td><td>${r.Imsak}</td><td>${r.Gunes}</td><td>${r.Ogle}</td><td>${r.Ikindi}</td><td>${r.Aksam}</td><td>${r.Yatsi}</td></tr>`).join('');$("weeklyStatus").textContent=locationName?locationName+" · yaklaşık hesap":"Seçilen konum · yaklaşık hesap"}
+function renderWeekly(){const body=$("weeklyRows");if(!body)return;if(!prayerRecords.length){body.innerHTML='<tr><td colspan="7">Önce il ve ilçe seçerek vakitleri yükle.</td></tr>';return}const today=todayISOInTurkey();const rows=prayerRecords.filter(r=>r.date>=today).slice(0,7);body.innerHTML=rows.map(r=>`<tr><td>${escapeHtml(r.date)}</td><td>${escapeHtml(r.Imsak)}</td><td>${escapeHtml(r.Gunes)}</td><td>${escapeHtml(r.Ogle)}</td><td>${escapeHtml(r.Ikindi)}</td><td>${escapeHtml(r.Aksam)}</td><td>${escapeHtml(r.Yatsi)}</td></tr>`).join('');$("weeklyStatus").textContent=locationName?locationName+" · yaklaşık hesap":"Seçilen konum · yaklaşık hesap"}
 /* Namaz takip verileri: yerel yedek + giriş yapan kullanıcı için Supabase senkronizasyonu. */
 const trackerNames=[ ["imsak","Sabah"],["ogle","Öğle"],["ikindi","İkindi"],["aksam","Akşam"],["yatsi","Yatsı"] ];
 let currentTrackerUserId=null;
@@ -2312,7 +2478,7 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.4";
+const APP_VERSION="10.3.5";
 let appServiceWorkerRegistration=null;
 let forcedUpdateReloading=false;
 let updateButtonBusy=false;
@@ -2346,31 +2512,47 @@ async function fetchReleaseVersion(){
 const INSTALLED_RELEASE_KEY="nvoInstalledReleaseV1";
 let requestedReleaseVersion=null;
 function readStoredReleaseVersion(){
- try{
-  const value=localStorage.getItem(INSTALLED_RELEASE_KEY);
-  return /^\d+(?:\.\d+){1,3}$/.test(value||"")?value:null;
- }catch(_){return null;}
+  try{
+   const value=localStorage.getItem(INSTALLED_RELEASE_KEY);
+   return /^\d+(?:\.\d+){1,3}$/.test(value||"")?value:null;
+  }catch(_){return null;}
+}
+async function getActiveWorkerReleaseVersion(){
+  const controller=navigator.serviceWorker?.controller;
+  if(!controller||typeof MessageChannel==="undefined")return null;
+  return new Promise(resolve=>{
+   const channel=new MessageChannel();let finished=false;
+   const finish=value=>{if(finished)return;finished=true;clearTimeout(timer);channel.port1.close();resolve(value)};
+   const timer=window.setTimeout(()=>finish(null),800);
+   channel.port1.onmessage=event=>{
+    const match=String(event.data?.cacheName||"").match(/^namaz-vakti-(?:okul|gen)-v(\d+(?:-\d+){1,2})-shell$/i);
+    finish(match?match[1].replace(/-/g,"."):null);
+   };
+   try{controller.postMessage({type:"GET_RELEASE_VERSION"},[channel.port2])}catch(_){finish(null)}
+  });
 }
 async function detectInstalledReleaseVersion(){
- const saved=readStoredReleaseVersion();
- if(saved)return saved;
- // Older builds did not keep a release marker. Their cache names did.
- // If old and newly downloaded caches coexist, the lowest cache version is
- // treated as installed until the user confirms the update.
- let versions=[];
- try{
-  if("caches" in window){
-   const names=await caches.keys();
-   versions=names.map(name=>{
-    const match=name.match(/^namaz-vakti-(?:okul|gen)-v(\d+(?:-\d+){1,2})-shell$/i);
-    return match?match[1].replace(/-/g,"."):null;
-   }).filter(Boolean);
-  }
- }catch(error){console.info("Kurulu sürüm önbelleği okunamadı:",error.message)}
- let detected=APP_VERSION;
- if(versions.length){versions.sort(compareVersion);detected=versions[0]}
- try{localStorage.setItem(INSTALLED_RELEASE_KEY,detected)}catch(_){ }
- return detected;
+  // Prefer the active service worker's own cache version over a possibly stale marker.
+  const activeWorkerVersion=await getActiveWorkerReleaseVersion();
+  if(activeWorkerVersion){try{localStorage.setItem(INSTALLED_RELEASE_KEY,activeWorkerVersion)}catch(_){};return activeWorkerVersion}
+  const saved=readStoredReleaseVersion();
+  // Older service workers do not answer the version message. In that case,
+  // the lowest project cache is the safest estimate while a new cache may be
+  // waiting to activate; a stale localStorage marker must not hide an update.
+  let versions=[];
+  try{
+   if("caches" in window){
+    const names=await caches.keys();
+    versions=names.map(name=>{
+     const match=name.match(/^namaz-vakti-(?:okul|gen)-v(\d+(?:-\d+){1,2})-shell$/i);
+     return match?match[1].replace(/-/g,"."):null;
+    }).filter(Boolean);
+   }
+  }catch(error){console.info("Kurulu sürüm önbelleği okunamadı:",error.message)}
+  let detected=saved||APP_VERSION;
+  if(versions.length){versions.sort(compareVersion);detected=versions[0]}
+  try{localStorage.setItem(INSTALLED_RELEASE_KEY,detected)}catch(_){ }
+  return detected;
 }
 function highestVersion(a,b){return compareVersion(a,b)>=0?String(a):String(b)}
 async function checkForRequiredRelease(){
@@ -2568,7 +2750,7 @@ function startPrayerReminderChecks(){
   if(prayerReminderTimer){clearInterval(prayerReminderTimer);prayerReminderTimer=null;}
   if(!isPrayerReminderEnabled()||!window.Notification||Notification.permission!=="granted")return;
   checkPrayerReminders().catch(error=>console.warn("Hatırlatma kontrolü başarısız:",error));
-  prayerReminderTimer=setInterval(()=>checkPrayerReminders().catch(error=>console.warn("Hatırlatma kontrolü başarısız:",error)),15000);
+  prayerReminderTimer=setInterval(()=>{if(document.visibilityState==="visible")checkPrayerReminders().catch(error=>console.warn("Hatırlatma kontrolü başarısız:",error))},60000);
 }
 function stopPrayerReminderChecks(){
   if(prayerReminderTimer){clearInterval(prayerReminderTimer);prayerReminderTimer=null;}

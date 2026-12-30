@@ -1,16 +1,35 @@
-NAMAZ VAKTI GEN | v10.3.4 TEST GUNCELLEMESI
+NAMAZ VAKTI GEN | v10.3.5
 
 BU SURUMDE
-- Test amaciyla surum numarasi 10.3.4 olarak guncellendi.
-- Guncelleme bildirimi artik tam ekran degil; ana ekrandaki Uygulamayi Yukle bolumunun altinda bir kart olarak gorunur.
-- Guncelleme, kullanici karttaki dugmeye bastiginda etkinlestirilir.
+- KAPSUL KONTRAST DUZELTMESI: Ana sayfa hero alanindaki mavi kapsulun tum metinleri beyaz; cercevesi ve arka plani daha okunakli. Koyu kirmizi yanlis cevap durumunda da metinler beyaz.
+- Varsayilan mavi/lacivert/beyaz renk ailesi ve yuksek kontrastli kart metinleri.
+- Ana sayfada bes hizli erisim karti: Ana Sayfa, Namazi Ogren, Hicri Takvim, Kibla Bul ve Takva Ligi.
+- Modern Hicri takvim ozeti, Miladi tarih ve -1/0/+1 gun duzeltmesi.
+- Dil secici 60 secenegi destekler; yerel tarih bicimleri ve Arapca, Farsca, Urduca, Pashto ve Ibranice icin RTL yonu bulunur.
+- CEVIRI SINIRI: Tam arayuz metin cevirisi bu surumde Turkce ve Ingilizce icin etkindir. Diger 58 dil secilebilir; cevirisi hazir olmayan metinler Turkce yedek metinle gosterilir. Bu diller icin tam ceviri iddiasi yoktur.
+- Dil gozlemcisi tum sayfayi her metin degisiminde yeniden taramaz; degisen metin dugumlerini toplu olarak isler.
+- Namaz geri sayimi uc yillik vakit listesini her saniye yeniden siralamaz; sonraki vakit olaylari veri yuklendiginde bir kez hazirlanir.
+- Hatirlatma kontrolu yalnizca gorunen sekmede ve daha seyrek yapilir.
+- Bulaniklastirma, hover hareketleri ve gereksiz animasyonlar azaltildi.
+- Service worker onbellegi yalnizca bilinen uygulama dosyalarini saklar; opsiyonel gorseller kurulum hatasina yol acmaz.
+- Bildirim tiklama hedefi uygulamanin kendi kaynagi ve kapsamiyla sinirlandirildi.
+- Kurulu surum bilgisi mumkun oldugunda aktif service worker'dan okunur; eski yerel surum isaretinin guncellemeyi gizlemesi engellenir.
+- Supabase istemci kutuphanesi belirli bir surume sabitlendi.
 
 KORUNANLAR
-- Namaz vakitleri, hesaplama mantigi ve diger uygulama bolumleri.
-- Supabase baglantisi ve kullanici verileri; veritabaninda degisiklik yapilmaz.
-- Uygulama ikonlari, 3B rehber ve tema gorselleri.
+- Namaz vakti hesaplama mantigi ve mevcut namaz kayitlari.
+- Supabase istemci baglantisi, hesaplar ve mevcut kullanici verileri; veritabaninda veya tablolarda degisiklik yapilmaz.
+- Takva Ligi, kullanici profilleri, namaz/nafile takip alanlari.
+- Uygulama ikonlari, tema gorselleri, 3B rehber gorselleri ve kaynak/lisans dosyalari.
 
 YUKLEME
 - ZIP dosyasini bilgisayarda ayiklayin.
-- Icindeki tum dosyalari GitHub deposunun main dalindaki kok dizine yukleyin; mevcut dosyalarin yerine guncel surumleri koyun.
+- Icindeki tum dosyalari GitHub deposunun main dalindaki kok dizine yukleyin; mevcut dosyalarin yerini guncel surumler alsin.
 - ZIP dosyasini tek basina GitHub'a yuklemek yeterli degildir.
+- Yukledikten sonra version.json, index.html, sw.js ve manifest.webmanifest dosyalarinin 10.3.5 oldugunu kontrol edin.
+
+TEST SINIRI
+- Paket HTML/JS soz dizimi, JSON, yerel dosya referanslari, dil kodu sayisi, sayfa hedefleri ve ZIP butunlugu icin statik kontrollerden gecirilir.
+- Bu oturumda gercek tarayici/PWA uc-uca testi tamamlanamadi; yayim sonrasi kurulu uygulamada guncelleme karti, yenileme ve veri korunumu ayrica test edilmelidir.
+- Supabase RLS ve RPC izinleri, yalnizca istemci paketinden dogrulanamaz; Supabase SQL Editor veya Dashboard uzerinden ayri denetlenmelidir.
+- Tum 60 dilde ceviri paketi bu surumde tamamlanmis degildir.
