@@ -1,13 +1,14 @@
 {
-  "version": "10.3.6",
+  "version": "10.3.8",
   "name": "Namaz Vakti GEN",
   "released": "2026-12-30",
-  "mandatory": false,
+  "mandatory": true,
+  "update_mode": "button-confirmed-service-worker-migration",
   "notes": [
-    "Güncelleme artık kullanıcı onayı olmadan etkinleşmez.",
-    "Yeni sürüm ayrı bir yayın yolunda önbelleğe alınır; eski sürüm kullanıcı Güncelle düğmesine basana kadar çalışmaya devam eder.",
-    "İndirme tamamlanınca yeni sürüm beklemede kalır. Yalnızca Güncelle düğmesi servis çalışanını etkinleştirir.",
-    "Yeni sürüme geçiş sırasında önceki sürümün önbelleği, onay verilmeden silinmez.",
-    "Yeni ziyaretçiler ilk kurulumda güncel sürümü alır; bu, eski sürümden güncelleme sayılmaz."
+    "10.3.8 sürümü kök dizindeki index.html üzerinden çalışır; ayrı releases/ sürüm klasörü kullanılmaz.",
+    "Yeni sürüm arka planda kontrol edilir ve indirilir; mevcut uygulama Güncelle düğmesine basılana kadar çalışmaya devam eder.",
+    "Güncelle düğmesi yeni servis çalışanını etkinleştirir ve uygulamayı yeni sürüme geçirir.",
+    "Etkinleştirme sırasında yalnızca bu projeye ait eski uygulama önbellekleri temizlenir.",
+    "Uygulama verileri ve hesap bilgileri silinmez."
   ]
 }

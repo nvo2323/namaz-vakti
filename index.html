@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Namaz Vakti GEN">
-<link rel="manifest" href="releases/10.3.6/manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Namaz Vakti GEN | İbadet ve Öğrenme Uygulaması</title>
@@ -281,7 +281,7 @@ body{background-attachment:fixed}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-/* Namaz Vakti GEN 10.3.6: ilk açılış kişiselleştirme ve dil seçimi */
+/* Namaz Vakti GEN 10.3.8: ilk açılış kişiselleştirme ve dil seçimi */
 html.nvo-needs-onboarding,html.nvo-needs-onboarding body{overflow:hidden}
 html.nvo-needs-onboarding body>header,html.nvo-needs-onboarding body>main,html.nvo-needs-onboarding body>footer{visibility:hidden!important}
 .first-run-overlay{display:none;position:fixed;inset:0;z-index:10000;place-items:center;padding:20px;background:rgba(5,20,16,.94);overflow-y:auto}
@@ -302,7 +302,7 @@ html.nvo-lang-pending body>header,html.nvo-lang-pending body>main,html.nvo-lang-
 @media(max-width:520px){.first-run-overlay{padding:12px}.first-run-card{border-radius:19px}}
 
 
-/* Namaz Vakti GEN 10.3.6 - yeni öğrenme alanları ve kişiselleştirme */
+/* Namaz Vakti GEN 10.3.8 - yeni öğrenme alanları ve kişiselleştirme */
 .logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
 .background-customizer{margin:16px 0 4px;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel2)}
 .background-customizer h4{margin:0 0 7px;color:var(--text)}
@@ -398,7 +398,7 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
 @media(prefers-reduced-motion:reduce){.prayer-guide-visual img,.forced-update-progress span{animation:none}}
 
 
-/* 10.3.6 — mavi tema, yüksek kontrast ve hafif arayüz */
+/* 10.3.8 — mavi tema, yüksek kontrast ve hafif arayüz */
 :root{--bg:#0b1930;--panel:#132849;--panel2:#1b365d;--green:#2d6eb0;--gold:#a9c9ef;--text:#f6f9ff;--muted:#c2d1e5;--line:#3a587c;--danger:#ffb2b2}
 html[data-theme="light"]{--bg:#edf3fb;--panel:#fff;--panel2:#e7eff9;--green:#245d9c;--gold:#245d9c;--text:#172b46;--muted:#425b78;--line:#c7d6e8}
 html[data-theme="dark"] body{background:linear-gradient(145deg,#08162c,#102747 65%,#0b1930)!important}
@@ -471,7 +471,7 @@ html[data-theme="friday"] .hijri-day-detail,html[data-theme="friday"] .calendar-
 html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-weekday{color:#245d9c!important}
 
 
-/* 10.3.6-r1: Renkli zeminlerde kapsül etiketleri ve durum metinleri yüksek kontrastlı olsun. */
+/* 10.3.8-r1: Renkli zeminlerde kapsül etiketleri ve durum metinleri yüksek kontrastlı olsun. */
 .hero .app-chip,
 .hero .app-chip * { color: #ffffff !important; }
 .hero .app-chip {
@@ -1049,7 +1049,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.6 · Güncelleme denetimi</p>
+        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.8 · Güncelleme denetimi</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -1247,7 +1247,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
 
 </main>
 
-<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.6 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.8 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
@@ -1374,7 +1374,7 @@ const EN_TEXT={
 "Avatarını dilediğin zaman buradan değiştirebilirsin. Gerçek adını veya e-posta adresini lig adı olarak kullanma.":"You can change your avatar here at any time. Do not use your real name or email address as your league name.",
 "5, 6, 7 ve 8. sınıflar için sınıf düzeyine uygun 20 soruluk yazılı provası. Yalnızca sınıfını seç; ad, okul veya başka kişisel bilgi istenmez.":"A 20-question practice exam for grades 5, 6, 7 and 8, adapted to each grade level. Select only your grade; no name, school or other personal information is requested.",
 "Bu hafta güzel ahlak konusunda öğrendiğin bir davranışı not et. Bu alan kişisel not olarak cihazında saklanır.":"Write down one good-character practice you learned this week. This note is stored on your device.",
-"Namaz Vakti GEN · Sürüm 10.3.6 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.6 · Update checker"
+"Namaz Vakti GEN · Sürüm 10.3.8 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.8 · Update checker"
 };
 const originalTextNodes=new WeakMap();
 const originalAttributes=new WeakMap();
@@ -2478,7 +2478,7 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.6";
+const APP_VERSION="10.3.8";
 // Existing installations keep their current controller until the user presses Update.
 // Only a first-time visit with no prior service worker reloads once after initial control.
 const hadControllerAtStartup=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);

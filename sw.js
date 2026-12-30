@@ -1,9 +1,9 @@
-/* Namaz Vakti GEN 10.3.6 — explicit, user-approved release activation. */
-const CACHE_NAME = "namaz-vakti-gen-v10-3-6-shell";
-const RELEASE_INDEX = "./releases/10.3.6/index.html";
+/* Namaz Vakti GEN 10.3.8 — kullanıcı onaylı güncelleme. */
+const CACHE_NAME = "namaz-vakti-gen-v10-3-8-shell";
 const CORE_ASSETS = [
-  RELEASE_INDEX,
-  "./releases/10.3.6/manifest.webmanifest",
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
   "./version.json",
   "./icon.svg",
   "./icon-192.png",
@@ -21,62 +21,66 @@ const OPTIONAL_ASSETS = [
   "./tema-gece-mavisi.jpg"
 ];
 const scopeURL = new URL(self.registration.scope);
-const releaseIndexURL = new URL(RELEASE_INDEX, scopeURL);
+const cacheablePaths = new Set([...CORE_ASSETS, ...OPTIONAL_ASSETS].map(path => new URL(path, scopeURL).pathname));
 const versionURL = new URL("./version.json", scopeURL);
-const cacheablePaths = new Set([...CORE_ASSETS, ...OPTIONAL_ASSETS].map(path =>
-  new URL(path, scopeURL).pathname
-));
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    try {
-      const requests = CORE_ASSETS.map(path => new Request(new URL(path, scopeURL), { cache: "reload" }));
-      await cache.addAll(requests);
-    } catch (error) {
-      await caches.delete(CACHE_NAME);
-      throw error;
-    }
+    const requests = CORE_ASSETS.map(path => new Request(new URL(path, scopeURL), { cache: "reload" }));
+    await cache.addAll(requests);
     await Promise.all(OPTIONAL_ASSETS.map(async path => {
       try {
         const request = new Request(new URL(path, scopeURL), { cache: "reload" });
         const response = await fetch(request);
         if (response.ok && response.type !== "opaque") await cache.put(request, response);
       } catch (_) {
-        // Optional local artwork cannot block the release update.
+        // İsteğe bağlı görsellerin indirilememesi güncellemeyi engellemez.
       }
     }));
-    // Deliberately no skipWaiting() here. Existing users stay on their active release.
+    // Yeni sürüm indirilir; etkinleştirme Güncelle düğmesine basılana kadar bekler.
   })());
 });
 
 self.addEventListener("message", event => {
   if (event.data?.type === "SKIP_WAITING") {
-    // This message is sent by the visible "Güncellemeyi yükle" button only.
     event.waitUntil(self.skipWaiting());
-  }
-  if (event.data?.type === "GET_RELEASE_VERSION" && event.ports?.[0]) {
-    event.ports[0].postMessage({ cacheName: CACHE_NAME });
   }
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
-    // Activation only occurs on first install or after an explicit user approval.
     const keys = await caches.keys();
     await Promise.all(keys
       .filter(key => (key.startsWith("namaz-vakti-okul-") || key.startsWith("namaz-vakti-gen-")) && key !== CACHE_NAME)
       .map(key => caches.delete(key)));
     await self.clients.claim();
+    // Açık eski uygulama sekmelerini yeni kök index.html dosyasına geçir.
+    const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    await Promise.all(clients.map(async client => {
+      try {
+        const clientURL = new URL(client.url);
+        if (clientURL.origin === scopeURL.origin && clientURL.href.startsWith(scopeURL.href)) {
+          await client.navigate(client.url);
+        }
+      } catch (_) {
+        // Tek bir sekmenin yenilenememesi diğer kullanıcıların geçişini durdurmaz.
+      }
+    }));
   })());
+});
+
+self.addEventListener("message", event => {
+  if (event.data?.type === "GET_RELEASE_VERSION" && event.ports?.[0]) {
+    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.8" });
+  }
 });
 
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith("/sw.js")) return;
+  if (url.origin !== self.location.origin || url.pathname.endsWith("/sw.js")) return;
 
   if (url.pathname === versionURL.pathname) {
     event.respondWith(fetch(new Request(request, { cache: "no-store" })));
@@ -86,12 +90,9 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
-      const cachedRelease = await cache.match(releaseIndexURL);
-      if (cachedRelease) return cachedRelease;
-      // The release page is mandatory at install time; this is a defensive fallback.
-      const response = await fetch(new Request(releaseIndexURL, { cache: "no-store" }));
-      if (response.ok) await cache.put(releaseIndexURL, response.clone());
-      return response;
+      const cached = await cache.match(new URL("./index.html", scopeURL));
+      if (cached) return cached;
+      return fetch(new Request(request, { cache: "no-store" }));
     })());
     return;
   }

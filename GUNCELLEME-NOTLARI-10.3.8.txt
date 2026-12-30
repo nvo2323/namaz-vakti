@@ -1,0 +1,10 @@
+NAMAZ VAKTI GEN 10.3.8 — TEK DAL + GÜNCELLE BUTONU
+
+- Yayın kaynağı yalnızca main dalıdır.
+- .github/workflows/static.yml GitHub Pages dağıtımını GitHub Actions ile yapar.
+- Ayrı releases/ sürüm klasörü ve eski dağıtım düzeni pakette bulunmaz.
+- Yeni sürüm kontrolü/indirmesi arka planda yapılır; kullanıcı Güncelle düğmesine basmadan mevcut uygulama değiştirilmez.
+- Güncelle düğmesi yeni servis çalışanını etkinleştirir ve uygulamayı yeniler.
+- Uygulama verileri ve hesap bilgileri temizlenmez.
+
+GitHub'a ZIP'in içeriğini, klasör yapısını koruyarak main dalının köküne yükleyin.
