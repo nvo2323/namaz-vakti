@@ -1,6 +1,0 @@
-Namaz Vakti GEN 10.3.6
-
-- Yeni sürüm, kullanıcı Güncelle düğmesine basana kadar etkinleştirilmez.
-- Eski sürüm, onay verilene kadar kullanılabilir kalır.
-- Yeni uygulama dosyası releases/10.3.6/index.html yolundadır.
-- Güncelleme kartı isteğe bağlıdır; kullanıcı güncellemeyi erteleyebilir.
