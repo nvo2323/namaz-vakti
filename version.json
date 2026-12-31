@@ -1,15 +1,15 @@
 {
-  "version": "10.3.12",
+  "version": "10.3.14",
   "name": "Namaz Vakti GEN",
   "released": "2026-12-31",
   "mandatory": true,
   "update_mode": "button-confirmed-service-worker-migration",
   "notes": [
-    "Namaz vakitleri sayacının üstünde sıradaki vakit adı ayrı ve belirgin olarak gösterilir.",
-    "Risaleler için uygulama içinde açılan yerel okuma ekranı eklendi; yazı boyutu büyütülebilir, küçültülebilir ve varsayılana döndürülebilir.",
-    "İzinli TXT metinleri yalnızca kullanıcının cihazındaki IndexedDB yerel deposunda saklanır; sunucuya veya Supabase hesabına gönderilmez.",
-    "Sözlükteki seçilmiş kelimeler metin içinde vurgulanır; üzerine gelindiğinde veya dokunulduğunda Türkçe açıklaması gösterilir. İngilizce arayüzde açıklamaların İngilizce karşılığı bulunur.",
-    "Tam kitap metinleri bu pakete kopyalanmamıştır; yayın/çoğaltma izni doğrulanmış metinler gerektiğinde eklenebilir.",
-    "Önceki namaz vakitleri, hesaplar, kayıtlar, AI Worker bağlantısı ve uygulama özellikleri korunmuştur."
+    "Takva Ligi ortak sıralaması aylık ilk 100 katılımcıyı gösterecek şekilde güncellendi; yalnızca takma ad, avatar ve toplam sayı RPC üzerinden sunulur.",
+    "Takva Ligi SQL güncellemesi, herkese yalnızca sıralamayı okuma izni verir; hesap kimliği, e-posta ve ayrıntılı namaz kayıtları açılmaz.",
+    "Günün hadisi ve günün kıssası, Türkiye saatine göre her gün değişen sabit bir içerik olarak gösterilir; kaynak ve derece/ayet bilgileri eklenmiştir.",
+    "Ramazan Bayramı, Kurban Bayramı ve arife günleri Hicrî takvimde işaretlenir; ana sayfada bayram mesajı gösterilir.",
+    "1 Ocak boyunca ekranda yalnızca istenen özel mesaj gösterilir; 2 Ocak'ta uygulama normal görünümüne döner.",
+    "Sıradaki namaz vakti satırı ve Risaleler için uygulama içi TXT okuyucu korunmuştur."
   ]
 }

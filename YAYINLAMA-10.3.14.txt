@@ -1,0 +1,16 @@
+NAMAZ VAKTI GEN v10.3.14 — YAYINLAMA NOTU
+
+GITHUB PAGES
+1. ZIP dosyasını bilgisayarında bir klasöre çıkar.
+2. Çıkan içeriğin içindeki index.html, sw.js, manifest.webmanifest, version.json, ikonları, görselleri ve klasörleri GitHub deposunun main dalının köküne yükle.
+3. Klasör yapısını bozma; risaleler, cloudflare ve supabase klasörlerini kendi klasörleriyle birlikte tut.
+4. ZIP dosyasının kendisini site köküne koyman gerekmez. ZIP'in içeriğini yükle.
+
+TAKVA LİGİ VERİTABANI
+- Herkese açık aylık sıralamanın çalışması için supabase/Takva-Ligi-Herkese-Acik-Aylik-Siralama.sql dosyasını Supabase Dashboard > SQL Editor bölümünde bir kez çalıştır.
+- Bu SQL, kişisel tablolara anonim SELECT izni vermez; yalnızca güvenli sıralama RPC'sini herkese açar.
+- Veritabanı adımı yapılmadan sayfa dosyaları tek başına Supabase fonksiyonunu güncelleyemez.
+
+RİSALELER
+- Beş TXT dosyası okuyucunun yerel dosya yuvalarıdır; bu pakette tam kitap metni yoktur.
+- Doğrulanmış ve uygulamada yayımlama izni bulunan metinler olmadan kitap metinleri eklenmemiştir.

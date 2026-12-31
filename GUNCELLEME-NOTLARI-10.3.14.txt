@@ -1,0 +1,19 @@
+NAMAZ VAKTİ GEN · v10.3.14
+
+YENİLİKLER
+- Takva Ligi ortak sıralaması herkes tarafından görülebilir; yalnızca seçilen takma ad, avatar ve aylık K.N. toplamı gösterilir.
+- Aylık sıralama, en fazla 100 katılımcıyı listeler; veritabanı tetikleyicisi 100 aktif kişi sınırını uygular.
+- E-posta, kullanıcı kimliği ve günlük namaz ayrıntıları ortak tabloya aktarılmaz. RLS ile kişisel kayıtlar kullanıcıya özel kalır.
+- Supabase için `supabase/Takva-Ligi-Herkese-Acik-Aylik-Siralama.sql` dosyası eklendi. Bu SQL bir kez Supabase SQL Editor'de çalıştırılmalıdır.
+- Günün hadisi ve günün kıssası, Türkiye tarihine göre her gün değişir ve gün boyunca sabit kalır. Hadislerin kaynakları/dereceleri ve kıssaların Kur'an ayet referansları gösterilir.
+- Ramazan Bayramı, Kurban Bayramı ve arife günleri Hicrî takvimde işaretlenir.
+- 1 Ocak'ta yalnızca istenen özel mesaj tam ekran görünür; 2 Ocak'ta uygulama normal açılır.
+- Önceki sıradaki namaz satırı ve uygulama içi Risaleler okuyucusu korunur.
+
+DİNİ İÇERİK NOTU
+- Hadisler, kaynaklarında yer alan rivayetlere bağlı kısa özgün anlam özetleridir; birebir tercüme iddiası taşımaz.
+- Kıssalar Kur'an ayetlerine dayalı özetlerdir; kaynağı belirtilmeyen hikâye veya uydurma rivayet eklenmemiştir.
+- Risaleler klasöründeki TXT dosyaları yer tutucudur. Tam eser metinleri ancak doğrulanmış yayın/dağıtım izniyle eklenebilir.
+
+KORUNANLAR
+- Namaz vakitleri, kıble, Hicrî takvim, hesaplar, kişisel namaz/nafile kayıtları, AI Worker ve diğer uygulama sayfaları.

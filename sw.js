@@ -1,5 +1,5 @@
-/* Namaz Vakti GEN 10.3.12 — kullanıcı onaylı güncelleme. */
-const CACHE_NAME = "namaz-vakti-gen-v10-3-12-shell";
+/* Namaz Vakti GEN 10.3.14 — kullanıcı onaylı güncelleme. */
+const CACHE_NAME = "namaz-vakti-gen-v10-3-14-shell";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,7 +7,12 @@ const CORE_ASSETS = [
   "./version.json",
   "./icon.svg",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./risaleler/sozler.txt",
+  "./risaleler/mektubat.txt",
+  "./risaleler/lemalar.txt",
+  "./risaleler/sualar.txt",
+  "./risaleler/asa-yi-musa.txt"
 ];
 const OPTIONAL_ASSETS = [
   "./rehber-3d.png",
@@ -72,7 +77,7 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("message", event => {
   if (event.data?.type === "GET_RELEASE_VERSION" && event.ports?.[0]) {
-    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.12" });
+    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.14" });
   }
 });
 
@@ -81,6 +86,23 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.endsWith("/sw.js")) return;
+
+  const risalePath = url.pathname.includes("/risaleler/");
+  if (risalePath) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const fresh = await fetch(new Request(request, { cache: "no-store" }));
+        if (fresh.ok && fresh.type !== "opaque") await cache.put(request, fresh.clone());
+        return fresh;
+      } catch (_) {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        return new Response("Risaleler metin dosyası bulunamadı.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      }
+    })());
+    return;
+  }
 
   if (url.pathname === versionURL.pathname) {
     event.respondWith(fetch(new Request(request, { cache: "no-store" })));

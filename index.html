@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#edf3fb">
-<meta name="application-name" content="Namaz Vakti GEN v10.3.12">
+<meta name="application-name" content="Namaz Vakti GEN v10.3.14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Namaz Vakti GEN">
@@ -281,7 +281,7 @@ body{background-attachment:fixed}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-/* Namaz Vakti GEN 10.3.12: ilk açılış kişiselleştirme ve dil seçimi */
+/* Namaz Vakti GEN 10.3.14: ilk açılış kişiselleştirme ve dil seçimi */
 html.nvo-needs-onboarding,html.nvo-needs-onboarding body{overflow:hidden}
 html.nvo-needs-onboarding body>header,html.nvo-needs-onboarding body>main,html.nvo-needs-onboarding body>footer{visibility:hidden!important}
 .first-run-overlay{display:none;position:fixed;inset:0;z-index:10000;place-items:center;padding:20px;background:rgba(5,20,16,.94);overflow-y:auto}
@@ -302,7 +302,7 @@ html.nvo-lang-pending body>header,html.nvo-lang-pending body>main,html.nvo-lang-
 @media(max-width:520px){.first-run-overlay{padding:12px}.first-run-card{border-radius:19px}}
 
 
-/* Namaz Vakti GEN 10.3.12 - yeni öğrenme alanları ve kişiselleştirme */
+/* Namaz Vakti GEN 10.3.14 - yeni öğrenme alanları ve kişiselleştirme */
 .logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
 .background-customizer{margin:16px 0 4px;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel2)}
 .background-customizer h4{margin:0 0 7px;color:var(--text)}
@@ -398,7 +398,7 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
 @media(prefers-reduced-motion:reduce){.prayer-guide-visual img,.forced-update-progress span{animation:none}}
 
 
-/* 10.3.12 — mavi tema, yüksek kontrast ve hafif arayüz */
+/* 10.3.14 — mavi tema, yüksek kontrast ve hafif arayüz */
 :root{--bg:#0b1930;--panel:#132849;--panel2:#1b365d;--green:#2d6eb0;--gold:#a9c9ef;--text:#f6f9ff;--muted:#c2d1e5;--line:#3a587c;--danger:#ffb2b2}
 html[data-theme="light"]{--bg:#edf3fb;--panel:#fff;--panel2:#e7eff9;--green:#245d9c;--gold:#245d9c;--text:#172b46;--muted:#425b78;--line:#c7d6e8}
 html[data-theme="dark"] body{background:linear-gradient(145deg,#08162c,#102747 65%,#0b1930)!important}
@@ -471,7 +471,7 @@ html[data-theme="friday"] .hijri-day-detail,html[data-theme="friday"] .calendar-
 html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-weekday{color:#245d9c!important}
 
 
-/* 10.3.12-r1: Renkli zeminlerde kapsül etiketleri ve durum metinleri yüksek kontrastlı olsun. */
+/* 10.3.14-r1: Renkli zeminlerde kapsül etiketleri ve durum metinleri yüksek kontrastlı olsun. */
 .hero .app-chip,
 .hero .app-chip * { color: #ffffff !important; }
 .hero .app-chip {
@@ -482,6 +482,33 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
 /* Yanlış cevap durumu koyu kırmızı zeminde de okunaklı kalır. */
 .exam-option.wrong,
 .exam-option.wrong * { color: #ffffff !important; }
+
+/* v10.3.14: özel gün, günlük içerik ve yeni yıl görünümü */
+#newYearScreen[hidden]{display:none!important}
+#newYearScreen{display:none;position:fixed;inset:0;z-index:999999;background:#071b17;color:#f5f1e7;align-items:center;justify-content:center;text-align:center;padding:28px;font-family:inherit}
+body.new-year-active>#newYearScreen{display:flex}
+body.new-year-active>:not(#newYearScreen){display:none!important}
+.new-year-message{max-width:900px;font-size:clamp(26px,5vw,48px);font-weight:850;line-height:1.45;letter-spacing:.01em}
+.religious-holiday-banner{grid-column:1/-1;padding:17px 19px;border:1px solid #d4ad5d;border-radius:16px;background:linear-gradient(135deg,#fff7df,#f0dfb6);color:#46320d;box-shadow:0 8px 24px #6b4d161c}
+.religious-holiday-banner strong{display:block;font-size:19px;margin-bottom:5px}
+.religious-holiday-banner p{margin:0;line-height:1.6;color:#58461f}
+.religious-holiday-banner.kurban{background:linear-gradient(135deg,#e8f6ed,#c9e6d1);border-color:#78ad8b;color:#173f2a}
+.religious-holiday-banner.kurban p{color:#28533a}
+.daily-wisdom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.daily-wisdom-card{padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+.daily-wisdom-card h4{margin:0 0 8px;color:var(--text)}
+.daily-wisdom-card .daily-body{font-size:15px;line-height:1.75;margin:0 0 10px;color:var(--text)}
+.daily-wisdom-card .daily-source{font-size:12px;line-height:1.55;color:var(--muted)}
+.daily-wisdom-card a{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.daily-date-label{font-size:12px;color:var(--muted);margin:-4px 0 12px}
+.calendar-day.holiday-day{border-color:#c99b42;background:#fff5d9;color:#4b350b}
+.calendar-day.holiday-day.kurban{border-color:#58a078;background:#e9f7ee;color:#16482d}
+.calendar-holiday-tag{display:block;margin-top:3px;font-size:9px;font-weight:800;line-height:1.1;color:#76530c}
+.calendar-day.holiday-day.kurban .calendar-holiday-tag{color:#20623c}
+html[data-theme="dark"] .calendar-day.holiday-day{background:#5a4720;color:#fff1c9}
+html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;color:#e4ffec}
+@media(max-width:700px){.daily-wisdom-grid{grid-template-columns:1fr}}
+
 </style>
 <script>
 /* Sürüm bilgisi erken alınır; ana sayfa gizlenmez, güncelleme kartı yükleme düğmesinin altında gösterilir. */
@@ -558,9 +585,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
 .risale-reader-top h4{margin:0;flex:1;min-width:140px;color:var(--text)}
 .risale-font-tools{display:flex;gap:6px}
 .risale-font-tools .btn{min-width:42px;padding:8px 10px}
-.risale-import-box{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg,transparent)}
-.risale-import-box label{display:block;margin-bottom:8px;color:var(--text)}
-.risale-import-box input[type=file]{max-width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
+.risale-source-box{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg,transparent)}
 .risale-reader-note{font-size:12px;line-height:1.55;color:var(--muted);margin:7px 0}
 .risale-reader-text{--risale-font-size:18px;margin:14px 0;padding:18px;min-height:220px;max-height:65vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg,transparent);color:var(--text);font-size:var(--risale-font-size);line-height:1.95;white-space:normal;overflow-wrap:anywhere}
 .risale-reader-text p{margin:0 0 1em;white-space:pre-wrap}
@@ -575,6 +600,9 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
 
 </head>
 <body>
+<div id="newYearScreen" hidden aria-live="polite">
+  <div class="new-year-message">Bacadan gelen sizin olsun Miraç'tan gelen bize Yeter</div>
+</div>
 
 <div class="first-run-overlay" id="firstRunSetup" role="dialog" aria-modal="true" aria-labelledby="firstRunTitle">
   <div class="first-run-card">
@@ -622,7 +650,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
   </section>
   <div class="brand">
     <div class="logo"><img src="icon.svg" alt="Namaz Vakti GEN logosu"></div>
-    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.12</span></h1><small>İbadet ve öğrenme alanı</small></div>
+    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.14</span></h1><small>İbadet ve öğrenme alanı</small></div>
   </div>
   <div class="header-date-wrap"><div class="header-date" id="headerDate">Tarih yükleniyor</div><div class="header-date hijri-header-date" id="headerHijriDate">Hicrî tarih yükleniyor</div></div>
 </header>
@@ -646,7 +674,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
               </div>
             </div>
             <p id="forcedUpdateMessage">Yeni sürüm yüklenmeye hazır.</p>
-            <h3 class="forced-update-notes-title" id="forcedUpdateNotesTitle">Yenilikler · 10.3.12</h3><ul class="forced-update-notes" id="forcedUpdateNotes"><li>Namaz geri sayımının üstünde sıradaki vakit adı gösterilir.</li><li>Risaleler için uygulama içi yerel okuyucu eklendi.</li><li>Yazı boyutu ayarı, izinli TXT içe aktarma ve seçilmiş kelimeler için sözlük desteği eklendi.</li><li>Yerel kitap metinleri bu cihazda tutulur; sunucuya gönderilmez.</li></ul>
+            <h3 class="forced-update-notes-title" id="forcedUpdateNotesTitle">Yenilikler · 10.3.14</h3><ul class="forced-update-notes" id="forcedUpdateNotes"><li>Takva Ligi aylık ilk 100 sıralaması herkese görünür; kişisel namaz kayıtları paylaşılmaz.</li><li>Günün hadisi ve günün kıssası kaynaklarıyla birlikte her gün değişir.</li><li>Ramazan Bayramı, Kurban Bayramı ve arife günleri takvimde işaretlenir.</li><li>1 Ocak boyunca yalnızca özel mesaj görünür; 2 Ocak’ta uygulama normale döner.</li><li>Sıradaki namaz vakti etiketi ve uygulama içi Risaleler okuyucusu korunmuştur.</li></ul>
             <div class="forced-update-progress" id="forcedUpdateProgress" hidden><span></span></div>
             <p id="forcedUpdateStatus" class="forced-update-status" role="status" aria-live="polite">Yeni sürüm kontrol edildi.</p>
             <button type="button" class="btn gold" id="retryForcedUpdate">⬇ Güncellemeyi yükle</button>
@@ -690,6 +718,10 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
       <button type="button" class="home-shortcut" data-page="league"><span class="shortcut-icon" aria-hidden="true">🏆</span><span class="shortcut-label">Takva Ligi</span><span class="shortcut-caption">İlerlemeni takip et</span></button>
     </section>
     <div class="grid">
+      <div class="religious-holiday-banner" id="religiousHolidayBanner" hidden aria-live="polite">
+        <strong id="religiousHolidayTitle"></strong>
+        <p id="religiousHolidayMessage"></p>
+      </div>
       <div class="panel">
         <h3>📍 Konumunu seç</h3>
         <p>İl ve ilçeni seçerek bulunduğun bölgenin namaz vakitlerini görüntüle.</p>
@@ -741,6 +773,25 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
         <h3>📖 Günün Hatırlatması</h3>
         <p>Bakara 153, sabır ve namazla yardım istemeyi ve sabredenlerin Allah'ın rahmet ve desteğiyle birlikte olduğunu hatırlatır.</p>
         <div class="source">Özgün anlam özeti · Bakara Suresi, 153</div>
+      </div>
+      <div class="panel full" id="dailyWisdomPanel">
+        <h3>🌿 Günün Hadisi ve Günün Kıssası</h3>
+        <p class="daily-date-label" id="dailyWisdomDate">Günün içerikleri hazırlanıyor…</p>
+        <div class="daily-wisdom-grid">
+          <article class="daily-wisdom-card">
+            <h4>📜 Günün Hadisi</h4>
+            <p class="daily-body" id="dailyHadithText">Hadis yükleniyor…</p>
+            <div class="daily-source" id="dailyHadithSource"></div>
+            <a id="dailyHadithLink" href="https://sunnah.com/" target="_blank" rel="noopener noreferrer">Hadis kaynağını aç ↗</a>
+          </article>
+          <article class="daily-wisdom-card">
+            <h4>📚 Günün Kıssası</h4>
+            <p class="daily-body" id="dailyQissaText">Kıssa yükleniyor…</p>
+            <div class="daily-source" id="dailyQissaSource"></div>
+            <a id="dailyQissaLink" href="https://kuran.diyanet.gov.tr/" target="_blank" rel="noopener noreferrer">Kur'an kaynağını aç ↗</a>
+          </article>
+        </div>
+        <p class="daily-date-label">Hadis açıklamaları kaynakları belirtilen özgün anlam özetleridir. Kıssalar Kur'an ayetlerine dayalı kısa özetlerdir; uydurma rivayet eklenmez.</p>
       </div>
       <div class="panel full">
         <h3>📊 Günlük Gelişim Özeti</h3>
@@ -1007,6 +1058,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
         <button class="btn secondary" id="calendarNext" aria-label="Sonraki ay">›</button>
       </div>
       <div class="calendar-grid" id="calendarGrid"></div>
+      <p class="daily-date-label">Ramazan Bayramı ve Kurban Bayramı günleri Hicrî takvime göre işaretlenir. Hilâl/yerel resmî takvim farklılıkları nedeniyle tarih bir gün değişebilir.</p>
       <div class="article" id="calendarDayInfo"><h4>Gün seç</h4><p class="meaning">Takvimden bir tarih seç.</p></div>
     </div>
   </section>
@@ -1101,7 +1153,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.12 · Güncelleme denetimi</p>
+        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.14 · Güncelleme denetimi</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -1172,13 +1224,13 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
   <section class="page" id="risale">
     <div class="panel risale-panel">
       <h3>📚 Risale-i Nur Kütüphanesi</h3>
-      <p>Kitaplar bu bölümde, uygulamanın kendi okuma ekranında açılır. Metin dosyaları bu cihazda saklanır; herhangi bir sunucuya veya hesaba gönderilmez.</p>
+      <p>Kitaplar doğrudan Namaz Vakti GEN uygulamasının içindeki okuyucuda açılır. Metinler, uygulama paketindeki <code>risaleler</code> klasöründen okunur; harici bir okuma sitesine yönlendirme yapılmaz.</p>
       <div class="risale-grid">
-        <article class="risale-book"><div class="risale-book-mark">01</div><div class="risale-book-content"><h4>Sözler</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sozler">Bu cihazda metin yok</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sozler">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">02</div><div class="risale-book-content"><h4>Mektubat</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-mektubat">Bu cihazda metin yok</span><button class="btn secondary risale-read-link" type="button" data-risale-open="mektubat">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">03</div><div class="risale-book-content"><h4>Lem'alar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-lemalar">Bu cihazda metin yok</span><button class="btn secondary risale-read-link" type="button" data-risale-open="lemalar">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">04</div><div class="risale-book-content"><h4>Şualar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sualar">Bu cihazda metin yok</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sualar">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">05</div><div class="risale-book-content"><h4>Asâ-yı Mûsâ</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-asa">Bu cihazda metin yok</span><button class="btn secondary risale-read-link" type="button" data-risale-open="asa">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">01</div><div class="risale-book-content"><h4>Sözler</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sozler">Paket içindeki TXT dosyasından açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sozler">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">02</div><div class="risale-book-content"><h4>Mektubat</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-mektubat">Paket içindeki TXT dosyasından açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="mektubat">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">03</div><div class="risale-book-content"><h4>Lem'alar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-lemalar">Paket içindeki TXT dosyasından açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="lemalar">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">04</div><div class="risale-book-content"><h4>Şualar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sualar">Paket içindeki TXT dosyasından açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sualar">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">05</div><div class="risale-book-content"><h4>Asâ-yı Mûsâ</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-asa">Paket içindeki TXT dosyasından açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="asa">Uygulamada oku</button></div></article>
       </div>
 
       <section class="risale-reader" id="risaleReader" hidden aria-labelledby="risaleReaderTitle">
@@ -1187,29 +1239,24 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
           <h4 id="risaleReaderTitle">Kitap okuyucu</h4>
           <div class="risale-font-tools" aria-label="Yazı boyutu">
             <button type="button" class="btn secondary" id="risaleFontDown" aria-label="Yazıyı küçült">A−</button>
-            <button type="button" class="btn secondary" id="risaleFontReset">A</button>
+            <button type="button" class="btn secondary" id="risaleFontReset" aria-label="Varsayılan yazı boyutu">A</button>
             <button type="button" class="btn secondary" id="risaleFontUp" aria-label="Yazıyı büyüt">A+</button>
           </div>
         </div>
-        <div class="risale-import-box">
-          <label for="risaleTextFile"><strong>Bu kitaba ait izinli metin dosyasını (.txt) bu cihaza ekle</strong></label>
-          <input id="risaleTextFile" type="file" accept=".txt,text/plain">
-          <p class="risale-reader-note">Dosya yalnızca bu tarayıcıdaki yerel depoya kaydedilir. Sunucuya, Supabase'e veya AI hizmetine gönderilmez. Yalnızca uygulamada kullanma iznine sahip olduğun metinleri ekle.</p>
-          <p class="status" id="risaleReaderStatus" role="status" aria-live="polite">Bu kitap için henüz yerel metin yok.</p>
+        <div class="risale-source-box">
+          <p class="risale-reader-note">Bu eser, ZIP paketindeki <code>risaleler/</code> klasöründe bulunan kendi TXT dosyasından açılır. Metin dosyaları UTF-8 kodlamasında olmalıdır.</p>
+          <p class="status" id="risaleReaderStatus" role="status" aria-live="polite">Kitap metni yükleniyor…</p>
         </div>
         <div class="risale-reader-text" id="risaleReaderText" tabindex="0" dir="auto" aria-live="polite">
-          <p>Okumaya başlamak için bu kitaba ait izinli bir .txt dosyası seç.</p>
+          <p>Kitap metni yükleniyor…</p>
         </div>
         <div class="risale-glossary-box">
           <strong>Seçilmiş kelimelerin anlamı</strong>
-          <p class="risale-reader-note">Sözlükteki seçilmiş kelimeler metin içinde vurgulanır. Kelimenin üzerine gel veya dokun. Her kelime işaretlenmez.</p>
-          <div id="risaleGlossaryDefinition" class="risale-glossary-definition" role="status" aria-live="polite">Bir kelime seçtiğinde Türkçe anlamı burada görünür.</div>
-        </div>
-        <div class="risale-reader-footer">
-          <button type="button" class="btn secondary" id="risaleRemoveText">Bu cihazdaki kitap metnini kaldır</button>
+          <p class="risale-reader-note">Yalnızca sözlükteki bazı kelimeler vurgulanır. Vurgulu kelimenin üzerine gel veya dokun; anlamı burada görünür.</p>
+          <div id="risaleGlossaryDefinition" class="risale-glossary-definition" role="status" aria-live="polite">Bir kelime seçtiğinde anlamı burada görünür.</div>
         </div>
       </section>
-      <div class="ai-notice risale-notice"><strong>Metin doğruluğu ve kullanım izni:</strong> Said Nursî'nin eserlerinin tam metinleri, yayın/çoğaltma izni doğrulanmadan pakete kopyalanmaz. Türkiye'deki genel koruma süresi eser sahibinin ölümünden itibaren 70 yıldır. Bu sürüm, izinli metin dosyalarını uygulama içindeki okuyucuda açmak için hazırlanmıştır. Kitap metni eklenene kadar eserler boş veya yapay zekâ tarafından tamamlanmış içerikle doldurulmaz.</div>
+      <div class="ai-notice risale-notice"><strong>Metin dosyalarının yeri:</strong> TXT dosyaları bu projenin geliştiricisi tarafından ZIP'in içindeki <code>risaleler/</code> klasörüne konur. Dosya adları ve yükleme açıklaması klasördeki <code>README.txt</code> içindedir. Uygulama ziyaretçiden dosya seçmesini veya yüklemesini istemez. Tam metinler, doğruluğu ve uygulamada yayımlama izni kontrol edildikten sonra eklenmelidir.</div>
     </div>
   </section>
   <section class="page" id="progress">
@@ -1274,7 +1321,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
   <section class="page" id="league">
     <div class="panel">
       <h3>🏆 Takva Ligi</h3>
-      <p>Katılım isteğe bağlıdır. Ligde yalnızca seçtiğin takma ad, avatarın ve toplam K.N. sayın görünür. Gün gün hangi namazları işaretlediğin gösterilmez.</p>
+      <p>Katılım isteğe bağlıdır. Katılımcılar aylık ilk 100 sıralamasını görebilir. Yalnızca lig takma adı, avatar ve aylık toplam K.N. görünür; e-posta, hesap kimliği ve gün gün namaz kayıtları paylaşılmaz.</p>
       <div class="article">
         <h4>Katılımcı profilin</h4>
         <div class="league-profile-grid">
@@ -1300,9 +1347,9 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
         <p class="status" id="leagueStatus" role="status" aria-live="polite">Lige katılmak için önce hesabına giriş yap. Katılım isteğe bağlıdır.</p>
       </div>
       <div class="article">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h4 style="margin:0">Katılımcı puan tablosu</h4><button class="btn secondary" type="button" id="leagueRefresh">Tabloyu yenile</button></div>
-        <p class="league-note">K.N. = Kılınan Namazlar. Toplam; Namaz Takibi'nde işaretlenen beş vakit ile Nafile Takibi'nde namaz olarak kaydedilen adetlerden hesaplanır. Yeni katılımcının sırası “-”, K.N. bilgisi henüz veri yoksa “Belirsiz” görünür.</p>
-        <div class="table-wrap"><table class="league-table"><thead><tr><th scope="col">Sıra</th><th scope="col">Katılımcı</th><th scope="col" title="Kılınan Namazlar">K.N.</th></tr></thead><tbody id="leagueTableBody"><tr><td colspan="3" class="league-note">Ortak tablo, Supabase bağlantısı ve Takva Ligi kurulumundan sonra yüklenecek.</td></tr></tbody></table></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h4 style="margin:0">🏆 Aylık sıralama · İlk 100</h4><button class="btn secondary" type="button" id="leagueRefresh">Tabloyu yenile</button></div>
+        <p class="league-note">K.N. = Kılınan Namazlar. Sıralama bu ay Namaz Takibi'nde işaretlenen beş vakit ve Nafile Takibi'ndeki namaz adetleriyle hesaplanır. Herkes sıralamayı görebilir; diğer katılımcıların hesaplarına ve ayrıntılı kayıtlarına erişemez. Tablo en fazla 100 gönüllü katılımcıyı listeler.</p>
+        <div class="table-wrap"><table class="league-table"><thead><tr><th scope="col">Sıra</th><th scope="col">Katılımcı</th><th scope="col" title="Kılınan Namazlar">K.N.</th></tr></thead><tbody id="leagueTableBody"><tr><td colspan="3" class="league-note">Aylık sıralama yükleniyor…</td></tr></tbody></table></div>
       </div>
       <div class="article"><h4>Bugünkü kişisel takip</h4><p id="leagueProgress">Bugün 0/5 vakit işaretli.</p></div>
     </div>
@@ -1357,7 +1404,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
 
 </main>
 
-<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.12 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.14 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
@@ -1484,7 +1531,7 @@ const EN_TEXT={
 "Avatarını dilediğin zaman buradan değiştirebilirsin. Gerçek adını veya e-posta adresini lig adı olarak kullanma.":"You can change your avatar here at any time. Do not use your real name or email address as your league name.",
 "5, 6, 7 ve 8. sınıflar için sınıf düzeyine uygun 20 soruluk yazılı provası. Yalnızca sınıfını seç; ad, okul veya başka kişisel bilgi istenmez.":"A 20-question practice exam for grades 5, 6, 7 and 8, adapted to each grade level. Select only your grade; no name, school or other personal information is requested.",
 "Bu hafta güzel ahlak konusunda öğrendiğin bir davranışı not et. Bu alan kişisel not olarak cihazında saklanır.":"Write down one good-character practice you learned this week. This note is stored on your device.",
-"Namaz GEN AI":"Namaz GEN AI","Risale-i Nur Kütüphanesi":"Risale-i Nur Library","DİNÎ SORU-CEVAP":"RELIGIOUS Q&A","Dini sorular için yardımcı. Büyük-küçük harf, yazım ve noktalama hataları sorun değildir; sorununu doğal şekilde yazabilirsin.":"A helper for religious questions. Capitalization, spelling and punctuation mistakes are okay; write naturally.","Tarafsızlık:":"Neutrality:","Mezhepler arasında taraf tutmaz. Görüş ayrılıklarını, biliniyorsa hangi mezhebin görüşü olduğunu belirterek açıklar. Kesin olmayan bilgiyi kesinmiş gibi sunmaz.":"It does not take sides between schools of thought. It identifies differences and labels a school when known. It does not present uncertain information as certain.","Sorun":"Your question","Soruyu gönder":"Send question","Sohbeti temizle":"Clear chat","Selam! Namaz, abdest, oruç, zekât, hac, Kur’an, hadis ve İslam tarihi gibi dinî konularda soru sorabilirsin. Yazımın veya noktalamanın kusursuz olması gerekmez.":"Hello! You can ask about prayer, ablution, fasting, charity, pilgrimage, the Quran, hadith and Islamic history. Perfect spelling or punctuation is not required.","İlk koleksiyon beş eserden oluşur. Eserlerin tam metinleri yalnızca doğruluğu ve yayın izni kontrol edilmiş dijital nüshalar bulunduğunda eklenir.":"The first collection contains five works. Full texts will be added only when a digital copy has been verified for accuracy and permission to publish.","Sözler":"The Words","Mektubat":"Letters","Lem'alar":"The Flashes","Şualar":"The Rays","Asâ-yı Mûsâ":"The Staff of Moses","Dijital okuma sayfası":"Digital reading page","Kaynakta oku ↗":"Read at source ↗","Beş eserin dijital okuma sayfalarına buradan ulaşabilirsin. Tam metinler kaynak sitede açılır; Namaz Vakti GEN metinleri kopyalamaz veya değiştirmez.":"Open the digital reading pages for these five works here. Full texts open on the source website; Namaz Vakti GEN does not copy or alter the texts.","Metin kaynağı ve doğruluk:":"Text source and accuracy:","Okuma bağlantıları Risale-i Nur Enstitüsü'nün dijital Külliyat sayfalarına gider. Enstitü, metin ve lügatçenin Yeni Asya Neşriyat'ın lügatçeli Risale-i Nur Külliyatı baskısına dayandığını belirtir. Kitap metinleri bu uygulamaya kopyalanmamıştır; kaynak sayfada kendi sunumuyla açılır. Böylece eksik veya tahminî metinler Said Nursî'ye aitmiş gibi gösterilmez.":"Reading links open the digital collection pages of the Risale-i Nur Institute. The Institute states that the text and glossary are based on Yeni Asya Neşriyat's annotated Risale-i Nur Collection edition. The book texts are not copied into this app; they open on the source site in its own presentation. Incomplete or guessed text is therefore not presented as Said Nursî's work.","Külliyatın kaynak sayfası ↗":"Collection source page ↗","Kaynak baskı:":"Source edition:","sayfa.":"pages.","Bu bölümde henüz kitap metni yoktur. Said Nursi'nin yazmadığı, eksik, tahminî veya yapay zekâ tarafından tamamlanmış metinler onun eseri olarak gösterilmeyecek. Doğrulanmış ve kullanım izni bulunan nüshalar eklenene kadar kitaplar okunabilir olarak işaretlenmez.":"No book texts are included yet. Texts not written by Said Nursi, incomplete or guessed texts, or AI-completed text will not be presented as his work. Books will remain unavailable to read until verified, permitted editions are added.","Yenilikler · 10.3.12":"What's new · 10.3.12","Namaz Vakti GEN · Sürüm 10.3.12 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.12 · Update checker"
+"Namaz GEN AI":"Namaz GEN AI","Risale-i Nur Kütüphanesi":"Risale-i Nur Library","DİNÎ SORU-CEVAP":"RELIGIOUS Q&A","Dini sorular için yardımcı. Büyük-küçük harf, yazım ve noktalama hataları sorun değildir; sorununu doğal şekilde yazabilirsin.":"A helper for religious questions. Capitalization, spelling and punctuation mistakes are okay; write naturally.","Tarafsızlık:":"Neutrality:","Mezhepler arasında taraf tutmaz. Görüş ayrılıklarını, biliniyorsa hangi mezhebin görüşü olduğunu belirterek açıklar. Kesin olmayan bilgiyi kesinmiş gibi sunmaz.":"It does not take sides between schools of thought. It identifies differences and labels a school when known. It does not present uncertain information as certain.","Sorun":"Your question","Soruyu gönder":"Send question","Sohbeti temizle":"Clear chat","Selam! Namaz, abdest, oruç, zekât, hac, Kur’an, hadis ve İslam tarihi gibi dinî konularda soru sorabilirsin. Yazımın veya noktalamanın kusursuz olması gerekmez.":"Hello! You can ask about prayer, ablution, fasting, charity, pilgrimage, the Quran, hadith and Islamic history. Perfect spelling or punctuation is not required.","İlk koleksiyon beş eserden oluşur. Eserlerin tam metinleri yalnızca doğruluğu ve yayın izni kontrol edilmiş dijital nüshalar bulunduğunda eklenir.":"The first collection contains five works. Full texts will be added only when a digital copy has been verified for accuracy and permission to publish.","Sözler":"The Words","Mektubat":"Letters","Lem'alar":"The Flashes","Şualar":"The Rays","Asâ-yı Mûsâ":"The Staff of Moses","Dijital okuma sayfası":"Digital reading page","Kaynakta oku ↗":"Read at source ↗","Beş eserin dijital okuma sayfalarına buradan ulaşabilirsin. Tam metinler kaynak sitede açılır; Namaz Vakti GEN metinleri kopyalamaz veya değiştirmez.":"Open the digital reading pages for these five works here. Full texts open on the source website; Namaz Vakti GEN does not copy or alter the texts.","Metin kaynağı ve doğruluk:":"Text source and accuracy:","Okuma bağlantıları Risale-i Nur Enstitüsü'nün dijital Külliyat sayfalarına gider. Enstitü, metin ve lügatçenin Yeni Asya Neşriyat'ın lügatçeli Risale-i Nur Külliyatı baskısına dayandığını belirtir. Kitap metinleri bu uygulamaya kopyalanmamıştır; kaynak sayfada kendi sunumuyla açılır. Böylece eksik veya tahminî metinler Said Nursî'ye aitmiş gibi gösterilmez.":"Reading links open the digital collection pages of the Risale-i Nur Institute. The Institute states that the text and glossary are based on Yeni Asya Neşriyat's annotated Risale-i Nur Collection edition. The book texts are not copied into this app; they open on the source site in its own presentation. Incomplete or guessed text is therefore not presented as Said Nursî's work.","Külliyatın kaynak sayfası ↗":"Collection source page ↗","Kaynak baskı:":"Source edition:","sayfa.":"pages.","Bu bölümde henüz kitap metni yoktur. Said Nursi'nin yazmadığı, eksik, tahminî veya yapay zekâ tarafından tamamlanmış metinler onun eseri olarak gösterilmeyecek. Doğrulanmış ve kullanım izni bulunan nüshalar eklenene kadar kitaplar okunabilir olarak işaretlenmez.":"No book texts are included yet. Texts not written by Said Nursi, incomplete or guessed texts, or AI-completed text will not be presented as his work. Books will remain unavailable to read until verified, permitted editions are added.","Yenilikler · 10.3.14":"What's new · 10.3.14","Namaz Vakti GEN · Sürüm 10.3.14 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.14 · Update checker"
 };
 Object.assign(EN_TEXT, {
 "🕰️ Namaz Vaktine Kalan Süre":"🕰️ Time Until Next Prayer",
@@ -1500,7 +1547,7 @@ Object.assign(EN_TEXT, {
 "Yazı boyutu":"Text size",
 "Yazıyı küçült":"Decrease text size",
 "Yazıyı büyüt":"Increase text size",
-"Bu kitaba ait izinli metin dosyasını (.txt) bu cihaza ekle":"Add an authorized text file (.txt) for this book to this device",
+"Kitaplar doğrudan Namaz Vakti GEN uygulamasının içindeki okuyucuda açılır. Metinler, uygulama paketindeki risaleler klasöründen okunur; harici bir okuma sitesine yönlendirme yapılmaz.":"Books open directly in Namaz Vakti GEN’s own reader. Texts are read from the risaleler folder packaged with the app; no external reading site is opened.",
 "Dosya yalnızca bu tarayıcıdaki yerel depoya kaydedilir. Sunucuya, Supabase'e veya AI hizmetine gönderilmez. Yalnızca uygulamada kullanma iznine sahip olduğun metinleri ekle.":"The file is saved only in this browser's local storage. It is not sent to a server, Supabase or the AI service. Add only texts you are authorized to use in the app.",
 "Bu kitap için henüz yerel metin yok.":"There is no local text for this book yet.",
 "Okumaya başlamak için bu kitaba ait izinli bir .txt dosyası seç.":"To start reading, choose an authorized .txt file for this book.",
@@ -1732,6 +1779,86 @@ function todayISOInTurkey(){
   const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
   const get=type=>parts.find(p=>p.type===type)?.value;
   return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+/* Günün hadisi ve kıssası: Türkiye tarihine göre değişir, gün boyunca sabit kalır. */
+const DAILY_HADITHS = [
+ {text:"Bir davranışın değeri, onu hangi niyetle yaptığımızla yakından ilgilidir. İyi niyeti güzel davranışla birleştirmeye çalış.",source:"Sahih Buhârî, Bed'ü'l-vahy, 1 · Sahih",url:"https://sunnah.com/bukhari:1"},
+ {text:"Müslüman, başkalarının dilinden ve elinden zarar görmediği kişidir. Güven veren ve incitmeyen biri olmaya gayret et.",source:"Sahih Buhârî, Îmân, 4 · Sahih",url:"https://sunnah.com/bukhari:10"},
+ {text:"Kendin için istediğin iyiliği kardeşin için de istemek, imanın güzel ahlakla ilişkisini hatırlatır.",source:"Sahih Buhârî, Îmân, 7 · Sahih",url:"https://sunnah.com/bukhari:13"},
+ {text:"İnsanlara bir şeyi anlatırken kolaylaştırıcı ve umut verici bir yol seç; gereksiz yere zorlaştırma.",source:"Sahih Buhârî, İlim, 11 · Sahih",url:"https://sunnah.com/bukhari:69"},
+ {text:"Merhametli davranmak, başkalarının hâlini gözetmek ve incitmemek güzel ahlakın önemli bir parçasıdır.",source:"Sahih Buhârî, Edeb, 18 · Sahih",url:"https://sunnah.com/bukhari:5997"},
+ {text:"Komşuya iyi davranmak, misafire ikram etmek ve güzel söz söylemek aynı hadiste birlikte hatırlatılır.",source:"Sahih Buhârî, Edeb, 31 · Sahih",url:"https://sunnah.com/bukhari:6018"},
+ {text:"Misafire ikram, komşuyu gözetme ve güzel söz söyleme, günlük hayatta uygulanabilecek üç güzel davranıştır.",source:"Sahih Buhârî, Edeb, 31 · Sahih",url:"https://sunnah.com/bukhari:6019"},
+ {text:"Öfke anında kendini kontrol etmek için çaba göster. Güç, yalnızca fiziksel üstünlük değildir.",source:"Sahih Buhârî, Edeb, 76 · Sahih",url:"https://sunnah.com/bukhari:6116"},
+ {text:"Az da olsa düzenli yapılan iyi işler değerlidir. Sürdürebileceğin küçük iyilikler belirle.",source:"Sahih Buhârî, Rikāk, 18 · Sahih",url:"https://sunnah.com/bukhari:6464"},
+ {text:"Sağlık ve boş vakit, kıymeti çoğu zaman yeterince fark edilmeyen iki nimettir. Zamanını faydalı işlerde kullan.",source:"Sahih Buhârî, Rikāk, 1 · Sahih",url:"https://sunnah.com/bukhari:6412"},
+ {text:"Dünya hayatını geçici bir yolculuk gibi düşünmek, zamanı ve imkânları bilinçli değerlendirmeyi hatırlatır.",source:"Sahih Buhârî, Rikāk, 3 · Sahih",url:"https://sunnah.com/bukhari:6416"},
+ {text:"Yetimi gözetmek ve ona sahip çıkmak büyük bir iyilik olarak anlatılır. Çevrendeki ihtiyaç sahiplerini fark et.",source:"Sahih Buhârî, Talâk, 25 · Sahih",url:"https://sunnah.com/bukhari:6005"},
+ {text:"Az görünen bir iyilik bile küçümsenmemelidir. İmkânın azsa bile paylaşabileceğin bir şey bul.",source:"Sahih Buhârî, Zekât, 24 · Sahih",url:"https://sunnah.com/bukhari:1417"},
+ {text:"Temizlik, namaz, sabır ve Kur'an ile ilişki aynı hadiste birlikte anılır; maddi ve manevi temizliğe dikkat et.",source:"Sahih Müslim, Tahâret, 1 · Sahih",url:"https://sunnah.com/muslim:223"},
+ {text:"Güzel söz söylemek, komşuyu incitmemek ve misafire ikram etmek, inancın günlük davranışlara yansımasıdır.",source:"Sahih Müslim, Îmân, 19 · Sahih",url:"https://sunnah.com/muslim:47a"},
+ {text:"Allah'ın güzelliği sevdiğini bildiren hadis, temiz ve özenli olmayı; kibirden ise uzak durmayı öğretir.",source:"Sahih Müslim, Îmân, 39 · Sahih",url:"https://sunnah.com/muslim:91a"},
+ {text:"İnsan, elindeki imkânlarla iyilik yapabilir; güzel söz ve faydalı davranış da sadaka kapsamındadır.",source:"Sahih Müslim, Zekât, 55 · Sahih",url:"https://sunnah.com/muslim:1005"},
+ {text:"Adaletli davranmak, birine yardım etmek, güzel söz söylemek ve yoldaki engeli kaldırmak iyilik sayılır.",source:"Sahih Müslim, Zekât, 12 · Sahih",url:"https://sunnah.com/muslim:1009"},
+ {text:"Bir iyiliğe öncülük eden kişi, o iyiliği yapanın sevabına benzer bir karşılık elde eder. İyiliği teşvik et.",source:"Sahih Müslim, İmâre, 33 · Sahih",url:"https://sunnah.com/muslim:1893"},
+ {text:"Allah katında değerin, dış görünüşten çok kalp ve davranışlarla ilgilidir. İçtenliği ve güzel ameli önemse.",source:"Sahih Müslim, Birr, 34 · Sahih",url:"https://sunnah.com/muslim:2564"},
+ {text:"Müminler birbirlerine merhamet ve destek bakımından bir bedenin uzuvları gibi olmalıdır.",source:"Sahih Müslim, Birr, 17 · Sahih",url:"https://sunnah.com/muslim:2586"},
+ {text:"Bir Müslüman diğerine haksızlık etmez, onu yardımsız bırakmaz ve küçük düşürmez. İnsan hakkına dikkat et.",source:"Sahih Müslim, Birr, 17 · Sahih",url:"https://sunnah.com/muslim:2587"},
+ {text:"Gerçek güçlü kişi, öfkelendiğinde kendine hâkim olabilendir. Tepki vermeden önce sakinleşmeye çalış.",source:"Sahih Müslim, Birr, 30 · Sahih",url:"https://sunnah.com/muslim:2609"},
+ {text:"Hiçbir iyiliği küçük görme; kardeşini güler yüzle karşılamak da güzel davranışlardan biridir.",source:"Sahih Müslim, Birr, 37 · Sahih",url:"https://sunnah.com/muslim:2626"},
+ {text:"Bir insanın sıkıntısını gidermek, borçluya kolaylık sağlamak ve ilim aramak faziletli davranışlardır.",source:"Sahih Müslim, Zikir, 38 · Sahih",url:"https://sunnah.com/muslim:2699a"},
+ {text:"İnsanlara teşekkür etmek, yapılan iyiliği fark etmek ve nankörlükten kaçınmak güzel ahlaktandır.",source:"Câmiu't-Tirmizî, Birr, 27/60 · Sahih (Darussalam)",url:"https://sunnah.com/tirmidhi:1954"},
+ {text:"Yeryüzündekilere merhametli davranmak, merhamet görmeyi ummanın bir parçasıdır. Canlılara şefkatle yaklaş.",source:"Câmiu't-Tirmizî, Birr, 27/30 · Hasen-sahih",url:"https://sunnah.com/tirmidhi:1924"},
+ {text:"Şüpheli olandan uzaklaşıp iç huzuru veren doğru olana yönelmek, vicdanı ve dürüstlüğü korumaya yardımcı olur.",source:"Câmiu't-Tirmizî, Kıyâmet, 37/104 · Hasen-sahih",url:"https://sunnah.com/tirmidhi:2518"},
+ {text:"Güler yüz, yol gösterme ve yoldaki zararlı bir şeyi kaldırma gibi davranışlar da iyilik ve sadaka kapsamındadır.",source:"Câmiu't-Tirmizî, Birr, 27/62 · Hasen",url:"https://sunnah.com/tirmidhi:1956"},
+ {text:"Merhametli olanlara Rahmân'ın merhamet edeceği bildirilir. İnsanlara ve canlılara şefkatli davran.",source:"Sünen Ebû Dâvûd, Edeb, 43/169 · Sahih (Elbânî)",url:"https://sunnah.com/abudawud:4941"}
+];
+const DAILY_QISSAS = [
+ {text:"Hz. Âdem'in iki oğlunun kıssası, kıskançlığın ve haksızlığın ağır sonuçlarını; Allah'a karşı sorumluluk bilincini hatırlatır.",source:"Kur'an-ı Kerim · Mâide Suresi, 27–31",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Nûh, kavmini uzun süre doğruya çağırdı. Kıssa, sabrı, tebliğde kararlılığı ve sonucu Allah'a bırakmayı öğretir.",source:"Kur'an-ı Kerim · Hûd Suresi, 25–49",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. İbrahim, gök cisimlerinin batıp kaybolduğunu gözlemleyerek yaratılmış olanın ilah olamayacağını kavmine gösterdi.",source:"Kur'an-ı Kerim · En'âm Suresi, 74–79",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. İbrahim putlara tapmanın yanlışlığını göstermek için kavmini düşünmeye çağırdı. Kıssa, aklı ve tevhidi öne çıkarır.",source:"Kur'an-ı Kerim · Enbiyâ Suresi, 51–70",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. İbrahim ve Hz. İsmail'in imtihanı, teslimiyet ve Allah'a güven temasını işler; kıssanın sonunda Allah'ın rahmeti bildirilir.",source:"Kur'an-ı Kerim · Sâffât Suresi, 100–111",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Yusuf'un rüyasıyla başlayan kıssa; sabır, iffet, güven, aile ilişkileri ve sonunda affedicilik üzerinde durur.",source:"Kur'an-ı Kerim · Yûsuf Suresi, 4–101",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Yusuf, zor şartlarda da doğru davranmaya çalıştı. Kıssa, insanın imkânı varken de yokken de dürüst kalmasını hatırlatır.",source:"Kur'an-ı Kerim · Yûsuf Suresi, 23–35",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Yusuf, kendisine kötülük eden kardeşlerini sonunda affetti. Kıssa, güç elde edildiğinde intikam yerine bağışlamayı öğütler.",source:"Kur'an-ı Kerim · Yûsuf Suresi, 90–92",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Mûsâ, Firavun'a karşı hakikati dile getirmekle görevlendirildi. Kıssa, zulüm karşısında cesaret ve Allah'a güveni anlatır.",source:"Kur'an-ı Kerim · Tâhâ Suresi, 43–79",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Mûsâ'nın Hızır ile yolculuğu, insan bilgisinin sınırlı olduğunu ve olayların her yönünü hemen kavrayamayabileceğimizi hatırlatır.",source:"Kur'an-ı Kerim · Kehf Suresi, 60–82",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Denizin yarılması kıssasında Hz. Mûsâ ve beraberindekiler Allah'ın yardımıyla kurtuldu. Umutsuzluk anında tevekkülün önemini gösterir.",source:"Kur'an-ı Kerim · Şuarâ Suresi, 60–68",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Mûsâ, kavminin buzağıya yönelmesi üzerine onları yeniden tevhid inancına çağırdı. Kıssa, doğru inancı korumayı vurgular.",source:"Kur'an-ı Kerim · Tâhâ Suresi, 83–98",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Tâlût'un ordusu, az sayıdaki samimi insanların Allah'ın izniyle büyük bir güce karşı durabileceğini gösterir.",source:"Kur'an-ı Kerim · Bakara Suresi, 246–251",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Süleyman, karıncanın uyarısını duyunca nimete şükretti. Kıssa, küçük canlıları önemsemeyi ve nimete şükretmeyi anlatır.",source:"Kur'an-ı Kerim · Neml Suresi, 18–19",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Sebe melikesi, kendisine gelen mesajı değerlendirdi ve sonunda hakikati kabul etti. Kıssa, danışmayı ve hakikate açık olmayı anlatır.",source:"Kur'an-ı Kerim · Neml Suresi, 20–44",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Eyyûb, sıkıntı içinde Rabbine yöneldi; Allah ona rahmet etti. Kıssa sabrı ve duayı hatırlatır.",source:"Kur'an-ı Kerim · Enbiyâ Suresi, 83–84",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Yûnus, kavminden ayrıldıktan sonra karanlıklar içinde Rabbine dua etti. Kıssa, hatayı fark edip Allah'a yönelmeyi öğretir.",source:"Kur'an-ı Kerim · Sâffât Suresi, 139–148",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Zekeriyyâ, yaşlılığında Allah'tan hayırlı bir evlat diledi. Kıssa, duada ümitli olmayı ve Allah'ın kudretini hatırlatır.",source:"Kur'an-ı Kerim · Meryem Suresi, 2–11",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Meryem'in kıssası, iffetini korumasını, Allah'a güvenmesini ve ağır bir imtihanda sabretmesini anlatır.",source:"Kur'an-ı Kerim · Meryem Suresi, 16–36",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. İsa'nın havarileri, sofranın indirilmesini istediklerinde Allah'ın nimetini ve bu nimete karşı sorumluluğu hatırladılar.",source:"Kur'an-ı Kerim · Mâide Suresi, 112–115",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Ashâb-ı Kehf, inançlarını korumak için mağaraya sığındı. Kıssa, gençlerin imanlarını ve doğru bildiklerini koruma çabasını anlatır.",source:"Kur'an-ı Kerim · Kehf Suresi, 9–26",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"İki bahçe sahibi kıssası, malıyla övünmenin ve nimetleri kendinden bilmenin yanlışlığını gösterir.",source:"Kur'an-ı Kerim · Kehf Suresi, 32–44",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Lokman, oğluna Allah'a ortak koşmamasını, namazı kılmasını, iyiliği tavsiye etmesini ve kibirden uzak durmasını öğütledi.",source:"Kur'an-ı Kerim · Lokmân Suresi, 12–19",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Kârûn, servetini kendinden bilip böbürlendi. Kıssa, malın insanı kibirli yapmaması ve nimetin şükrünün bilinmesi gerektiğini anlatır.",source:"Kur'an-ı Kerim · Kasas Suresi, 76–82",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Sâlih, Semûd kavmini Allah'a kulluğa çağırdı. Kıssa, uyarıları küçümsemenin ve inatla haksızlıkta kalmanın sonucunu gösterir.",source:"Kur'an-ı Kerim · A'râf Suresi, 73–79",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Lût, kavmini kötülükten uzaklaşmaya çağırdı. Kıssa, toplumda temizliği, sorumluluğu ve peygamber uyarılarını dikkate almayı işler.",source:"Kur'an-ı Kerim · Hûd Suresi, 77–83",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hz. Şuayb, ölçü ve tartıda dürüstlüğü öğütledi. Kıssa, ticarette adaletli ve güvenilir olmanın önemini anlatır.",source:"Kur'an-ı Kerim · Hûd Suresi, 84–95",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Fil olayı, Kâbe'ye saldırmak isteyen ordunun Allah'ın kudretiyle engellenmesini anlatır.",source:"Kur'an-ı Kerim · Fîl Suresi, 1–5",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Sebe halkı, kendilerine verilen nimetlerin kıymetini bilmeyince bollukları kayboldu. Kıssa, şükür ve sorumluluğu hatırlatır.",source:"Kur'an-ı Kerim · Sebe Suresi, 15–19",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Bahçe sahipleri, ürünlerini yoksullarla paylaşmama niyetiyle hareket etti ve büyük bir kayıpla karşılaştı. Kıssa, cimriliğin zararını gösterir.",source:"Kur'an-ı Kerim · Kalem Suresi, 17–33",url:"https://kuran.diyanet.gov.tr/"},
+ {text:"Hendek sahiplerinin kıssası, inançları sebebiyle baskıya uğrayanların sabrını ve zulmün kötülüğünü anlatır.",source:"Kur'an-ı Kerim · Bürûc Suresi, 4–10",url:"https://kuran.diyanet.gov.tr/"}
+];
+function positiveDayIndex(iso,length){const [y,m,d]=iso.split("-").map(Number);const ordinal=Math.floor(Date.UTC(y,m-1,d)/86400000);return ((ordinal%length)+length)%length;}
+function updateDailyWisdom(){
+ const today=todayISOInTurkey(),h=DAILY_HADITHS[positiveDayIndex(today,DAILY_HADITHS.length)],q=DAILY_QISSAS[positiveDayIndex(today,DAILY_QISSAS.length)];
+ const dateLabel=new Intl.DateTimeFormat("tr-TR",{dateStyle:"full",timeZone:"Europe/Istanbul"}).format(new Date(today+"T12:00:00+03:00"));
+ $("dailyWisdomDate").textContent=dateLabel+" · Her gün Türkiye saatine göre yenilenir.";
+ $("dailyHadithText").textContent=h.text;$("dailyHadithSource").textContent="Kaynak: "+h.source+" · Özgün anlam özeti";$("dailyHadithLink").href=h.url;
+ $("dailyQissaText").textContent=q.text;$("dailyQissaSource").textContent="Kaynak: "+q.source+" · Özgün kıssa özeti";$("dailyQissaLink").href=q.url;
+}
+function updateNewYearScreen(){
+ const screen=$("newYearScreen");if(!screen)return;
+ const md=todayISOInTurkey().slice(5);const active=md==="01-01";
+ document.body.classList.toggle("new-year-active",active);screen.hidden=!active;
 }
 function todayInTurkey(){const iso=todayISOInTurkey();const [year,month,day]=iso.split("-");return `${day}.${month}.${year}`}
 function parseDateKey(value){
@@ -2002,9 +2129,57 @@ function refreshHijriCalendarSummary(){
 }
 function updateRamadan(){try{const current=hijriParts(new Date()),month=Number(current.month),day=Number(current.day);let count,text;if(month===9){count=day+". Gün";text="Ramazan ayındayız. Hayırlı Ramazanlar."}else{const start=new Date();start.setHours(12,0,0,0);let target=null;for(let i=1;i<=370;i++){const d=new Date(start);d.setDate(start.getDate()+i);const parts=hijriParts(d);if(Number(parts.month)===9&&Number(parts.day)===1){target=d;break}}if(target){count=String(Math.ceil((target-start)/86400000));text="Ramazan ayına yaklaşık kalan gün."}else{count="—";text="Takvim bilgisi alınamadı."}}$("ramadanCount").textContent=count;$("ramadanText").textContent=text;$("ramadanCountPage").textContent=count;$("ramadanTextPage").textContent=text}catch{$("ramadanCount").textContent="—";$("ramadanText").textContent="Tarayıcı Hicrî takvimi desteklemiyor.";$("ramadanCountPage").textContent="—";$("ramadanTextPage").textContent="Tarayıcı Hicrî takvimi desteklemiyor."}}
 
+/* Dini bayram günleri: uygulamanın Hicrî takvim hesaplaması temel alınır. */
+function religiousHolidayForDate(date){
+  try{
+    const p=hijriParts(date),month=Number(p.month),day=Number(p.day);
+    if(month===10&&day>=1&&day<=3)return {title:"Ramazan Bayramı · "+day+". gün",short:"Ramazan Bayramı",kind:"ramazan",message:"Ramazan Bayramın mübarek olsun. Ailenle ve sevdiklerinle güzel, huzurlu bir bayram geçir."};
+    if(month===12&&day>=10&&day<=13)return {title:"Kurban Bayramı · "+(day-9)+". gün",short:"Kurban Bayramı",kind:"kurban",message:"Kurban Bayramın mübarek olsun. Paylaşmayı, yardımlaşmayı ve ihtiyaç sahiplerini hatırlamayı unutma."};
+    if(month===12&&day===9)return {title:"Kurban Bayramı Arifesi",short:"Arife",kind:"kurban",message:"Kurban Bayramı arifesi. Bugünü dua, iyilik ve hazırlıkla değerlendirebilirsin."};
+    if(month===9){
+      const tomorrow=new Date(date.getTime());tomorrow.setDate(tomorrow.getDate()+1);
+      const next=hijriParts(tomorrow);
+      if(Number(next.month)===10&&Number(next.day)===1)return {title:"Ramazan Bayramı Arifesi",short:"Arife",kind:"ramazan",message:"Ramazan Bayramı arifesi. Bayram hazırlıklarını yaparken paylaşmayı ve ihtiyaç sahiplerini gözetmeyi hatırla."};
+    }
+  }catch(_){return null}
+  return null;
+}
+function updateReligiousHolidayBanner(){
+  const banner=$("religiousHolidayBanner");if(!banner)return;
+  const event=religiousHolidayForDate(new Date());
+  banner.hidden=!event;
+  banner.classList.toggle("kurban",event?.kind==="kurban");
+  if(event){$("religiousHolidayTitle").textContent="🌙 "+event.title;$("religiousHolidayMessage").textContent=event.message;}
+}
+
 /* Takvim: seçilen tarihin vakti yalnızca servis kaydında varsa gösterilir. */
-function renderCalendar(){const grid=$("calendarGrid");if(!grid)return;refreshHijriCalendarSummary();const first=new Date(calendarYear,calendarMonth,1),last=new Date(calendarYear,calendarMonth+1,0);$("calendarMonthLabel").textContent=new Intl.DateTimeFormat(activeLocale(),{month:"long",year:"numeric"}).format(first);grid.replaceChildren();const weekdayFmt=new Intl.DateTimeFormat(activeLocale(),{weekday:"short",timeZone:"Europe/Istanbul"});const monday=new Date(2024,0,1);for(let i=0;i<7;i++){const day=new Date(monday);day.setDate(monday.getDate()+i);const el=document.createElement("div");el.className="calendar-weekday";el.textContent=weekdayFmt.format(day);grid.appendChild(el)}const offset=(first.getDay()+6)%7;for(let i=0;i<offset;i++){const blank=document.createElement("div");blank.className="calendar-blank";grid.appendChild(blank)}const todayKey=todayISOInTurkey();for(let day=1;day<=last.getDate();day++){const date=new Date(calendarYear,calendarMonth,day),key=`${calendarYear}-${String(calendarMonth+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;const btn=document.createElement("button");btn.type="button";btn.className="calendar-day"+(key===todayKey?" today":"")+(key===selectedCalendarDate?" selected":"");btn.setAttribute("aria-label",new Intl.DateTimeFormat(activeLocale(),{dateStyle:"full"}).format(date));const hijri=hijriParts(date);btn.append(document.createTextNode(String(day)));const small=document.createElement("small");small.textContent=(hijri.day||"")+" H";btn.appendChild(small);btn.addEventListener("click",()=>showCalendarDay(key));grid.appendChild(btn)}}
-function showCalendarDay(key){selectedCalendarDate=key;renderCalendar();const record=prayerRecords.find(r=>recordDateISO(r)===key);const date=new Date(key+"T12:00:00");const label=new Intl.DateTimeFormat(activeLocale(),{dateStyle:"full",timeZone:"Europe/Istanbul"}).format(date);const hijriLabel=new Intl.DateTimeFormat(hijriLocale(),{dateStyle:"long",timeZone:"Europe/Istanbul"}).format(adjustedHijriDate(date));if(!record){$("calendarDayInfo").innerHTML=`<h4>${escapeHtml(label)}</h4><p class="hijri-day-detail">${escapeHtml(hijriLabel)}</p><p class="meaning">Bu tarih için henüz hesaplanmış vakit bulunamadı. Önce il ve ilçe seçerek yerel hesaplamayı başlat.</p>`;return}$("calendarDayInfo").innerHTML=`<h4>${escapeHtml(label)}</h4><p class="hijri-day-detail">${escapeHtml(hijriLabel)}</p><div class="prayer-grid">${prayerList.map(([name,key])=>`<div class="prayer"><span>${name}</span><strong>${escapeHtml(record[key]||"--:--")}</strong></div>`).join("")}</div>`}
+function renderCalendar(){
+ const grid=$("calendarGrid");if(!grid)return;refreshHijriCalendarSummary();
+ const first=new Date(calendarYear,calendarMonth,1),last=new Date(calendarYear,calendarMonth+1,0);
+ $("calendarMonthLabel").textContent=new Intl.DateTimeFormat(activeLocale(),{month:"long",year:"numeric"}).format(first);grid.replaceChildren();
+ const weekdayFmt=new Intl.DateTimeFormat(activeLocale(),{weekday:"short",timeZone:"Europe/Istanbul"});
+ const monday=new Date(2024,0,1);for(let i=0;i<7;i++){const day=new Date(monday);day.setDate(monday.getDate()+i);const el=document.createElement("div");el.className="calendar-weekday";el.textContent=weekdayFmt.format(day);grid.appendChild(el)}
+ const offset=(first.getDay()+6)%7;for(let i=0;i<offset;i++){const blank=document.createElement("div");blank.className="calendar-blank";grid.appendChild(blank)}
+ const todayKey=todayISOInTurkey();
+ for(let day=1;day<=last.getDate();day++){
+  const date=new Date(calendarYear,calendarMonth,day),key=`${calendarYear}-${String(calendarMonth+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+  const btn=document.createElement("button");btn.type="button";btn.className="calendar-day"+(key===todayKey?" today":"")+(key===selectedCalendarDate?" selected":"");
+  const hijri=hijriParts(date),holiday=religiousHolidayForDate(date);
+  if(holiday){btn.classList.add("holiday-day");if(holiday.kind==="kurban")btn.classList.add("kurban");btn.title=holiday.title;}
+  btn.setAttribute("aria-label",new Intl.DateTimeFormat(activeLocale(),{dateStyle:"full",timeZone:"Europe/Istanbul"}).format(date)+(holiday?" · "+holiday.title:""));
+  btn.append(document.createTextNode(String(day)));const small=document.createElement("small");small.textContent=(hijri.day||"")+" H";btn.appendChild(small);
+  if(holiday){const tag=document.createElement("span");tag.className="calendar-holiday-tag";tag.textContent=holiday.short;btn.appendChild(tag)}
+  btn.addEventListener("click",()=>showCalendarDay(key));grid.appendChild(btn);
+ }
+}
+function showCalendarDay(key){
+ selectedCalendarDate=key;renderCalendar();const record=prayerRecords.find(r=>recordDateISO(r)===key);
+ const date=new Date(key+"T12:00:00+03:00");const label=new Intl.DateTimeFormat(activeLocale(),{dateStyle:"full",timeZone:"Europe/Istanbul"}).format(date);
+ const hijriLabel=new Intl.DateTimeFormat(hijriLocale(),{dateStyle:"long",timeZone:"Europe/Istanbul"}).format(adjustedHijriDate(date));
+ const holiday=religiousHolidayForDate(date);const holidayHtml=holiday?`<p class="source"><strong>🌙 ${escapeHtml(holiday.title)}</strong> · ${escapeHtml(holiday.message)}</p>`:"";
+ if(!record){$("calendarDayInfo").innerHTML=`<h4>${escapeHtml(label)}</h4><p class="hijri-day-detail">${escapeHtml(hijriLabel)}</p>${holidayHtml}<p class="meaning">Bu tarih için henüz hesaplanmış vakit bulunamadı. Önce il ve ilçe seçerek yerel hesaplamayı başlat.</p>`;return}
+ $("calendarDayInfo").innerHTML=`<h4>${escapeHtml(label)}</h4><p class="hijri-day-detail">${escapeHtml(hijriLabel)}</p>${holidayHtml}<div class="prayer-grid">${prayerList.map(([name,key])=>`<div class="prayer"><span>${name}</span><strong>${escapeHtml(record[key]||"--:--")}</strong></div>`).join("")}</div>`;
+}
 $("calendarPrev").addEventListener("click",()=>{calendarMonth--;if(calendarMonth<0){calendarMonth=11;calendarYear--}renderCalendar()});
 $("calendarNext").addEventListener("click",()=>{calendarMonth++;if(calendarMonth>11){calendarMonth=0;calendarYear++}renderCalendar()});
 $("hijriAdjustmentSelect").addEventListener("change",event=>{const value=Number(event.target.value);hijriDayAdjustment=[-1,0,1].includes(value)?value:0;safeSet(HIJRI_ADJUSTMENT_KEY,String(hijriDayAdjustment));renderCalendar();updateRamadan();if(selectedCalendarDate)showCalendarDay(selectedCalendarDate)});
@@ -2342,10 +2517,10 @@ function renderLeagueTable(rows){
 }
 async function loadTakvaLeaderboard(){
  const cacheKey="namazTakvaLeaderboardCache";
- if(!supabaseClient){const cached=safeGet(cacheKey);if(cached){try{renderLeagueTable(JSON.parse(cached));return}catch{}}return;}
+ if(!supabaseClient){const cached=safeGet(cacheKey);if(cached){try{renderLeagueTable(JSON.parse(cached));return}catch{}}const body=$("leagueTableBody");if(body)body.innerHTML='<tr><td colspan="3" class="league-note">Aylık sıralama için güvenli bağlantı kuruluyor…</td></tr>';return;}
  const cached=safeGet(cacheKey);if(cached){try{renderLeagueTable(JSON.parse(cached))}catch{}}
  const {data,error}=await supabaseClient.rpc("get_takva_leaderboard");
- if(error){if(!cached)$ ("leagueTableBody").innerHTML='<tr><td colspan="3" class="league-note">Puan tablosuna şu an ulaşılamıyor. Bağlantı gelince yeniden dene.</td></tr>';throw error;}
+ if(error){if(!cached)$ ("leagueTableBody").innerHTML='<tr><td colspan="3" class="league-note">Aylık sıralama henüz açılamadı. Supabase içindeki Takva Ligi SQL güncellemesini çalıştırıp tabloyu yenile.</td></tr>';throw error;}
  const rows=data||[];safeSet(cacheKey,JSON.stringify(rows));renderLeagueTable(rows);
 }
 async function loadTakvaProfile(){
@@ -2629,14 +2804,14 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.12";
+const APP_VERSION="10.3.14";
 
 const RISaleBooks = [
-  {id:"sozler", title:"Sözler"},
-  {id:"mektubat", title:"Mektubat"},
-  {id:"lemalar", title:"Lem'alar"},
-  {id:"sualar", title:"Şualar"},
-  {id:"asa", title:"Asâ-yı Mûsâ"}
+  {id:"sozler", title:"Sözler", file:"./risaleler/sozler.txt"},
+  {id:"mektubat", title:"Mektubat", file:"./risaleler/mektubat.txt"},
+  {id:"lemalar", title:"Lem'alar", file:"./risaleler/lemalar.txt"},
+  {id:"sualar", title:"Şualar", file:"./risaleler/sualar.txt"},
+  {id:"asa", title:"Asâ-yı Mûsâ", file:"./risaleler/asa-yi-musa.txt"}
 ];
 const RISaleGlossary = {
   "hakikat": {tr:"Gerçek; doğru ve asıl olan şey.", en:"Truth; what is real and genuine.", forms:["hakikat","hakikati","hakikate","hakikatin","hakikatler"]},
@@ -2660,33 +2835,14 @@ const RISaleGlossary = {
 };
 const RISaleGlossaryForms = new Map();
 for (const [key, entry] of Object.entries(RISaleGlossary)) for (const form of entry.forms) RISaleGlossaryForms.set(form.toLocaleLowerCase("tr-TR"), key);
-const RISaleDB_NAME="nvo-risale-local-reader-v1";
 let currentRisaleId=null;
 let currentRisaleFontSize=18;
-let risaleMemoryFallback=new Map();
-function openRisaleDB(){
-  return new Promise((resolve,reject)=>{
-    if(!("indexedDB" in window)){reject(new Error("Bu tarayıcı yerel kitap deposunu desteklemiyor."));return;}
-    const request=indexedDB.open(RISaleDB_NAME,1);
-    request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains("books"))db.createObjectStore("books",{keyPath:"id"});};
-    request.onsuccess=()=>resolve(request.result);
-    request.onerror=()=>reject(request.error||new Error("Yerel kitap deposu açılamadı."));
-  });
-}
-async function saveRisaleLocal(book){
-  try{const db=await openRisaleDB();await new Promise((resolve,reject)=>{const tx=db.transaction("books","readwrite");tx.objectStore("books").put(book);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
-  catch(error){risaleMemoryFallback.set(book.id,book);throw error;}
-}
-async function getRisaleLocal(id){
-  try{const db=await openRisaleDB();const data=await new Promise((resolve,reject)=>{const req=db.transaction("books","readonly").objectStore("books").get(id);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});db.close();return data||risaleMemoryFallback.get(id)||null;}
-  catch(_){return risaleMemoryFallback.get(id)||null;}
-}
-async function deleteRisaleLocal(id){
-  try{const db=await openRisaleDB();await new Promise((resolve,reject)=>{const tx=db.transaction("books","readwrite");tx.objectStore("books").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch(_){}
-  risaleMemoryFallback.delete(id);
-}
+const RISaleTextCache = new Map();
 function risaleLanguageText(tr,en){return appLanguage==="en"?en:tr;}
-function updateRisaleCardStatus(id,hasText){const node=$("risaleStatus-"+id);if(node)node.textContent=hasText?risaleLanguageText("Bu cihazda kayıtlı","Saved on this device"):risaleLanguageText("Bu cihazda metin yok","No text on this device");}
+function updateRisaleCardStatus(id,ready){
+  const node=$("risaleStatus-"+id);if(!node)return;
+  node.textContent=ready?risaleLanguageText("Metin hazır","Text ready"):risaleLanguageText("Paket içindeki TXT dosyasından açılır","Opens from the packaged TXT file");
+}
 function showRisaleGlossary(key){
   const entry=RISaleGlossary[key];const box=$("risaleGlossaryDefinition");if(!entry||!box)return;
   const title=document.createElement("strong");title.textContent=key;
@@ -2703,47 +2859,61 @@ function decorateRisaleParagraph(paragraph,text){
     const term=document.createElement("span");term.className="risale-glossary-term";term.textContent=part;term.tabIndex=0;term.setAttribute("role","button");term.dataset.glossary=key;term.setAttribute("aria-label",part+" — "+risaleLanguageText("kelime anlamını göster","show word meaning"));paragraph.appendChild(term);
   }
 }
-function renderRisaleLocalText(text){
+function renderRisaleText(text){
   const reader=$("risaleReaderText");if(!reader)return;
   reader.replaceChildren();reader.style.setProperty("--risale-font-size",currentRisaleFontSize+"px");
   const clean=String(text||"").replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");
   const paragraphs=clean.split(/\n\s*\n/).filter(part=>part.trim());
   for(const block of paragraphs){const p=document.createElement("p");decorateRisaleParagraph(p,block);reader.appendChild(p);}
-  if(!paragraphs.length){const p=document.createElement("p");p.textContent=risaleLanguageText("Dosya boş görünüyor.","The file appears to be empty.");reader.appendChild(p);}
+}
+function showRisaleReaderMessage(message){
+  const reader=$("risaleReaderText");if(!reader)return;
+  reader.replaceChildren();const p=document.createElement("p");p.textContent=message;reader.appendChild(p);
+}
+async function loadRisalePackagedText(book){
+  if(RISaleTextCache.has(book.id))return RISaleTextCache.get(book.id);
+  const url=new URL(book.file,document.baseURI);
+  const response=await fetch(url.href,{cache:"no-store",headers:{"Accept":"text/plain"}});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const text=(await response.text()).replace(/^\uFEFF/,"");
+  if(!text.trim()||text.includes("[[METIN_EKLENECEK]]")){
+    RISaleTextCache.set(book.id,null);
+    return null;
+  }
+  RISaleTextCache.set(book.id,text);
+  return text;
 }
 async function openRisaleReader(id){
   const book=RISaleBooks.find(item=>item.id===id);if(!book)return;
   currentRisaleId=id;currentRisaleFontSize=18;
   $("risaleReaderTitle").textContent=book.title;
   $("risaleReader").hidden=false;
-  $("risaleReaderStatus").textContent=risaleLanguageText("Metin aranıyor…","Looking for text…");
+  $("risaleReaderStatus").textContent=risaleLanguageText("Uygulama paketindeki TXT dosyası açılıyor…","Opening the TXT file packaged with the app…");
   $("risaleGlossaryDefinition").textContent=risaleLanguageText("Metin içindeki vurgulu kelimelerden birini seç.","Select a highlighted word in the text.");
-  const saved=await getRisaleLocal(id);
-  if(saved?.text){renderRisaleLocalText(saved.text);$("risaleReaderStatus").textContent=risaleLanguageText("Metin bu cihazda kayıtlı. İnternet bağlantısı gerekmeden okuyabilirsin.","Text is saved on this device. You can read it without an internet connection.");}
-  else{renderRisaleLocalText("");$("risaleReaderText").replaceChildren();const p=document.createElement("p");p.textContent=risaleLanguageText("Bu eser için bu cihazda henüz metin bulunmuyor. Yalnızca uygulamada kullanma iznin olan .txt dosyasını ekleyebilirsin.","There is no text for this work on this device yet. You may add a .txt file that you are authorized to use in the app.");$("risaleReaderText").appendChild(p);$("risaleReaderStatus").textContent=risaleLanguageText("Bu kitap için henüz yerel metin yok.","There is no local text for this book yet.");}
+  showRisaleReaderMessage(risaleLanguageText("Kitap metni yükleniyor…","Loading book text…"));
   $("risaleReader").scrollIntoView({behavior:"smooth",block:"start"});
+  try{
+    const text=await loadRisalePackagedText(book);
+    if(!text){
+      updateRisaleCardStatus(id,false);
+      $("risaleReaderStatus").textContent=risaleLanguageText("Bu kitap için TXT dosyası pakette henüz doldurulmamış. Proje dosyalarındaki risaleler/"+book.file.split("/").pop()+" dosyasına izinli ve doğrulanmış metin eklenince burada kendiliğinden okunur.","The packaged TXT for this book has not been filled in yet. Add the authorized, verified text to risaleler/"+book.file.split("/").pop()+" in the project files and it will appear here.");
+      showRisaleReaderMessage(risaleLanguageText("Bu eser için metin henüz pakete eklenmedi.","The text for this work has not yet been added to the package."));
+      return;
+    }
+    updateRisaleCardStatus(id,true);
+    renderRisaleText(text);
+    $("risaleReaderStatus").textContent=risaleLanguageText("Metin uygulamanın kendi paketinden açıldı.","Text opened from the app's own package.");
+  }catch(error){
+    updateRisaleCardStatus(id,false);
+    $("risaleReaderStatus").textContent=risaleLanguageText("TXT dosyası okunamadı. ZIP içindeki risaleler klasörünün eksiksiz yüklendiğini kontrol et.","Could not read the TXT file. Check that the risaleler folder from the ZIP was uploaded in full.");
+    showRisaleReaderMessage(risaleLanguageText("Kitap metni bulunamadı.","Book text not found."));
+  }
 }
 for(const button of document.querySelectorAll("[data-risale-open]"))button.addEventListener("click",()=>openRisaleReader(button.dataset.risaleOpen));
-if($("risaleBack"))$("risaleBack").addEventListener("click",()=>{$("risaleReader").hidden=true;$("risaleTextFile").value="";currentRisaleId=null;});
+if($("risaleBack"))$("risaleBack").addEventListener("click",()=>{$("risaleReader").hidden=true;currentRisaleId=null;});
 if($("risaleFontDown"))$("risaleFontDown").addEventListener("click",()=>{currentRisaleFontSize=Math.max(14,currentRisaleFontSize-2);$("risaleReaderText").style.setProperty("--risale-font-size",currentRisaleFontSize+"px");});
-if($("risaleFontUp"))$("risaleFontUp").addEventListener("click",()=>{currentRisaleFontSize=Math.min(32,currentRisaleFontSize+2);$("risaleReaderText").style.setProperty("--risale-font-size",currentRisaleFontSize+"px");});
+if($("risaleFontUp"))$("risaleFontUp").addEventListener("click",()=>{currentRisaleFontSize=Math.min(36,currentRisaleFontSize+2);$("risaleReaderText").style.setProperty("--risale-font-size",currentRisaleFontSize+"px");});
 if($("risaleFontReset"))$("risaleFontReset").addEventListener("click",()=>{currentRisaleFontSize=18;$("risaleReaderText").style.setProperty("--risale-font-size","18px");});
-if($("risaleTextFile"))$("risaleTextFile").addEventListener("change",async event=>{
-  const file=event.target.files?.[0];if(!file||!currentRisaleId)return;
-  if(!file.name.toLowerCase().endsWith(".txt")||(file.type&&!file.type.startsWith("text/plain")&&file.type!=="application/octet-stream")){event.target.value="";$("risaleReaderStatus").textContent=risaleLanguageText("Yalnızca .txt metin dosyası seçebilirsin.","Only .txt text files can be selected.");return;}
-  if(file.size>10*1024*1024){event.target.value="";$("risaleReaderStatus").textContent=risaleLanguageText("Dosya 10 MB sınırını aşıyor.","The file exceeds the 10 MB limit.");return;}
-  try{
-    const text=await file.text();if(!text.trim())throw new Error("empty");
-    const book=RISaleBooks.find(item=>item.id===currentRisaleId);
-    await saveRisaleLocal({id:currentRisaleId,title:book.title,text,updatedAt:Date.now()});
-    renderRisaleLocalText(text);
-    $("risaleReaderStatus").textContent=risaleLanguageText("Metin bu cihazda kaydedildi. İnternet gerekmeden uygulama içinde okunabilir.","Text saved on this device. It can be read in the app without internet.");
-    updateRisaleCardStatus(currentRisaleId,true);event.target.value="";
-  }catch(error){$("risaleReaderStatus").textContent=error.message==="empty"?risaleLanguageText("Dosya boş görünüyor.","The file appears to be empty."):risaleLanguageText("Metin kaydedilemedi. Tarayıcının yerel depolama alanını kontrol et.","Could not save text. Check the browser's local storage.");}
-});
-if($("risaleRemoveText"))$("risaleRemoveText").addEventListener("click",async()=>{
-  if(!currentRisaleId)return;if(!window.confirm("Bu kitaba ait metin yalnızca bu cihazdan kaldırılacak. Devam edilsin mi?"))return;await deleteRisaleLocal(currentRisaleId);renderRisaleLocalText("");$("risaleReaderText").replaceChildren();const p=document.createElement("p");p.textContent=risaleLanguageText("Bu cihazdaki kitap metni kaldırıldı.","The book text was removed from this device.");$("risaleReaderText").appendChild(p);$("risaleReaderStatus").textContent=p.textContent;updateRisaleCardStatus(currentRisaleId,false);
-});
 function handleRisaleTerm(target){const term=target?.closest?.("[data-glossary]");if(term)showRisaleGlossary(term.dataset.glossary);}
 if($("risaleReaderText")){
   $("risaleReaderText").addEventListener("mouseover",event=>handleRisaleTerm(event.target));
@@ -2751,8 +2921,6 @@ if($("risaleReaderText")){
   $("risaleReaderText").addEventListener("click",event=>handleRisaleTerm(event.target));
   $("risaleReaderText").addEventListener("keydown",event=>{if((event.key==="Enter"||event.key===" ")&&event.target.matches("[data-glossary]")){event.preventDefault();showRisaleGlossary(event.target.dataset.glossary);}});
 }
-(async()=>{for(const book of RISaleBooks){const saved=await getRisaleLocal(book.id);updateRisaleCardStatus(book.id,!!saved?.text);}})();
-
 const AI_WORKER_URL="https://namaz-vakti-gen-ai.muhammedtas2014.workers.dev"; // Ücretsiz Cloudflare Worker adresinle değiştir.
 const aiQuestionInput=$("aiQuestion");
 const aiChatLog=$("aiChatLog");
@@ -3146,7 +3314,8 @@ calendarYear=Number(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",
 safeRemove("namazPrayerCacheV2");
 safeRemove("namazGeoDirectoryV1");
 for(let i=localStorage.length-1;i>=0;i--){const key=localStorage.key(i);if(key&&(/^(namazPrayerCache|namazDistrictCache|namazCitiesCache)/).test(key))safeRemove(key)}
-renderTasbih();renderTracker();updateThreeMonths();updateRamadan();renderCalendar();renderWeekly();loadPrayerHistory().catch(()=>{});refreshSavedLocationLabel();updatePermissionLabel();loadProvinces();
+renderTasbih();renderTracker();updateThreeMonths();updateRamadan();renderCalendar();updateDailyWisdom();updateReligiousHolidayBanner();updateNewYearScreen();
+setInterval(()=>{updateDailyWisdom();updateReligiousHolidayBanner();updateNewYearScreen();},60000);renderWeekly();loadPrayerHistory().catch(()=>{});refreshSavedLocationLabel();updatePermissionLabel();loadProvinces();
 </script>
 </body>
 </html>
