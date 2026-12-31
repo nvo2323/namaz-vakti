@@ -1226,11 +1226,11 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
       <h3>📚 Risale-i Nur Kütüphanesi</h3>
       <p>Kitaplar doğrudan Namaz Vakti GEN uygulamasının içindeki okuyucuda açılır. Metinler, uygulama paketindeki <code>risaleler</code> klasöründen okunur; harici bir okuma sitesine yönlendirme yapılmaz.</p>
       <div class="risale-grid">
-        <article class="risale-book"><div class="risale-book-mark">01</div><div class="risale-book-content"><h4>Sözler</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sozler">Paket içindeki TXT dosyasından açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sozler">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">02</div><div class="risale-book-content"><h4>Mektubat</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-mektubat">Paket içindeki TXT dosyasından açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="mektubat">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">03</div><div class="risale-book-content"><h4>Lem'alar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-lemalar">Paket içindeki TXT dosyasından açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="lemalar">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">04</div><div class="risale-book-content"><h4>Şualar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sualar">Paket içindeki TXT dosyasından açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sualar">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">05</div><div class="risale-book-content"><h4>Asâ-yı Mûsâ</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-asa">Paket içindeki TXT dosyasından açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="asa">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">01</div><div class="risale-book-content"><h4>Sözler</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sozler">Resmî çevrim içi metinle açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sozler">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">02</div><div class="risale-book-content"><h4>Mektubat</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-mektubat">Resmî çevrim içi metinle açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="mektubat">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">03</div><div class="risale-book-content"><h4>Lem'alar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-lemalar">Resmî çevrim içi metinle açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="lemalar">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">04</div><div class="risale-book-content"><h4>Şualar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sualar">Resmî çevrim içi metinle açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sualar">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">05</div><div class="risale-book-content"><h4>Asâ-yı Mûsâ</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-asa">Resmî çevrim içi metinle açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="asa">Uygulamada oku</button></div></article>
       </div>
 
       <section class="risale-reader" id="risaleReader" hidden aria-labelledby="risaleReaderTitle">
@@ -1244,7 +1244,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
           </div>
         </div>
         <div class="risale-source-box">
-          <p class="risale-reader-note">Bu eser, ZIP paketindeki <code>risaleler/</code> klasöründe bulunan kendi TXT dosyasından açılır. Metin dosyaları UTF-8 kodlamasında olmalıdır.</p>
+          <p class="risale-reader-note">Önce uygulama paketindeki izinli TXT metni aranır; bulunamazsa eserin resmî çevrim içi okuma sayfası açılır.</p>
           <p class="status" id="risaleReaderStatus" role="status" aria-live="polite">Kitap metni yükleniyor…</p>
         </div>
         <div class="risale-reader-text" id="risaleReaderText" tabindex="0" dir="auto" aria-live="polite">
@@ -1256,7 +1256,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
           <div id="risaleGlossaryDefinition" class="risale-glossary-definition" role="status" aria-live="polite">Bir kelime seçtiğinde anlamı burada görünür.</div>
         </div>
       </section>
-      <div class="ai-notice risale-notice"><strong>Metin dosyalarının yeri:</strong> TXT dosyaları bu projenin geliştiricisi tarafından ZIP'in içindeki <code>risaleler/</code> klasörüne konur. Dosya adları ve yükleme açıklaması klasördeki <code>README.txt</code> içindedir. Uygulama ziyaretçiden dosya seçmesini veya yüklemesini istemez. Tam metinler, doğruluğu ve uygulamada yayımlama izni kontrol edildikten sonra eklenmelidir.</div>
+      <div class="ai-notice risale-notice"><strong>Risale metinleri:</strong> Çevrim dışı TXT dosyaları yalnızca yayımlama izni doğrulanmışsa pakete eklenir. Aksi durumda her eser, resmî çevrim içi okuma sayfasına yönlendirilir.</div>
     </div>
   </section>
   <section class="page" id="progress">
@@ -2807,11 +2807,11 @@ if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!m
 const APP_VERSION="10.3.14";
 
 const RISaleBooks = [
-  {id:"sozler", title:"Sözler", file:"./risaleler/sozler.txt"},
-  {id:"mektubat", title:"Mektubat", file:"./risaleler/mektubat.txt"},
-  {id:"lemalar", title:"Lem'alar", file:"./risaleler/lemalar.txt"},
-  {id:"sualar", title:"Şualar", file:"./risaleler/sualar.txt"},
-  {id:"asa", title:"Asâ-yı Mûsâ", file:"./risaleler/asa-yi-musa.txt"}
+  {id:"sozler", title:"Sözler", file:"./risaleler/sozler.txt", officialUrl:"https://risaleinur.hizmetvakfi.org/diyanet/sozler"},
+  {id:"mektubat", title:"Mektubat", file:"./risaleler/mektubat.txt", officialUrl:"https://risaleinur.hizmetvakfi.org/diyanet/mektubat"},
+  {id:"lemalar", title:"Lem'alar", file:"./risaleler/lemalar.txt", officialUrl:"https://risaleinur.hizmetvakfi.org/diyanet/lem-alar"},
+  {id:"sualar", title:"Şualar", file:"./risaleler/sualar.txt", officialUrl:"https://risaleinur.hizmetvakfi.org/diyanet/sualar"},
+  {id:"asa", title:"Asâ-yı Mûsâ", file:"./risaleler/asa-yi-musa.txt", officialUrl:"https://risaleinur.hizmetvakfi.org/diyanet/asa-yi-musa"}
 ];
 const RISaleGlossary = {
   "hakikat": {tr:"Gerçek; doğru ve asıl olan şey.", en:"Truth; what is real and genuine.", forms:["hakikat","hakikati","hakikate","hakikatin","hakikatler"]},
@@ -2841,7 +2841,7 @@ const RISaleTextCache = new Map();
 function risaleLanguageText(tr,en){return appLanguage==="en"?en:tr;}
 function updateRisaleCardStatus(id,ready){
   const node=$("risaleStatus-"+id);if(!node)return;
-  node.textContent=ready?risaleLanguageText("Metin hazır","Text ready"):risaleLanguageText("Paket içindeki TXT dosyasından açılır","Opens from the packaged TXT file");
+  node.textContent=ready?risaleLanguageText("Metin hazır","Text ready"):risaleLanguageText("Resmî çevrim içi metinle açılır","Opens from the packaged TXT file");
 }
 function showRisaleGlossary(key){
   const entry=RISaleGlossary[key];const box=$("risaleGlossaryDefinition");if(!entry||!box)return;
@@ -2870,6 +2870,28 @@ function showRisaleReaderMessage(message){
   const reader=$("risaleReaderText");if(!reader)return;
   reader.replaceChildren();const p=document.createElement("p");p.textContent=message;reader.appendChild(p);
 }
+function showOfficialRisaleFallback(book){
+  const reader=$("risaleReaderText");if(!reader)return;
+  reader.replaceChildren();
+  const message=document.createElement("p");
+  message.textContent=risaleLanguageText(
+    "Bu eser henüz uygulamanın çevrim dışı TXT paketinde bulunmuyor. Tam metni, izin koşullarına uygun olarak resmî çevrim içi kaynağından açabilirsin.",
+    "This work is not included in the app's offline TXT package. Open the full text from its official online source."
+  );
+  const link=document.createElement("a");
+  link.className="btn gold";
+  link.href=book.officialUrl;
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  link.textContent=risaleLanguageText("↗ Resmî metni aç","↗ Open official text");
+  link.setAttribute("aria-label",book.title+" — "+link.textContent);
+  const source=document.createElement("p");
+  source.className="status";
+  source.textContent=risaleLanguageText("Kaynak: Hizmet Vakfı · Diyanet İşleri Başkanlığı Risale-i Nur Külliyatı","Source: Hizmet Vakfı · Diyanet Presidency Risale-i Nur Collection");
+  reader.append(message,link,source);
+  const status=$("risaleReaderStatus");
+  if(status)status.textContent=risaleLanguageText("Çevrim dışı TXT bulunamadı; resmî çevrim içi okuma bağlantısı hazır.","Offline TXT unavailable; official online reading link is ready.");
+}
 async function loadRisalePackagedText(book){
   if(RISaleTextCache.has(book.id))return RISaleTextCache.get(book.id);
   const url=new URL(book.file,document.baseURI);
@@ -2896,8 +2918,8 @@ async function openRisaleReader(id){
     const text=await loadRisalePackagedText(book);
     if(!text){
       updateRisaleCardStatus(id,false);
-      $("risaleReaderStatus").textContent=risaleLanguageText("Bu kitap için TXT dosyası pakette henüz doldurulmamış. Proje dosyalarındaki risaleler/"+book.file.split("/").pop()+" dosyasına izinli ve doğrulanmış metin eklenince burada kendiliğinden okunur.","The packaged TXT for this book has not been filled in yet. Add the authorized, verified text to risaleler/"+book.file.split("/").pop()+" in the project files and it will appear here.");
-      showRisaleReaderMessage(risaleLanguageText("Bu eser için metin henüz pakete eklenmedi.","The text for this work has not yet been added to the package."));
+      updateRisaleCardStatus(id,false);
+      showOfficialRisaleFallback(book);
       return;
     }
     updateRisaleCardStatus(id,true);
@@ -2905,8 +2927,7 @@ async function openRisaleReader(id){
     $("risaleReaderStatus").textContent=risaleLanguageText("Metin uygulamanın kendi paketinden açıldı.","Text opened from the app's own package.");
   }catch(error){
     updateRisaleCardStatus(id,false);
-    $("risaleReaderStatus").textContent=risaleLanguageText("TXT dosyası okunamadı. ZIP içindeki risaleler klasörünün eksiksiz yüklendiğini kontrol et.","Could not read the TXT file. Check that the risaleler folder from the ZIP was uploaded in full.");
-    showRisaleReaderMessage(risaleLanguageText("Kitap metni bulunamadı.","Book text not found."));
+    showOfficialRisaleFallback(book);
   }
 }
 for(const button of document.querySelectorAll("[data-risale-open]"))button.addEventListener("click",()=>openRisaleReader(button.dataset.risaleOpen));
