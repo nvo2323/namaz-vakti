@@ -1,0 +1,9 @@
+NAMAZ VAKTI GEN 10.3.11 — GÜNCELLEME NOTLARI
+
+1. Risaleler bölümündeki beş eser için dijital okuma sayfaları eklendi.
+2. Sözler, Mektubat, Lem'alar, Şualar ve Asâ-yı Mûsâ, Risale-i Nur Enstitüsü'nün ilgili eser sayfalarında açılır.
+3. Kaynak Külliyat sayfası, dijital metin ve lügatçenin Yeni Asya Neşriyat'ın lügatçeli baskısına dayandığını belirtir.
+4. Telif ve metin doğruluğu gözetilerek kitap metinleri uygulamanın içine kopyalanmadı; okuma bağlantıları kaynak siteye yönlendirir.
+5. 10.3.10 sürümündeki Namaz GEN AI/Cloudflare Worker bağlantısı ve diğer uygulama özellikleri korunmuştur. Worker kodu değişmediği için yeniden dağıtım gerekmez.
+
+Yayınlama: GitHub Pages main / (root). static.yml ve releases klasörü kullanılmaz.

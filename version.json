@@ -1,15 +1,13 @@
 {
-  "version": "10.3.10",
+  "version": "10.3.11",
   "name": "Namaz Vakti GEN",
   "released": "2026-12-31",
   "mandatory": true,
   "update_mode": "button-confirmed-service-worker-migration",
   "notes": [
-    "Namaz GEN AI ücretli OpenAI API bağlantısından çıkarıldı; Cloudflare Workers AI ücretsiz günlük kotasıyla çalışacak şekilde düzenlendi.",
-    "Ücretsiz AI kotası günlük 10.000 Neuron ile sınırlıdır ve tüm uygulama kullanıcıları tarafından ortak kullanılır; kota dolunca AI durur ve yenilenince tekrar kullanılabilir.",
-    "Ücretli API anahtarı veya OpenAI faturalandırması gerekmez. Cloudflare hesabı ücretsiz planda tutulmalı; ücretli plana geçilmemelidir.",
-    "AI, uygulamada seçili desteklenen dili kullanır ve yazım, büyük-küçük harf ve noktalama hatalarını anlamaya çalışır.",
-    "Mezhepler arasında taraf tutmama ve doğrulanmamış dinî kaynak üretmeme kuralları korundu.",
-    "Risale-i Nur Kütüphanesi beş eser başlığıyla korunmuştur; doğrulanmış ve izinli tam metinler henüz pakette yoktur."
+    "Risaleler bölümüne Sözler, Mektubat, Lem'alar, Şualar ve Asâ-yı Mûsâ için Risale-i Nur Enstitüsü dijital okuma sayfalarına bağlantılar eklendi.",
+    "Kitapların tam metinleri Namaz Vakti GEN paketine kopyalanmaz; kaynak sitede açılır. Böylece metinler uygulama tarafından değiştirilmez veya tahminî biçimde tamamlanmaz.",
+    "Kaynak Külliyat sayfası, metin ve lügatçenin Yeni Asya Neşriyat lügatçeli baskısına dayandığını belirtir.",
+    "10.3.10 sürümündeki Cloudflare Workers AI bağlantısı ve diğer uygulama işlevleri korunmuştur; Worker kodu değiştirilmedi."
   ]
 }
