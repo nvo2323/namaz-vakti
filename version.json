@@ -1,15 +1,14 @@
 {
-  "version": "10.3.14",
+  "version": "10.3.15",
   "name": "Namaz Vakti GEN",
   "released": "2026-12-31",
   "mandatory": true,
   "update_mode": "button-confirmed-service-worker-migration",
   "notes": [
-    "Takva Ligi ortak sıralaması aylık ilk 100 katılımcıyı gösterecek şekilde güncellendi; yalnızca takma ad, avatar ve toplam sayı RPC üzerinden sunulur.",
-    "Takva Ligi SQL güncellemesi, herkese yalnızca sıralamayı okuma izni verir; hesap kimliği, e-posta ve ayrıntılı namaz kayıtları açılmaz.",
-    "Günün hadisi ve günün kıssası, Türkiye saatine göre her gün değişen sabit bir içerik olarak gösterilir; kaynak ve derece/ayet bilgileri eklenmiştir.",
-    "Ramazan Bayramı, Kurban Bayramı ve arife günleri Hicrî takvimde işaretlenir; ana sayfada bayram mesajı gösterilir.",
-    "1 Ocak boyunca ekranda yalnızca istenen özel mesaj gösterilir; 2 Ocak'ta uygulama normal görünümüne döner.",
-    "Sıradaki namaz vakti satırı ve Risaleler için uygulama içi TXT okuyucu korunmuştur."
+    "Beş özgün Türkçe okuma metni uygulama içi okuyucuya eklendi: Kâinatı Okumak, Dua ve İçtenlik, İlim-Akıl-Ahlak, Sabır-Umut-İrade, Kardeşlik ve Sorumluluk.",
+    "Bu içerikler Namaz Vakti GEN için sıfırdan yazılmıştır; Risale-i Nur Külliyatı'nın asıl eserleri veya Said Nursî'nin metinleri değildir.",
+    "TXT dosyaları risaleler klasörüne eklendi ve çevrim dışı kullanım için isteğe bağlı önbelleğe alınıyor.",
+    "PWA önbellek revizyonu yenilendi; GitHub Pages proje yolu ve uygulama manifesti korundu.",
+    "Takva Ligi, namaz vakitleri, kişisel kayıtlar ve mevcut uygulama bölümleri korunmuştur."
   ]
 }
