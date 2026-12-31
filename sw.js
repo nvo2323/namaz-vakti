@@ -7,13 +7,12 @@ const CORE_ASSETS = [
   "./version.json",
   "./icon.svg",
   "./icon-192.png",
-  "./icon-512.png",
-  "./risaleler/sozler.txt",
-  "./risaleler/mektubat.txt",
-  "./risaleler/lemalar.txt",
-  "./risaleler/sualar.txt",
-  "./risaleler/asa-yi-musa.txt"
+  "./icon-512.png"
 ];
+
+// Risale TXT dosyaları bu sürümde yalnızca yer tutucudur ve depoda bulunmayabilir.
+// Bu nedenle cache.addAll() kurulumunu engellememeleri için zorunlu listede tutulmazlar.
+// Dosyalar ileride eklendiğinde fetch olayı bunları ağdan alıp önbelleğe kaydedebilir.
 const OPTIONAL_ASSETS = [
   "./rehber-3d.png",
   "./namaz-3d-kiyam.jpg",
