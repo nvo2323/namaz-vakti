@@ -1,5 +1,5 @@
 /* Namaz Vakti GEN 10.3.14 — kullanıcı onaylı güncelleme. */
-const CACHE_NAME = "namaz-vakti-gen-v10-3-14-shell";
+const CACHE_NAME = "namaz-vakti-gen-v10-3-14-r2-shell";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -31,8 +31,25 @@ const versionURL = new URL("./version.json", scopeURL);
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const requests = CORE_ASSETS.map(path => new Request(new URL(path, scopeURL), { cache: "reload" }));
-    await cache.addAll(requests);
+
+    // Her çekirdek dosyayı ayrı indir. Tek bir ikon/manifest yanıtı başarısız
+    // olduğunda tüm güncellemenin kurulumu iptal edilmesin.
+    await Promise.all(CORE_ASSETS.map(async path => {
+      const request = new Request(new URL(path, scopeURL), { cache: "reload" });
+      try {
+        const response = await fetch(request);
+        if (!response.ok || response.type === "opaque") {
+          throw new Error("HTTP " + response.status + " — " + path);
+        }
+        await cache.put(request, response);
+      } catch (error) {
+        // Uygulamanın yeni HTML'si veya sürüm bilgisi yoksa güncelleme güvenle
+        // devreye alınamaz. Diğer yardımcı dosyalar engelleyici değildir.
+        if (path === "./index.html" || path === "./version.json") throw error;
+        console.warn("Çekirdek olmayan dosya önbelleğe alınamadı:", path, error);
+      }
+    }));
+
     await Promise.all(OPTIONAL_ASSETS.map(async path => {
       try {
         const request = new Request(new URL(path, scopeURL), { cache: "reload" });
@@ -42,6 +59,7 @@ self.addEventListener("install", event => {
         // İsteğe bağlı görsellerin indirilememesi güncellemeyi engellemez.
       }
     }));
+
     // Yeni sürüm indirilir; etkinleştirme Güncelle düğmesine basılana kadar bekler.
   })());
 });
