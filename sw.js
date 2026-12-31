@@ -10,9 +10,8 @@ const CORE_ASSETS = [
   "./icon-512.png"
 ];
 
-// Risale TXT dosyaları bu sürümde yalnızca yer tutucudur ve depoda bulunmayabilir.
-// Bu nedenle cache.addAll() kurulumunu engellememeleri için zorunlu listede tutulmazlar.
-// Dosyalar ileride eklendiğinde fetch olayı bunları ağdan alıp önbelleğe kaydedebilir.
+// Özgün okuma TXT dosyaları isteğe bağlı varlıklardır.
+// Kurulum bunları indirip önbelleğe alır; geçici ağ hatası uygulamanın kurulmasını engellemez.
 const OPTIONAL_ASSETS = [
   "./rehber-3d.png",
   "./namaz-3d-kiyam.jpg",
