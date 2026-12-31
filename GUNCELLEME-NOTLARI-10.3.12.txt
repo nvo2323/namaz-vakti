@@ -1,0 +1,16 @@
+NAMAZ VAKTİ GEN · v10.3.12
+
+YENİLİKLER
+- Namaz vakti geri sayımının üstünde sıradaki vakit adı ayrıca gösterilir.
+- Risaleler için uygulama içinde bir okuma ekranı eklendi.
+- Yazı boyutu A− / A / A+ kontrolleriyle ayarlanabilir.
+- İzinli .txt metinleri bu cihazın tarayıcı deposuna kaydedilir; sunucuya gönderilmez.
+- Seçilmiş sözlük kelimeleri metin içinde vurgulanır; üzerine gelince veya dokununca anlamı görünür.
+
+ÖNEMLİ İÇERİK NOTU
+- Bu pakete Said Nursî'nin kitaplarının tam metinleri eklenmemiştir. Tam metinlerin uygulamada dağıtılması için hak sahibinden/yayıncıdan gerekli yayın ve çoğaltma izni doğrulanmalıdır.
+- Reader, yalnızca kullanıcının uygulamada kullanma yetkisi olan düz metin (.txt) dosyalarını yerel olarak açar.
+
+KORUNANLAR
+- Namaz vakti hesaplama, takvim, kıble, Supabase kayıtları, Takva Ligi ve mevcut diğer sayfalar.
+- Cloudflare Workers AI bağlantısı ve Worker endpoint ayarı değiştirilmedi.

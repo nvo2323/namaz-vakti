@@ -1,5 +1,5 @@
-/* Namaz Vakti GEN 10.3.11 — kullanıcı onaylı güncelleme. */
-const CACHE_NAME = "namaz-vakti-gen-v10-3-11-shell";
+/* Namaz Vakti GEN 10.3.12 — kullanıcı onaylı güncelleme. */
+const CACHE_NAME = "namaz-vakti-gen-v10-3-12-shell";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -72,7 +72,7 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("message", event => {
   if (event.data?.type === "GET_RELEASE_VERSION" && event.ports?.[0]) {
-    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.11" });
+    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.12" });
   }
 });
 

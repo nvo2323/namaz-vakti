@@ -1,13 +1,15 @@
 {
-  "version": "10.3.11",
+  "version": "10.3.12",
   "name": "Namaz Vakti GEN",
   "released": "2026-12-31",
   "mandatory": true,
   "update_mode": "button-confirmed-service-worker-migration",
   "notes": [
-    "Risaleler bölümüne Sözler, Mektubat, Lem'alar, Şualar ve Asâ-yı Mûsâ için Risale-i Nur Enstitüsü dijital okuma sayfalarına bağlantılar eklendi.",
-    "Kitapların tam metinleri Namaz Vakti GEN paketine kopyalanmaz; kaynak sitede açılır. Böylece metinler uygulama tarafından değiştirilmez veya tahminî biçimde tamamlanmaz.",
-    "Kaynak Külliyat sayfası, metin ve lügatçenin Yeni Asya Neşriyat lügatçeli baskısına dayandığını belirtir.",
-    "10.3.10 sürümündeki Cloudflare Workers AI bağlantısı ve diğer uygulama işlevleri korunmuştur; Worker kodu değiştirilmedi."
+    "Namaz vakitleri sayacının üstünde sıradaki vakit adı ayrı ve belirgin olarak gösterilir.",
+    "Risaleler için uygulama içinde açılan yerel okuma ekranı eklendi; yazı boyutu büyütülebilir, küçültülebilir ve varsayılana döndürülebilir.",
+    "İzinli TXT metinleri yalnızca kullanıcının cihazındaki IndexedDB yerel deposunda saklanır; sunucuya veya Supabase hesabına gönderilmez.",
+    "Sözlükteki seçilmiş kelimeler metin içinde vurgulanır; üzerine gelindiğinde veya dokunulduğunda Türkçe açıklaması gösterilir. İngilizce arayüzde açıklamaların İngilizce karşılığı bulunur.",
+    "Tam kitap metinleri bu pakete kopyalanmamıştır; yayın/çoğaltma izni doğrulanmış metinler gerektiğinde eklenebilir.",
+    "Önceki namaz vakitleri, hesaplar, kayıtlar, AI Worker bağlantısı ve uygulama özellikleri korunmuştur."
   ]
 }

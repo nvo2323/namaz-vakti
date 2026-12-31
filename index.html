@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#edf3fb">
-<meta name="application-name" content="Namaz Vakti GEN v10.3.11">
+<meta name="application-name" content="Namaz Vakti GEN v10.3.12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Namaz Vakti GEN">
@@ -281,7 +281,7 @@ body{background-attachment:fixed}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-/* Namaz Vakti GEN 10.3.11: ilk açılış kişiselleştirme ve dil seçimi */
+/* Namaz Vakti GEN 10.3.12: ilk açılış kişiselleştirme ve dil seçimi */
 html.nvo-needs-onboarding,html.nvo-needs-onboarding body{overflow:hidden}
 html.nvo-needs-onboarding body>header,html.nvo-needs-onboarding body>main,html.nvo-needs-onboarding body>footer{visibility:hidden!important}
 .first-run-overlay{display:none;position:fixed;inset:0;z-index:10000;place-items:center;padding:20px;background:rgba(5,20,16,.94);overflow-y:auto}
@@ -302,7 +302,7 @@ html.nvo-lang-pending body>header,html.nvo-lang-pending body>main,html.nvo-lang-
 @media(max-width:520px){.first-run-overlay{padding:12px}.first-run-card{border-radius:19px}}
 
 
-/* Namaz Vakti GEN 10.3.11 - yeni öğrenme alanları ve kişiselleştirme */
+/* Namaz Vakti GEN 10.3.12 - yeni öğrenme alanları ve kişiselleştirme */
 .logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
 .background-customizer{margin:16px 0 4px;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel2)}
 .background-customizer h4{margin:0 0 7px;color:var(--text)}
@@ -398,7 +398,7 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
 @media(prefers-reduced-motion:reduce){.prayer-guide-visual img,.forced-update-progress span{animation:none}}
 
 
-/* 10.3.11 — mavi tema, yüksek kontrast ve hafif arayüz */
+/* 10.3.12 — mavi tema, yüksek kontrast ve hafif arayüz */
 :root{--bg:#0b1930;--panel:#132849;--panel2:#1b365d;--green:#2d6eb0;--gold:#a9c9ef;--text:#f6f9ff;--muted:#c2d1e5;--line:#3a587c;--danger:#ffb2b2}
 html[data-theme="light"]{--bg:#edf3fb;--panel:#fff;--panel2:#e7eff9;--green:#245d9c;--gold:#245d9c;--text:#172b46;--muted:#425b78;--line:#c7d6e8}
 html[data-theme="dark"] body{background:linear-gradient(145deg,#08162c,#102747 65%,#0b1930)!important}
@@ -471,7 +471,7 @@ html[data-theme="friday"] .hijri-day-detail,html[data-theme="friday"] .calendar-
 html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-weekday{color:#245d9c!important}
 
 
-/* 10.3.11-r1: Renkli zeminlerde kapsül etiketleri ve durum metinleri yüksek kontrastlı olsun. */
+/* 10.3.12-r1: Renkli zeminlerde kapsül etiketleri ve durum metinleri yüksek kontrastlı olsun. */
 .hero .app-chip,
 .hero .app-chip * { color: #ffffff !important; }
 .hero .app-chip {
@@ -551,6 +551,25 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
 .risale-book p{margin:0 0 8px;color:var(--muted);font-size:12px;line-height:1.5}
 .risale-status{display:inline-block;font-size:11px;font-weight:700;color:var(--muted)}
 .risale-notice{margin-top:18px}
+.next-prayer-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 12px;padding:10px 13px;border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--text);font-size:14px}
+.next-prayer-line strong{font-size:16px;color:var(--gold);font-weight:900}
+.risale-reader{margin-top:18px;padding:15px;border:1px solid var(--gold);border-radius:16px;background:var(--panel)}
+.risale-reader-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.risale-reader-top h4{margin:0;flex:1;min-width:140px;color:var(--text)}
+.risale-font-tools{display:flex;gap:6px}
+.risale-font-tools .btn{min-width:42px;padding:8px 10px}
+.risale-import-box{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg,transparent)}
+.risale-import-box label{display:block;margin-bottom:8px;color:var(--text)}
+.risale-import-box input[type=file]{max-width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
+.risale-reader-note{font-size:12px;line-height:1.55;color:var(--muted);margin:7px 0}
+.risale-reader-text{--risale-font-size:18px;margin:14px 0;padding:18px;min-height:220px;max-height:65vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg,transparent);color:var(--text);font-size:var(--risale-font-size);line-height:1.95;white-space:normal;overflow-wrap:anywhere}
+.risale-reader-text p{margin:0 0 1em;white-space:pre-wrap}
+.risale-glossary-term{border-bottom:1px dotted var(--gold);color:var(--gold);font-weight:750;cursor:help;border-radius:3px}
+.risale-glossary-term:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.risale-glossary-box{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg,transparent);color:var(--text)}
+.risale-glossary-definition{margin-top:8px;padding:10px;border-radius:9px;background:var(--panel);color:var(--text);font-size:14px;line-height:1.6;min-height:42px}
+.risale-reader-footer{display:flex;justify-content:flex-end;margin-top:12px}
+@media(max-width:520px){.risale-reader{padding:10px}.risale-reader-text{padding:12px;max-height:60vh}.risale-reader-top{align-items:flex-start}.risale-reader-top h4{order:3;flex-basis:100%}.next-prayer-line{font-size:13px}}
 @media(max-width:520px){.ai-message{max-width:100%}.ai-actions .btn{flex:1}.brand-version{font-size:10px;padding:2px 6px}}
 </style>
 
@@ -603,7 +622,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
   </section>
   <div class="brand">
     <div class="logo"><img src="icon.svg" alt="Namaz Vakti GEN logosu"></div>
-    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.11</span></h1><small>İbadet ve öğrenme alanı</small></div>
+    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.12</span></h1><small>İbadet ve öğrenme alanı</small></div>
   </div>
   <div class="header-date-wrap"><div class="header-date" id="headerDate">Tarih yükleniyor</div><div class="header-date hijri-header-date" id="headerHijriDate">Hicrî tarih yükleniyor</div></div>
 </header>
@@ -627,7 +646,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
               </div>
             </div>
             <p id="forcedUpdateMessage">Yeni sürüm yüklenmeye hazır.</p>
-            <h3 class="forced-update-notes-title" id="forcedUpdateNotesTitle">Yenilikler · 10.3.11</h3><ul class="forced-update-notes" id="forcedUpdateNotes"><li>Risaleler bölümüne beş eser için dijital okuma bağlantıları eklendi.</li><li>Sözler, Mektubat, Lem'alar, Şualar ve Asâ-yı Mûsâ kaynak sayfalarında açılır.</li><li>Tam metinler kaynak sitede görüntülenir; uygulama metinleri kopyalamaz veya değiştirmez.</li><li>Mevcut namaz, hesap, kayıt ve AI özellikleri korunmuştur.</li></ul>
+            <h3 class="forced-update-notes-title" id="forcedUpdateNotesTitle">Yenilikler · 10.3.12</h3><ul class="forced-update-notes" id="forcedUpdateNotes"><li>Namaz geri sayımının üstünde sıradaki vakit adı gösterilir.</li><li>Risaleler için uygulama içi yerel okuyucu eklendi.</li><li>Yazı boyutu ayarı, izinli TXT içe aktarma ve seçilmiş kelimeler için sözlük desteği eklendi.</li><li>Yerel kitap metinleri bu cihazda tutulur; sunucuya gönderilmez.</li></ul>
             <div class="forced-update-progress" id="forcedUpdateProgress" hidden><span></span></div>
             <p id="forcedUpdateStatus" class="forced-update-status" role="status" aria-live="polite">Yeni sürüm kontrol edildi.</p>
             <button type="button" class="btn gold" id="retryForcedUpdate">⬇ Güncellemeyi yükle</button>
@@ -689,10 +708,11 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
       </div>
 
       <div class="panel">
-        <h3>🕰️ Sıradaki Namaz</h3>
+        <h3>🕰️ Namaz Vaktine Kalan Süre</h3>
         <p id="timesTitle">Konum seçildiğinde vakitler burada görünür.</p>
+        <p class="next-prayer-line"><span>Sıradaki vakit:</span> <strong id="nextPrayerLabel">Vakit bekleniyor</strong></p>
         <div class="countdown">
-          <small id="nextName">Sıradaki namaz</small>
+          <small id="nextName">Sıradaki vakit</small>
           <strong id="remaining">--:--:--</strong>
           <p id="nextHint">Vakit bilgisi bekleniyor.</p>
         </div>
@@ -1081,7 +1101,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.11 · Güncelleme denetimi</p>
+        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.12 · Güncelleme denetimi</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -1152,18 +1172,46 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
   <section class="page" id="risale">
     <div class="panel risale-panel">
       <h3>📚 Risale-i Nur Kütüphanesi</h3>
-      <p>Beş eserin dijital okuma sayfalarına buradan ulaşabilirsin. Tam metinler kaynak sitede açılır; Namaz Vakti GEN metinleri kopyalamaz veya değiştirmez.</p>
+      <p>Kitaplar bu bölümde, uygulamanın kendi okuma ekranında açılır. Metin dosyaları bu cihazda saklanır; herhangi bir sunucuya veya hesaba gönderilmez.</p>
       <div class="risale-grid">
-        <article class="risale-book"><div class="risale-book-mark">01</div><div class="risale-book-content"><h4>Sözler</h4><p>Kaynak baskı: 992 sayfa.</p><span class="risale-status">Dijital okuma sayfası</span><a class="btn secondary risale-read-link" href="https://www.risaleinurenstitusu.org/kulliyat/sozler/" target="_blank" rel="noopener noreferrer" aria-label="Sözler dijital okuma sayfasını yeni sekmede aç">Kaynakta oku ↗</a></div></article>
-        <article class="risale-book"><div class="risale-book-mark">02</div><div class="risale-book-content"><h4>Mektubat</h4><p>Kaynak baskı: 656 sayfa.</p><span class="risale-status">Dijital okuma sayfası</span><a class="btn secondary risale-read-link" href="https://www.risaleinurenstitusu.org/kulliyat/mektubat/" target="_blank" rel="noopener noreferrer" aria-label="Mektubat dijital okuma sayfasını yeni sekmede aç">Kaynakta oku ↗</a></div></article>
-        <article class="risale-book"><div class="risale-book-mark">03</div><div class="risale-book-content"><h4>Lem'alar</h4><p>Kaynak baskı: 880 sayfa.</p><span class="risale-status">Dijital okuma sayfası</span><a class="btn secondary risale-read-link" href="https://www.risaleinurenstitusu.org/kulliyat/lemalar/" target="_blank" rel="noopener noreferrer" aria-label="Lem'alar dijital okuma sayfasını yeni sekmede aç">Kaynakta oku ↗</a></div></article>
-        <article class="risale-book"><div class="risale-book-mark">04</div><div class="risale-book-content"><h4>Şualar</h4><p>Kaynak baskı: 960 sayfa.</p><span class="risale-status">Dijital okuma sayfası</span><a class="btn secondary risale-read-link" href="https://www.risaleinurenstitusu.org/kulliyat/sualar/" target="_blank" rel="noopener noreferrer" aria-label="Şualar dijital okuma sayfasını yeni sekmede aç">Kaynakta oku ↗</a></div></article>
-        <article class="risale-book"><div class="risale-book-mark">05</div><div class="risale-book-content"><h4>Asâ-yı Mûsâ</h4><p>Kaynak baskı: 352 sayfa.</p><span class="risale-status">Dijital okuma sayfası</span><a class="btn secondary risale-read-link" href="https://www.risaleinurenstitusu.org/kulliyat/asa-yi-musa/" target="_blank" rel="noopener noreferrer" aria-label="Asâ-yı Mûsâ dijital okuma sayfasını yeni sekmede aç">Kaynakta oku ↗</a></div></article>
+        <article class="risale-book"><div class="risale-book-mark">01</div><div class="risale-book-content"><h4>Sözler</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sozler">Bu cihazda metin yok</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sozler">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">02</div><div class="risale-book-content"><h4>Mektubat</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-mektubat">Bu cihazda metin yok</span><button class="btn secondary risale-read-link" type="button" data-risale-open="mektubat">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">03</div><div class="risale-book-content"><h4>Lem'alar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-lemalar">Bu cihazda metin yok</span><button class="btn secondary risale-read-link" type="button" data-risale-open="lemalar">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">04</div><div class="risale-book-content"><h4>Şualar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sualar">Bu cihazda metin yok</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sualar">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">05</div><div class="risale-book-content"><h4>Asâ-yı Mûsâ</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-asa">Bu cihazda metin yok</span><button class="btn secondary risale-read-link" type="button" data-risale-open="asa">Uygulamada oku</button></div></article>
       </div>
-      <div class="ai-notice risale-notice"><strong>Metin kaynağı ve doğruluk:</strong> Okuma bağlantıları Risale-i Nur Enstitüsü'nün dijital Külliyat sayfalarına gider. Enstitü, metin ve lügatçenin Yeni Asya Neşriyat'ın lügatçeli Risale-i Nur Külliyatı baskısına dayandığını belirtir. Kitap metinleri bu uygulamaya kopyalanmamıştır; kaynak sayfada kendi sunumuyla açılır. Böylece eksik veya tahminî metinler Said Nursî'ye aitmiş gibi gösterilmez. <a href="https://www.risaleinurenstitusu.org/kulliyat/" target="_blank" rel="noopener noreferrer">Külliyatın kaynak sayfası ↗</a></div>
+
+      <section class="risale-reader" id="risaleReader" hidden aria-labelledby="risaleReaderTitle">
+        <div class="risale-reader-top">
+          <button type="button" class="btn secondary" id="risaleBack">← Kitap listesine dön</button>
+          <h4 id="risaleReaderTitle">Kitap okuyucu</h4>
+          <div class="risale-font-tools" aria-label="Yazı boyutu">
+            <button type="button" class="btn secondary" id="risaleFontDown" aria-label="Yazıyı küçült">A−</button>
+            <button type="button" class="btn secondary" id="risaleFontReset">A</button>
+            <button type="button" class="btn secondary" id="risaleFontUp" aria-label="Yazıyı büyüt">A+</button>
+          </div>
+        </div>
+        <div class="risale-import-box">
+          <label for="risaleTextFile"><strong>Bu kitaba ait izinli metin dosyasını (.txt) bu cihaza ekle</strong></label>
+          <input id="risaleTextFile" type="file" accept=".txt,text/plain">
+          <p class="risale-reader-note">Dosya yalnızca bu tarayıcıdaki yerel depoya kaydedilir. Sunucuya, Supabase'e veya AI hizmetine gönderilmez. Yalnızca uygulamada kullanma iznine sahip olduğun metinleri ekle.</p>
+          <p class="status" id="risaleReaderStatus" role="status" aria-live="polite">Bu kitap için henüz yerel metin yok.</p>
+        </div>
+        <div class="risale-reader-text" id="risaleReaderText" tabindex="0" dir="auto" aria-live="polite">
+          <p>Okumaya başlamak için bu kitaba ait izinli bir .txt dosyası seç.</p>
+        </div>
+        <div class="risale-glossary-box">
+          <strong>Seçilmiş kelimelerin anlamı</strong>
+          <p class="risale-reader-note">Sözlükteki seçilmiş kelimeler metin içinde vurgulanır. Kelimenin üzerine gel veya dokun. Her kelime işaretlenmez.</p>
+          <div id="risaleGlossaryDefinition" class="risale-glossary-definition" role="status" aria-live="polite">Bir kelime seçtiğinde Türkçe anlamı burada görünür.</div>
+        </div>
+        <div class="risale-reader-footer">
+          <button type="button" class="btn secondary" id="risaleRemoveText">Bu cihazdaki kitap metnini kaldır</button>
+        </div>
+      </section>
+      <div class="ai-notice risale-notice"><strong>Metin doğruluğu ve kullanım izni:</strong> Said Nursî'nin eserlerinin tam metinleri, yayın/çoğaltma izni doğrulanmadan pakete kopyalanmaz. Türkiye'deki genel koruma süresi eser sahibinin ölümünden itibaren 70 yıldır. Bu sürüm, izinli metin dosyalarını uygulama içindeki okuyucuda açmak için hazırlanmıştır. Kitap metni eklenene kadar eserler boş veya yapay zekâ tarafından tamamlanmış içerikle doldurulmaz.</div>
     </div>
   </section>
-
   <section class="page" id="progress">
     <div class="panel">
       <h3>📊 Kişisel Gelişim Takvimi</h3>
@@ -1309,7 +1357,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
 
 </main>
 
-<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.11 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.12 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
@@ -1436,8 +1484,40 @@ const EN_TEXT={
 "Avatarını dilediğin zaman buradan değiştirebilirsin. Gerçek adını veya e-posta adresini lig adı olarak kullanma.":"You can change your avatar here at any time. Do not use your real name or email address as your league name.",
 "5, 6, 7 ve 8. sınıflar için sınıf düzeyine uygun 20 soruluk yazılı provası. Yalnızca sınıfını seç; ad, okul veya başka kişisel bilgi istenmez.":"A 20-question practice exam for grades 5, 6, 7 and 8, adapted to each grade level. Select only your grade; no name, school or other personal information is requested.",
 "Bu hafta güzel ahlak konusunda öğrendiğin bir davranışı not et. Bu alan kişisel not olarak cihazında saklanır.":"Write down one good-character practice you learned this week. This note is stored on your device.",
-"Namaz GEN AI":"Namaz GEN AI","Risale-i Nur Kütüphanesi":"Risale-i Nur Library","DİNÎ SORU-CEVAP":"RELIGIOUS Q&A","Dini sorular için yardımcı. Büyük-küçük harf, yazım ve noktalama hataları sorun değildir; sorununu doğal şekilde yazabilirsin.":"A helper for religious questions. Capitalization, spelling and punctuation mistakes are okay; write naturally.","Tarafsızlık:":"Neutrality:","Mezhepler arasında taraf tutmaz. Görüş ayrılıklarını, biliniyorsa hangi mezhebin görüşü olduğunu belirterek açıklar. Kesin olmayan bilgiyi kesinmiş gibi sunmaz.":"It does not take sides between schools of thought. It identifies differences and labels a school when known. It does not present uncertain information as certain.","Sorun":"Your question","Soruyu gönder":"Send question","Sohbeti temizle":"Clear chat","Selam! Namaz, abdest, oruç, zekât, hac, Kur’an, hadis ve İslam tarihi gibi dinî konularda soru sorabilirsin. Yazımın veya noktalamanın kusursuz olması gerekmez.":"Hello! You can ask about prayer, ablution, fasting, charity, pilgrimage, the Quran, hadith and Islamic history. Perfect spelling or punctuation is not required.","İlk koleksiyon beş eserden oluşur. Eserlerin tam metinleri yalnızca doğruluğu ve yayın izni kontrol edilmiş dijital nüshalar bulunduğunda eklenir.":"The first collection contains five works. Full texts will be added only when a digital copy has been verified for accuracy and permission to publish.","Sözler":"The Words","Mektubat":"Letters","Lem'alar":"The Flashes","Şualar":"The Rays","Asâ-yı Mûsâ":"The Staff of Moses","Dijital okuma sayfası":"Digital reading page","Kaynakta oku ↗":"Read at source ↗","Beş eserin dijital okuma sayfalarına buradan ulaşabilirsin. Tam metinler kaynak sitede açılır; Namaz Vakti GEN metinleri kopyalamaz veya değiştirmez.":"Open the digital reading pages for these five works here. Full texts open on the source website; Namaz Vakti GEN does not copy or alter the texts.","Metin kaynağı ve doğruluk:":"Text source and accuracy:","Okuma bağlantıları Risale-i Nur Enstitüsü'nün dijital Külliyat sayfalarına gider. Enstitü, metin ve lügatçenin Yeni Asya Neşriyat'ın lügatçeli Risale-i Nur Külliyatı baskısına dayandığını belirtir. Kitap metinleri bu uygulamaya kopyalanmamıştır; kaynak sayfada kendi sunumuyla açılır. Böylece eksik veya tahminî metinler Said Nursî'ye aitmiş gibi gösterilmez.":"Reading links open the digital collection pages of the Risale-i Nur Institute. The Institute states that the text and glossary are based on Yeni Asya Neşriyat's annotated Risale-i Nur Collection edition. The book texts are not copied into this app; they open on the source site in its own presentation. Incomplete or guessed text is therefore not presented as Said Nursî's work.","Külliyatın kaynak sayfası ↗":"Collection source page ↗","Kaynak baskı:":"Source edition:","sayfa.":"pages.","Bu bölümde henüz kitap metni yoktur. Said Nursi'nin yazmadığı, eksik, tahminî veya yapay zekâ tarafından tamamlanmış metinler onun eseri olarak gösterilmeyecek. Doğrulanmış ve kullanım izni bulunan nüshalar eklenene kadar kitaplar okunabilir olarak işaretlenmez.":"No book texts are included yet. Texts not written by Said Nursi, incomplete or guessed texts, or AI-completed text will not be presented as his work. Books will remain unavailable to read until verified, permitted editions are added.","Yenilikler · 10.3.11":"What's new · 10.3.11","Namaz Vakti GEN · Sürüm 10.3.11 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.11 · Update checker"
+"Namaz GEN AI":"Namaz GEN AI","Risale-i Nur Kütüphanesi":"Risale-i Nur Library","DİNÎ SORU-CEVAP":"RELIGIOUS Q&A","Dini sorular için yardımcı. Büyük-küçük harf, yazım ve noktalama hataları sorun değildir; sorununu doğal şekilde yazabilirsin.":"A helper for religious questions. Capitalization, spelling and punctuation mistakes are okay; write naturally.","Tarafsızlık:":"Neutrality:","Mezhepler arasında taraf tutmaz. Görüş ayrılıklarını, biliniyorsa hangi mezhebin görüşü olduğunu belirterek açıklar. Kesin olmayan bilgiyi kesinmiş gibi sunmaz.":"It does not take sides between schools of thought. It identifies differences and labels a school when known. It does not present uncertain information as certain.","Sorun":"Your question","Soruyu gönder":"Send question","Sohbeti temizle":"Clear chat","Selam! Namaz, abdest, oruç, zekât, hac, Kur’an, hadis ve İslam tarihi gibi dinî konularda soru sorabilirsin. Yazımın veya noktalamanın kusursuz olması gerekmez.":"Hello! You can ask about prayer, ablution, fasting, charity, pilgrimage, the Quran, hadith and Islamic history. Perfect spelling or punctuation is not required.","İlk koleksiyon beş eserden oluşur. Eserlerin tam metinleri yalnızca doğruluğu ve yayın izni kontrol edilmiş dijital nüshalar bulunduğunda eklenir.":"The first collection contains five works. Full texts will be added only when a digital copy has been verified for accuracy and permission to publish.","Sözler":"The Words","Mektubat":"Letters","Lem'alar":"The Flashes","Şualar":"The Rays","Asâ-yı Mûsâ":"The Staff of Moses","Dijital okuma sayfası":"Digital reading page","Kaynakta oku ↗":"Read at source ↗","Beş eserin dijital okuma sayfalarına buradan ulaşabilirsin. Tam metinler kaynak sitede açılır; Namaz Vakti GEN metinleri kopyalamaz veya değiştirmez.":"Open the digital reading pages for these five works here. Full texts open on the source website; Namaz Vakti GEN does not copy or alter the texts.","Metin kaynağı ve doğruluk:":"Text source and accuracy:","Okuma bağlantıları Risale-i Nur Enstitüsü'nün dijital Külliyat sayfalarına gider. Enstitü, metin ve lügatçenin Yeni Asya Neşriyat'ın lügatçeli Risale-i Nur Külliyatı baskısına dayandığını belirtir. Kitap metinleri bu uygulamaya kopyalanmamıştır; kaynak sayfada kendi sunumuyla açılır. Böylece eksik veya tahminî metinler Said Nursî'ye aitmiş gibi gösterilmez.":"Reading links open the digital collection pages of the Risale-i Nur Institute. The Institute states that the text and glossary are based on Yeni Asya Neşriyat's annotated Risale-i Nur Collection edition. The book texts are not copied into this app; they open on the source site in its own presentation. Incomplete or guessed text is therefore not presented as Said Nursî's work.","Külliyatın kaynak sayfası ↗":"Collection source page ↗","Kaynak baskı:":"Source edition:","sayfa.":"pages.","Bu bölümde henüz kitap metni yoktur. Said Nursi'nin yazmadığı, eksik, tahminî veya yapay zekâ tarafından tamamlanmış metinler onun eseri olarak gösterilmeyecek. Doğrulanmış ve kullanım izni bulunan nüshalar eklenene kadar kitaplar okunabilir olarak işaretlenmez.":"No book texts are included yet. Texts not written by Said Nursi, incomplete or guessed texts, or AI-completed text will not be presented as his work. Books will remain unavailable to read until verified, permitted editions are added.","Yenilikler · 10.3.12":"What's new · 10.3.12","Namaz Vakti GEN · Sürüm 10.3.12 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.12 · Update checker"
 };
+Object.assign(EN_TEXT, {
+"🕰️ Namaz Vaktine Kalan Süre":"🕰️ Time Until Next Prayer",
+"Sıradaki vakit:":"Next prayer:",
+"Vakit bekleniyor":"Waiting for prayer time",
+"📚 Risale-i Nur Kütüphanesi":"📚 Risale-i Nur Library",
+"Kitaplar bu bölümde, uygulamanın kendi okuma ekranında açılır. Metin dosyaları bu cihazda saklanır; herhangi bir sunucuya veya hesaba gönderilmez.":"Books open in the app's own reader. Text files are stored on this device and are not sent to any server or account.",
+"Risale-i Nur Külliyatı":"Risale-i Nur Collection",
+"Bu cihazda metin yok":"No text on this device",
+"Uygulamada oku":"Read in app",
+"Kitap listesine dön":"Back to book list",
+"Kitap okuyucu":"Book reader",
+"Yazı boyutu":"Text size",
+"Yazıyı küçült":"Decrease text size",
+"Yazıyı büyüt":"Increase text size",
+"Bu kitaba ait izinli metin dosyasını (.txt) bu cihaza ekle":"Add an authorized text file (.txt) for this book to this device",
+"Dosya yalnızca bu tarayıcıdaki yerel depoya kaydedilir. Sunucuya, Supabase'e veya AI hizmetine gönderilmez. Yalnızca uygulamada kullanma iznine sahip olduğun metinleri ekle.":"The file is saved only in this browser's local storage. It is not sent to a server, Supabase or the AI service. Add only texts you are authorized to use in the app.",
+"Bu kitap için henüz yerel metin yok.":"There is no local text for this book yet.",
+"Okumaya başlamak için bu kitaba ait izinli bir .txt dosyası seç.":"To start reading, choose an authorized .txt file for this book.",
+"Seçilmiş kelimelerin anlamı":"Meanings of selected words",
+"Sözlükteki seçilmiş kelimeler metin içinde vurgulanır. Kelimenin üzerine gel veya dokun. Her kelime işaretlenmez.":"Selected glossary words are highlighted in the text. Hover over or tap a word. Not every word is highlighted.",
+"Bir kelime seçtiğinde Türkçe anlamı burada görünür.":"When you select a word, its Turkish meaning appears here.",
+"Bu cihazdaki kitap metnini kaldır":"Remove this book text from this device",
+"Metin doğruluğu ve kullanım izni:":"Text accuracy and permission:",
+"Said Nursî'nin eserlerinin tam metinleri, yayın/çoğaltma izni doğrulanmadan pakete kopyalanmaz. Türkiye'deki genel koruma süresi eser sahibinin ölümünden itibaren 70 yıldır. Bu sürüm, izinli metin dosyalarını uygulama içindeki okuyucuda açmak için hazırlanmıştır. Kitap metni eklenene kadar eserler boş veya yapay zekâ tarafından tamamlanmış içerikle doldurulmaz.":"The full texts of Said Nursî's works are not copied into the package until publication/reproduction permission is verified. The general protection term in Türkiye is 70 years after the author's death. This version provides an in-app reader for authorized text files. Until a book text is added, the books will not be filled with empty or AI-completed content.",
+"Sıradaki vakit":"Next prayer",
+"İmsağa kalan süre":"Time until Fajr",
+"Güneşin doğmasına kalan süre":"Time until sunrise",
+"Öğle vaktine kalan süre":"Time until Dhuhr",
+"İkindi vaktine kalan süre":"Time until Asr",
+"Akşam vaktine kalan süre":"Time until Maghrib",
+"Yatsı vaktine kalan süre":"Time until Isha"
+});
 const originalTextNodes=new WeakMap();
 const originalAttributes=new WeakMap();
 function translateVisibleText(text){
@@ -1697,11 +1777,19 @@ function getNextCountdownEvent(now){
   return countdownSchedule[low]||null;
 }
 function updateCountdown(){
-  if(!prayerRecords.length)return;
+  if(!prayerRecords.length){
+    $("nextPrayerLabel").textContent="Vakit bekleniyor";
+    $("nextName").textContent="Sıradaki vakit";
+    $("remaining").textContent="--:--:--";
+    $("nextHint").textContent="Vakit bilgisi bekleniyor.";
+    document.querySelectorAll(".prayer[data-prayer]").forEach(card=>card.classList.remove("next"));
+    return;
+  }
   const now=Date.now();
   const upcoming=getNextCountdownEvent(now);
-  if(!upcoming){$("nextName").textContent="Vakit verisi sona erdi";$("remaining").textContent="--:--:--";$("nextHint").textContent="Yeni vakit verisi henüz bulunamadı.";return}
+  if(!upcoming){$("nextPrayerLabel").textContent="Vakit verisi sona erdi";$("nextName").textContent="Sıradaki vakit";$("remaining").textContent="--:--:--";$("nextHint").textContent="Yeni vakit verisi henüz bulunamadı.";return}
   const diff=Math.max(0,upcoming.date.getTime()-now);const hours=Math.floor(diff/3600000),minutes=Math.floor((diff%3600000)/60000),seconds=Math.floor((diff%60000)/1000);
+  $("nextPrayerLabel").textContent=upcoming.name;
   $("nextName").textContent=upcoming.label;
   $("remaining").textContent=String(hours).padStart(2,"0")+":"+String(minutes).padStart(2,"0")+(showSeconds?":"+String(seconds).padStart(2,"0"):"");
   $("nextHint").textContent=recordDate(upcoming.record)!==todayInTurkey()?"Bir sonraki günün vakti.":"Vaktin başlamasına kalan süre.";
@@ -1792,7 +1880,7 @@ async function loadPrayerTimes(){
     if(requestToken!==prayerLoadToken)return;
     prayerRecords=[];countdownScheduleSource=null;countdownSchedule=[];renderPrayerGrid(null);renderWeekly();
     if(countdownTimer)clearInterval(countdownTimer);countdownTimer=null;
-    $("nextName").textContent="Sıradaki namaz";$("remaining").textContent="--:--:--";
+    $("nextPrayerLabel").textContent="Vakit bekleniyor";$("nextName").textContent="Sıradaki vakit";$("remaining").textContent="--:--:--";
     $("nextHint").textContent="Vakitler hesaplanamadı.";
     setTimeStatus(error.message,true);
   }
@@ -1854,7 +1942,8 @@ province.addEventListener("change",()=>{
   renderPrayerGrid(null);
   $("timesTitle").textContent="İlçe seçildiğinde vakitler burada görünür.";
   $("timesDate").textContent="Tarih bekleniyor";
-  $("nextName").textContent="Sıradaki namaz";
+  $("nextPrayerLabel").textContent="Vakit bekleniyor";
+  $("nextName").textContent="Sıradaki vakit";
   $("remaining").textContent="--:--:--";
   $("nextHint").textContent="Vakit bilgisi bekleniyor.";
   loadDistricts();
@@ -2540,7 +2629,129 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.11";
+const APP_VERSION="10.3.12";
+
+const RISaleBooks = [
+  {id:"sozler", title:"Sözler"},
+  {id:"mektubat", title:"Mektubat"},
+  {id:"lemalar", title:"Lem'alar"},
+  {id:"sualar", title:"Şualar"},
+  {id:"asa", title:"Asâ-yı Mûsâ"}
+];
+const RISaleGlossary = {
+  "hakikat": {tr:"Gerçek; doğru ve asıl olan şey.", en:"Truth; what is real and genuine.", forms:["hakikat","hakikati","hakikate","hakikatin","hakikatler"]},
+  "tefekkür": {tr:"Bir konu üzerinde dikkatle ve derinlemesine düşünme.", en:"Thoughtful and deep reflection.", forms:["tefekkür","tefekkürü","tefekkürün","tefekkürde"]},
+  "marifet": {tr:"Tanıma, bilme ve bilgi yoluyla kavrama.", en:"Knowledge, recognition and understanding.", forms:["marifet","marifeti","marifetin"]},
+  "ubudiyet": {tr:"Kulluk; Allah'a bağlılığını ibadet ve itaatle gösterme.", en:"Servanthood; showing devotion through worship and obedience.", forms:["ubudiyet","ubudiyeti","ubudiyetin"]},
+  "mahlûkat": {tr:"Yaratılmış bütün varlıklar.", en:"All created beings.", forms:["mahlûkat","mahlûkatın","mahlûkatı"]},
+  "fıtrat": {tr:"Bir varlığın yaratılıştan gelen temel yapısı ve özellikleri.", en:"The innate nature and essential disposition of a being.", forms:["fıtrat","fıtratı","fıtratın"]},
+  "hikmet": {tr:"Yerindelik, derin anlam ve faydayı gözeten bilgi veya davranış.", en:"Wisdom; knowledge or action guided by purpose and benefit.", forms:["hikmet","hikmeti","hikmetin","hikmete"]},
+  "rahmet": {tr:"Merhamet, esirgeme ve iyilik.", en:"Mercy, compassion and benevolence.", forms:["rahmet","rahmeti","rahmetin","rahmete"]},
+  "şuur": {tr:"Bilinç; kişinin kendisini ve çevresini fark etmesi.", en:"Consciousness; awareness of oneself and one's surroundings.", forms:["şuur","şuuru","şuurun","şuurla"]},
+  "tevhid": {tr:"Allah'ın bir ve tek olduğuna inanma.", en:"The belief in the oneness of God.", forms:["tevhid","tevhidi","tevhidin"]},
+  "mânâ": {tr:"Anlam; bir sözün veya şeyin ifade ettiği içerik.", en:"Meaning; the sense or content expressed by a word or thing.", forms:["mânâ","mânâyı","mânâsı","mana","manayı","manası"]},
+  "acz": {tr:"Güçsüzlük; kişinin kendi başına her şeyi yapamaması.", en:"Inability; the limitation of one's own power.", forms:["acz","aczini","aczin"]},
+  "fakr": {tr:"Muhtaçlık; insanın her bakımdan Allah'a ihtiyaç sahibi olduğunu bilmesi.", en:"Needfulness; awareness of human dependence on God.", forms:["fakr","fakrını","fakrın"]},
+  "ihlâs": {tr:"Bir işi gösterişten uzak, samimiyetle ve yalnız Allah rızası için yapma.", en:"Sincerity; acting without show and for God's approval.", forms:["ihlâs","ihlas","ihlâsı","ihlası","ihlâsın"]},
+  "nefis": {tr:"İnsanın benlik ve arzular yönü; bağlama göre farklı anlamlarda kullanılır.", en:"The self and its desires; its precise meaning depends on context.", forms:["nefis","nefsi","nefsin","nefsine"]},
+  "kâinat": {tr:"Bütün evren; içindeki tüm varlıklarla birlikte âlem.", en:"The universe; all existence and its beings.", forms:["kâinat","kainat","kâinatın","kainatın","kâinatı","kainatı"]},
+  "irade": {tr:"Bir şeyi yapmaya veya yapmamaya karar verme gücü.", en:"Will; the capacity to decide to act or not to act.", forms:["irade","iradesi","iradeyi","iradenin"]},
+  "iman": {tr:"İnanma; dinî anlamda Allah'a ve iman esaslarına gönülden bağlılık.", en:"Faith; in religion, heartfelt belief in God and the articles of faith.", forms:["iman","imanı","imanın","imana"]}
+};
+const RISaleGlossaryForms = new Map();
+for (const [key, entry] of Object.entries(RISaleGlossary)) for (const form of entry.forms) RISaleGlossaryForms.set(form.toLocaleLowerCase("tr-TR"), key);
+const RISaleDB_NAME="nvo-risale-local-reader-v1";
+let currentRisaleId=null;
+let currentRisaleFontSize=18;
+let risaleMemoryFallback=new Map();
+function openRisaleDB(){
+  return new Promise((resolve,reject)=>{
+    if(!("indexedDB" in window)){reject(new Error("Bu tarayıcı yerel kitap deposunu desteklemiyor."));return;}
+    const request=indexedDB.open(RISaleDB_NAME,1);
+    request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains("books"))db.createObjectStore("books",{keyPath:"id"});};
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error||new Error("Yerel kitap deposu açılamadı."));
+  });
+}
+async function saveRisaleLocal(book){
+  try{const db=await openRisaleDB();await new Promise((resolve,reject)=>{const tx=db.transaction("books","readwrite");tx.objectStore("books").put(book);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}
+  catch(error){risaleMemoryFallback.set(book.id,book);throw error;}
+}
+async function getRisaleLocal(id){
+  try{const db=await openRisaleDB();const data=await new Promise((resolve,reject)=>{const req=db.transaction("books","readonly").objectStore("books").get(id);req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);});db.close();return data||risaleMemoryFallback.get(id)||null;}
+  catch(_){return risaleMemoryFallback.get(id)||null;}
+}
+async function deleteRisaleLocal(id){
+  try{const db=await openRisaleDB();await new Promise((resolve,reject)=>{const tx=db.transaction("books","readwrite");tx.objectStore("books").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});db.close();}catch(_){}
+  risaleMemoryFallback.delete(id);
+}
+function risaleLanguageText(tr,en){return appLanguage==="en"?en:tr;}
+function updateRisaleCardStatus(id,hasText){const node=$("risaleStatus-"+id);if(node)node.textContent=hasText?risaleLanguageText("Bu cihazda kayıtlı","Saved on this device"):risaleLanguageText("Bu cihazda metin yok","No text on this device");}
+function showRisaleGlossary(key){
+  const entry=RISaleGlossary[key];const box=$("risaleGlossaryDefinition");if(!entry||!box)return;
+  const title=document.createElement("strong");title.textContent=key;
+  const meaning=document.createElement("p");meaning.textContent=risaleLanguageText(entry.tr,entry.en);meaning.style.margin="5px 0 0";
+  const note=document.createElement("small");note.textContent=appLanguage==="en"?"English meaning":"Türkçe anlam";note.style.display="block";note.style.opacity=".75";
+  box.replaceChildren(title,meaning,note);
+}
+function decorateRisaleParagraph(paragraph,text){
+  const parts=String(text).split(/([\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)?)/gu);
+  for(const part of parts){
+    if(!part)continue;
+    const key=RISaleGlossaryForms.get(part.toLocaleLowerCase("tr-TR"));
+    if(!key){paragraph.appendChild(document.createTextNode(part));continue;}
+    const term=document.createElement("span");term.className="risale-glossary-term";term.textContent=part;term.tabIndex=0;term.setAttribute("role","button");term.dataset.glossary=key;term.setAttribute("aria-label",part+" — "+risaleLanguageText("kelime anlamını göster","show word meaning"));paragraph.appendChild(term);
+  }
+}
+function renderRisaleLocalText(text){
+  const reader=$("risaleReaderText");if(!reader)return;
+  reader.replaceChildren();reader.style.setProperty("--risale-font-size",currentRisaleFontSize+"px");
+  const clean=String(text||"").replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");
+  const paragraphs=clean.split(/\n\s*\n/).filter(part=>part.trim());
+  for(const block of paragraphs){const p=document.createElement("p");decorateRisaleParagraph(p,block);reader.appendChild(p);}
+  if(!paragraphs.length){const p=document.createElement("p");p.textContent=risaleLanguageText("Dosya boş görünüyor.","The file appears to be empty.");reader.appendChild(p);}
+}
+async function openRisaleReader(id){
+  const book=RISaleBooks.find(item=>item.id===id);if(!book)return;
+  currentRisaleId=id;currentRisaleFontSize=18;
+  $("risaleReaderTitle").textContent=book.title;
+  $("risaleReader").hidden=false;
+  $("risaleReaderStatus").textContent=risaleLanguageText("Metin aranıyor…","Looking for text…");
+  $("risaleGlossaryDefinition").textContent=risaleLanguageText("Metin içindeki vurgulu kelimelerden birini seç.","Select a highlighted word in the text.");
+  const saved=await getRisaleLocal(id);
+  if(saved?.text){renderRisaleLocalText(saved.text);$("risaleReaderStatus").textContent=risaleLanguageText("Metin bu cihazda kayıtlı. İnternet bağlantısı gerekmeden okuyabilirsin.","Text is saved on this device. You can read it without an internet connection.");}
+  else{renderRisaleLocalText("");$("risaleReaderText").replaceChildren();const p=document.createElement("p");p.textContent=risaleLanguageText("Bu eser için bu cihazda henüz metin bulunmuyor. Yalnızca uygulamada kullanma iznin olan .txt dosyasını ekleyebilirsin.","There is no text for this work on this device yet. You may add a .txt file that you are authorized to use in the app.");$("risaleReaderText").appendChild(p);$("risaleReaderStatus").textContent=risaleLanguageText("Bu kitap için henüz yerel metin yok.","There is no local text for this book yet.");}
+  $("risaleReader").scrollIntoView({behavior:"smooth",block:"start"});
+}
+for(const button of document.querySelectorAll("[data-risale-open]"))button.addEventListener("click",()=>openRisaleReader(button.dataset.risaleOpen));
+if($("risaleBack"))$("risaleBack").addEventListener("click",()=>{$("risaleReader").hidden=true;$("risaleTextFile").value="";currentRisaleId=null;});
+if($("risaleFontDown"))$("risaleFontDown").addEventListener("click",()=>{currentRisaleFontSize=Math.max(14,currentRisaleFontSize-2);$("risaleReaderText").style.setProperty("--risale-font-size",currentRisaleFontSize+"px");});
+if($("risaleFontUp"))$("risaleFontUp").addEventListener("click",()=>{currentRisaleFontSize=Math.min(32,currentRisaleFontSize+2);$("risaleReaderText").style.setProperty("--risale-font-size",currentRisaleFontSize+"px");});
+if($("risaleFontReset"))$("risaleFontReset").addEventListener("click",()=>{currentRisaleFontSize=18;$("risaleReaderText").style.setProperty("--risale-font-size","18px");});
+if($("risaleTextFile"))$("risaleTextFile").addEventListener("change",async event=>{
+  const file=event.target.files?.[0];if(!file||!currentRisaleId)return;
+  if(!file.name.toLowerCase().endsWith(".txt")||(file.type&&!file.type.startsWith("text/plain")&&file.type!=="application/octet-stream")){event.target.value="";$("risaleReaderStatus").textContent=risaleLanguageText("Yalnızca .txt metin dosyası seçebilirsin.","Only .txt text files can be selected.");return;}
+  if(file.size>10*1024*1024){event.target.value="";$("risaleReaderStatus").textContent=risaleLanguageText("Dosya 10 MB sınırını aşıyor.","The file exceeds the 10 MB limit.");return;}
+  try{
+    const text=await file.text();if(!text.trim())throw new Error("empty");
+    const book=RISaleBooks.find(item=>item.id===currentRisaleId);
+    await saveRisaleLocal({id:currentRisaleId,title:book.title,text,updatedAt:Date.now()});
+    renderRisaleLocalText(text);
+    $("risaleReaderStatus").textContent=risaleLanguageText("Metin bu cihazda kaydedildi. İnternet gerekmeden uygulama içinde okunabilir.","Text saved on this device. It can be read in the app without internet.");
+    updateRisaleCardStatus(currentRisaleId,true);event.target.value="";
+  }catch(error){$("risaleReaderStatus").textContent=error.message==="empty"?risaleLanguageText("Dosya boş görünüyor.","The file appears to be empty."):risaleLanguageText("Metin kaydedilemedi. Tarayıcının yerel depolama alanını kontrol et.","Could not save text. Check the browser's local storage.");}
+});
+if($("risaleRemoveText"))$("risaleRemoveText").addEventListener("click",async()=>{
+  if(!currentRisaleId)return;if(!window.confirm("Bu kitaba ait metin yalnızca bu cihazdan kaldırılacak. Devam edilsin mi?"))return;await deleteRisaleLocal(currentRisaleId);renderRisaleLocalText("");$("risaleReaderText").replaceChildren();const p=document.createElement("p");p.textContent=risaleLanguageText("Bu cihazdaki kitap metni kaldırıldı.","The book text was removed from this device.");$("risaleReaderText").appendChild(p);$("risaleReaderStatus").textContent=p.textContent;updateRisaleCardStatus(currentRisaleId,false);
+});
+function handleRisaleTerm(target){const term=target?.closest?.("[data-glossary]");if(term)showRisaleGlossary(term.dataset.glossary);}
+if($("risaleReaderText")){
+  $("risaleReaderText").addEventListener("mouseover",event=>handleRisaleTerm(event.target));
+  $("risaleReaderText").addEventListener("focusin",event=>handleRisaleTerm(event.target));
+  $("risaleReaderText").addEventListener("click",event=>handleRisaleTerm(event.target));
+  $("risaleReaderText").addEventListener("keydown",event=>{if((event.key==="Enter"||event.key===" ")&&event.target.matches("[data-glossary]")){event.preventDefault();showRisaleGlossary(event.target.dataset.glossary);}});
+}
+(async()=>{for(const book of RISaleBooks){const saved=await getRisaleLocal(book.id);updateRisaleCardStatus(book.id,!!saved?.text);}})();
 
 const AI_WORKER_URL="https://namaz-vakti-gen-ai.muhammedtas2014.workers.dev"; // Ücretsiz Cloudflare Worker adresinle değiştir.
 const aiQuestionInput=$("aiQuestion");
