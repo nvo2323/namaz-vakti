@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#edf3fb">
-<meta name="application-name" content="Namaz Vakti GEN v10.3.14">
+<meta name="application-name" content="Namaz Vakti GEN v10.3.15">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Namaz Vakti GEN">
@@ -638,7 +638,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
       <button type="button" class="menu-option" data-page="mosques"><span class="menu-icon">🕌</span><strong>Camiler</strong></button>
       <button type="button" class="menu-option" data-page="quran"><span class="menu-icon">✦</span><strong>Kur'an Öğrenme</strong></button>
       <button type="button" class="menu-option" data-page="ai"><span class="menu-icon">✧</span><strong>Namaz GEN AI</strong></button>
-      <button type="button" class="menu-option" data-page="risale"><span class="menu-icon">📚</span><strong>Risale-i Nur Kütüphanesi</strong></button>
+      <button type="button" class="menu-option" data-page="risale"><span class="menu-icon">📚</span><strong>Özgün Okuma Kütüphanesi</strong></button>
       <button type="button" class="menu-option" data-page="progress"><span class="menu-icon">📊</span><strong>Gelişimim</strong></button>
       <button type="button" class="menu-option" data-page="memorize"><span class="menu-icon">🧠</span><strong>Ezber Atölyesi</strong></button>
       <button type="button" class="menu-option" data-page="quiz"><span class="menu-icon">❔</span><strong>Bilgi Sınavı</strong></button>
@@ -650,7 +650,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
   </section>
   <div class="brand">
     <div class="logo"><img src="icon.svg" alt="Namaz Vakti GEN logosu"></div>
-    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.14</span></h1><small>İbadet ve öğrenme alanı</small></div>
+    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.15</span></h1><small>İbadet ve öğrenme alanı</small></div>
   </div>
   <div class="header-date-wrap"><div class="header-date" id="headerDate">Tarih yükleniyor</div><div class="header-date hijri-header-date" id="headerHijriDate">Hicrî tarih yükleniyor</div></div>
 </header>
@@ -1223,14 +1223,14 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
 
   <section class="page" id="risale">
     <div class="panel risale-panel">
-      <h3>📚 Risale-i Nur Kütüphanesi</h3>
-      <p>Kitaplar doğrudan Namaz Vakti GEN uygulamasının içindeki okuyucuda açılır. Metinler, uygulama paketindeki <code>risaleler</code> klasöründen okunur; harici bir okuma sitesine yönlendirme yapılmaz.</p>
+      <h3>📖 Özgün Okuma Kütüphanesi</h3>
+      <p>Bu bölümde Namaz Vakti GEN için sıfırdan yazılmış beş özgün Türkçe okuma metni bulunur. Bunlar Risale-i Nur Külliyatı'nın asıl eserleri değildir ve Said Nursî'ye ait metinler olarak sunulmaz. TXT dosyaları uygulamanın kendi paketinden açılır.</p>
       <div class="risale-grid">
-        <article class="risale-book"><div class="risale-book-mark">01</div><div class="risale-book-content"><h4>Sözler</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sozler">Resmî çevrim içi metinle açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sozler">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">02</div><div class="risale-book-content"><h4>Mektubat</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-mektubat">Resmî çevrim içi metinle açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="mektubat">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">03</div><div class="risale-book-content"><h4>Lem'alar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-lemalar">Resmî çevrim içi metinle açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="lemalar">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">04</div><div class="risale-book-content"><h4>Şualar</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-sualar">Resmî çevrim içi metinle açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sualar">Uygulamada oku</button></div></article>
-        <article class="risale-book"><div class="risale-book-mark">05</div><div class="risale-book-content"><h4>Asâ-yı Mûsâ</h4><p>Risale-i Nur Külliyatı</p><span class="risale-status" id="risaleStatus-asa">Resmî çevrim içi metinle açılır</span><button class="btn secondary risale-read-link" type="button" data-risale-open="asa">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">01</div><div class="risale-book-content"><h4>Kâinatı Okumak</h4><p>Gözlem, anlam ve şükür</p><span class="risale-status" id="risaleStatus-sozler">Özgün TXT metni · 1</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sozler">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">02</div><div class="risale-book-content"><h4>Dua ve İçtenlik</h4><p>Samimiyet, umut ve güzel söz</p><span class="risale-status" id="risaleStatus-mektubat">Özgün TXT metni · 2</span><button class="btn secondary risale-read-link" type="button" data-risale-open="mektubat">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">03</div><div class="risale-book-content"><h4>İlim, Akıl ve Ahlak</h4><p>Öğrenmek ve bilgiyi iyilik için kullanmak</p><span class="risale-status" id="risaleStatus-lemalar">Özgün TXT metni · 3</span><button class="btn secondary risale-read-link" type="button" data-risale-open="lemalar">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">04</div><div class="risale-book-content"><h4>Sabır, Umut ve İrade</h4><p>Zorluklarda dengeli kalmak</p><span class="risale-status" id="risaleStatus-sualar">Özgün TXT metni · 4</span><button class="btn secondary risale-read-link" type="button" data-risale-open="sualar">Uygulamada oku</button></div></article>
+        <article class="risale-book"><div class="risale-book-mark">05</div><div class="risale-book-content"><h4>Kardeşlik ve Sorumluluk</h4><p>Merhamet, adalet ve emanet</p><span class="risale-status" id="risaleStatus-asa">Özgün TXT metni · 5</span><button class="btn secondary risale-read-link" type="button" data-risale-open="asa">Uygulamada oku</button></div></article>
       </div>
 
       <section class="risale-reader" id="risaleReader" hidden aria-labelledby="risaleReaderTitle">
@@ -1244,7 +1244,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
           </div>
         </div>
         <div class="risale-source-box">
-          <p class="risale-reader-note">Önce uygulama paketindeki izinli TXT metni aranır; bulunamazsa eserin resmî çevrim içi okuma sayfası açılır.</p>
+          <p class="risale-reader-note">Bu okuyucu, aşağıdaki özgün okuma metinlerini uygulamanın paketindeki UTF-8 TXT dosyalarından açar.</p>
           <p class="status" id="risaleReaderStatus" role="status" aria-live="polite">Kitap metni yükleniyor…</p>
         </div>
         <div class="risale-reader-text" id="risaleReaderText" tabindex="0" dir="auto" aria-live="polite">
@@ -1256,7 +1256,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
           <div id="risaleGlossaryDefinition" class="risale-glossary-definition" role="status" aria-live="polite">Bir kelime seçtiğinde anlamı burada görünür.</div>
         </div>
       </section>
-      <div class="ai-notice risale-notice"><strong>Risale metinleri:</strong> Çevrim dışı TXT dosyaları yalnızca yayımlama izni doğrulanmışsa pakete eklenir. Aksi durumda her eser, resmî çevrim içi okuma sayfasına yönlendirilir.</div>
+      <div class="ai-notice risale-notice"><strong>İçerik notu:</strong> Bu beş metin özgün olarak yazılmıştır. Risale-i Nur Külliyatı'nın yerine geçmez, ondan alıntı veya uyarlama değildir ve dinî hüküm kaynağı olarak kullanılmamalıdır.</div>
     </div>
   </section>
   <section class="page" id="progress">
@@ -2804,14 +2804,14 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.14";
+const APP_VERSION="10.3.15";
 
 const RISaleBooks = [
-  {id:"sozler", title:"Sözler", file:"./risaleler/sozler.txt", officialUrl:"https://risaleinur.hizmetvakfi.org/diyanet/sozler"},
-  {id:"mektubat", title:"Mektubat", file:"./risaleler/mektubat.txt", officialUrl:"https://risaleinur.hizmetvakfi.org/diyanet/mektubat"},
-  {id:"lemalar", title:"Lem'alar", file:"./risaleler/lemalar.txt", officialUrl:"https://risaleinur.hizmetvakfi.org/diyanet/lem-alar"},
-  {id:"sualar", title:"Şualar", file:"./risaleler/sualar.txt", officialUrl:"https://risaleinur.hizmetvakfi.org/diyanet/sualar"},
-  {id:"asa", title:"Asâ-yı Mûsâ", file:"./risaleler/asa-yi-musa.txt", officialUrl:"https://risaleinur.hizmetvakfi.org/diyanet/asa-yi-musa"}
+  {id:"sozler", title:"Kâinatı Okumak", file:"./risaleler/ozgun_01_kainati_okumak.txt"},
+  {id:"mektubat", title:"Dua ve İçtenlik", file:"./risaleler/ozgun_02_dua_ve_icsellik.txt"},
+  {id:"lemalar", title:"İlim, Akıl ve Ahlak", file:"./risaleler/ozgun_03_ilim_akil_ahlak.txt"},
+  {id:"sualar", title:"Sabır, Umut ve İrade", file:"./risaleler/ozgun_04_sabir_umut_irade.txt"},
+  {id:"asa", title:"Kardeşlik ve Sorumluluk", file:"./risaleler/ozgun_05_kardeslik_sorumluluk.txt"}
 ];
 const RISaleGlossary = {
   "hakikat": {tr:"Gerçek; doğru ve asıl olan şey.", en:"Truth; what is real and genuine.", forms:["hakikat","hakikati","hakikate","hakikatin","hakikatler"]},
@@ -2841,7 +2841,7 @@ const RISaleTextCache = new Map();
 function risaleLanguageText(tr,en){return appLanguage==="en"?en:tr;}
 function updateRisaleCardStatus(id,ready){
   const node=$("risaleStatus-"+id);if(!node)return;
-  node.textContent=ready?risaleLanguageText("Metin hazır","Text ready"):risaleLanguageText("Resmî çevrim içi metinle açılır","Opens from the packaged TXT file");
+  node.textContent=ready?risaleLanguageText("Özgün metin hazır","Original text ready"):risaleLanguageText("TXT dosyası bekleniyor","Waiting for TXT file");
 }
 function showRisaleGlossary(key){
   const entry=RISaleGlossary[key];const box=$("risaleGlossaryDefinition");if(!entry||!box)return;
@@ -2871,26 +2871,12 @@ function showRisaleReaderMessage(message){
   reader.replaceChildren();const p=document.createElement("p");p.textContent=message;reader.appendChild(p);
 }
 function showOfficialRisaleFallback(book){
-  const reader=$("risaleReaderText");if(!reader)return;
-  reader.replaceChildren();
-  const message=document.createElement("p");
-  message.textContent=risaleLanguageText(
-    "Bu eser henüz uygulamanın çevrim dışı TXT paketinde bulunmuyor. Tam metni, izin koşullarına uygun olarak resmî çevrim içi kaynağından açabilirsin.",
-    "This work is not included in the app's offline TXT package. Open the full text from its official online source."
-  );
-  const link=document.createElement("a");
-  link.className="btn gold";
-  link.href=book.officialUrl;
-  link.target="_blank";
-  link.rel="noopener noreferrer";
-  link.textContent=risaleLanguageText("↗ Resmî metni aç","↗ Open official text");
-  link.setAttribute("aria-label",book.title+" — "+link.textContent);
-  const source=document.createElement("p");
-  source.className="status";
-  source.textContent=risaleLanguageText("Kaynak: Hizmet Vakfı · Diyanet İşleri Başkanlığı Risale-i Nur Külliyatı","Source: Hizmet Vakfı · Diyanet Presidency Risale-i Nur Collection");
-  reader.append(message,link,source);
   const status=$("risaleReaderStatus");
-  if(status)status.textContent=risaleLanguageText("Çevrim dışı TXT bulunamadı; resmî çevrim içi okuma bağlantısı hazır.","Offline TXT unavailable; official online reading link is ready.");
+  if(status)status.textContent=risaleLanguageText(
+    "Metin dosyası açılamadı. İnternet bağlantısını ve risaleler klasörünün yayındaki dosyalarını kontrol et.",
+    "The text file could not be opened. Check the connection and the published text files."
+  );
+  showRisaleReaderMessage(book.title+" — "+risaleLanguageText("Metin dosyası şu anda yüklenemedi.","The text file could not be loaded."));
 }
 async function loadRisalePackagedText(book){
   if(RISaleTextCache.has(book.id))return RISaleTextCache.get(book.id);
@@ -2917,7 +2903,6 @@ async function openRisaleReader(id){
   try{
     const text=await loadRisalePackagedText(book);
     if(!text){
-      updateRisaleCardStatus(id,false);
       updateRisaleCardStatus(id,false);
       showOfficialRisaleFallback(book);
       return;
