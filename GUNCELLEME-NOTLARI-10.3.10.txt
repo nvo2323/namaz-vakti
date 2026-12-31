@@ -1,0 +1,11 @@
+NAMAZ VAKTI GEN 10.3.10 — GÜNCELLEME NOTLARI
+
+1. Namaz GEN AI ücretli OpenAI API bağlantısından çıkarıldı.
+2. AI, Cloudflare Workers AI ücretsiz günlük kotasıyla çalışacak şekilde hazırlandı.
+3. Günlük ücretsiz kota hesap başına 10.000 Neuron'dur ve uygulamadaki tüm kullanıcılar arasında ortaktır.
+4. Ücretsiz kota dolarsa AI hata vererek durur; ücretsiz planda kalındığında ücretli kullanıma geçmez. Kota yenilendiğinde yeniden kullanılabilir.
+5. AI uygulamanın seçili desteklenen dilinde cevap vermeye çalışır; yazım, harf büyüklüğü ve noktalama hatalarını tolere eder.
+6. Mezhep tarafsızlığı ve doğrulanmamış ayet/hadis atfı yapmama kuralları korunmuştur.
+7. Risale-i Nur kütüphanesinde Sözler, Mektubat, Lem'alar, Şualar ve Asâ-yı Mûsâ bulunur. Doğrulanmış ve yayın izni bulunan tam metinler henüz pakete eklenmemiştir.
+
+Yayınlama: GitHub Pages main / (root). static.yml ve releases klasörü kullanılmaz.

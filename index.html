@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#edf3fb">
-<meta name="application-name" content="Namaz Vakti GEN">
+<meta name="application-name" content="Namaz Vakti GEN v10.3.10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Namaz Vakti GEN">
@@ -281,7 +281,7 @@ body{background-attachment:fixed}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 
-/* Namaz Vakti GEN 10.3.8: ilk açılış kişiselleştirme ve dil seçimi */
+/* Namaz Vakti GEN 10.3.10: ilk açılış kişiselleştirme ve dil seçimi */
 html.nvo-needs-onboarding,html.nvo-needs-onboarding body{overflow:hidden}
 html.nvo-needs-onboarding body>header,html.nvo-needs-onboarding body>main,html.nvo-needs-onboarding body>footer{visibility:hidden!important}
 .first-run-overlay{display:none;position:fixed;inset:0;z-index:10000;place-items:center;padding:20px;background:rgba(5,20,16,.94);overflow-y:auto}
@@ -302,7 +302,7 @@ html.nvo-lang-pending body>header,html.nvo-lang-pending body>main,html.nvo-lang-
 @media(max-width:520px){.first-run-overlay{padding:12px}.first-run-card{border-radius:19px}}
 
 
-/* Namaz Vakti GEN 10.3.8 - yeni öğrenme alanları ve kişiselleştirme */
+/* Namaz Vakti GEN 10.3.10 - yeni öğrenme alanları ve kişiselleştirme */
 .logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
 .background-customizer{margin:16px 0 4px;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel2)}
 .background-customizer h4{margin:0 0 7px;color:var(--text)}
@@ -398,7 +398,7 @@ html[data-theme="friday"] body{background:var(--nvo-custom-background,linear-gra
 @media(prefers-reduced-motion:reduce){.prayer-guide-visual img,.forced-update-progress span{animation:none}}
 
 
-/* 10.3.8 — mavi tema, yüksek kontrast ve hafif arayüz */
+/* 10.3.10 — mavi tema, yüksek kontrast ve hafif arayüz */
 :root{--bg:#0b1930;--panel:#132849;--panel2:#1b365d;--green:#2d6eb0;--gold:#a9c9ef;--text:#f6f9ff;--muted:#c2d1e5;--line:#3a587c;--danger:#ffb2b2}
 html[data-theme="light"]{--bg:#edf3fb;--panel:#fff;--panel2:#e7eff9;--green:#245d9c;--gold:#245d9c;--text:#172b46;--muted:#425b78;--line:#c7d6e8}
 html[data-theme="dark"] body{background:linear-gradient(145deg,#08162c,#102747 65%,#0b1930)!important}
@@ -471,7 +471,7 @@ html[data-theme="friday"] .hijri-day-detail,html[data-theme="friday"] .calendar-
 html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-weekday{color:#245d9c!important}
 
 
-/* 10.3.8-r1: Renkli zeminlerde kapsül etiketleri ve durum metinleri yüksek kontrastlı olsun. */
+/* 10.3.10-r1: Renkli zeminlerde kapsül etiketleri ve durum metinleri yüksek kontrastlı olsun. */
 .hero .app-chip,
 .hero .app-chip * { color: #ffffff !important; }
 .hero .app-chip {
@@ -495,6 +495,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
       if (!response.ok) throw new Error("Sürüm bilgisi alınamadı");
       return response.json();
     }).then(function(data){
+      window.__nvoReleaseMeta = data && typeof data === "object" ? data : null;
       return data && typeof data.version === "string" ? data.version : null;
     }).catch(function(){ return null; });
   } catch (_) {
@@ -524,6 +525,34 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
   }
 })();
 </script>
+
+<style>
+.brand-version{display:inline-flex;vertical-align:middle;align-items:center;margin-left:6px;padding:3px 7px;border:1px solid var(--gold);border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--text);background:var(--panel);white-space:nowrap}
+.forced-update-notes-title{font-size:14px!important;margin:7px 0 2px!important;color:var(--text)!important}
+.ai-panel,.risale-panel{max-width:980px;margin-inline:auto}
+.ai-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ai-heading h3{margin-bottom:5px}
+.ai-pill{border:1px solid var(--gold);border-radius:999px;padding:5px 9px;color:var(--text);font-size:10px;font-weight:800;letter-spacing:.05em;white-space:nowrap}
+.ai-notice{padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--text);font-size:13px;line-height:1.6;margin:12px 0}
+.ai-chat-log{display:flex;flex-direction:column;gap:10px;min-height:150px;max-height:420px;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:14px 0}
+.ai-message{max-width:92%;padding:11px 13px;border-radius:13px;line-height:1.6;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.ai-message p{margin:4px 0 0;white-space:pre-wrap}
+.ai-assistant{align-self:flex-start;background:var(--bg,transparent);border:1px solid var(--line);color:var(--text)}
+.ai-user{align-self:flex-end;background:var(--accent, #dcece1);border:1px solid var(--line);color:var(--text)}
+#aiQuestion{width:100%;min-height:86px;resize:vertical;margin-top:7px}
+.ai-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.ai-actions .btn{min-width:130px}
+.ai-privacy{font-size:11px;line-height:1.55;color:var(--muted);margin-top:10px}
+.risale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.risale-book{display:flex;gap:13px;align-items:flex-start;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.risale-book-mark{width:42px;height:56px;flex:0 0 42px;display:grid;place-items:center;border-radius:6px 10px 10px 6px;background:linear-gradient(135deg,#315844,#173728);color:#f7e5b3;font-weight:900;box-shadow:2px 3px 7px #0002}
+.risale-book h4{margin:0 0 5px;color:var(--text)}
+.risale-book p{margin:0 0 8px;color:var(--muted);font-size:12px;line-height:1.5}
+.risale-status{display:inline-block;font-size:11px;font-weight:700;color:var(--muted)}
+.risale-notice{margin-top:18px}
+@media(max-width:520px){.ai-message{max-width:100%}.ai-actions .btn{flex:1}.brand-version{font-size:10px;padding:2px 6px}}
+</style>
+
 </head>
 <body>
 
@@ -560,6 +589,8 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
       <button type="button" class="menu-option" data-page="threemonths"><span class="menu-icon">🌙</span><strong>Üç Aylar</strong></button>
       <button type="button" class="menu-option" data-page="mosques"><span class="menu-icon">🕌</span><strong>Camiler</strong></button>
       <button type="button" class="menu-option" data-page="quran"><span class="menu-icon">✦</span><strong>Kur'an Öğrenme</strong></button>
+      <button type="button" class="menu-option" data-page="ai"><span class="menu-icon">✧</span><strong>Namaz GEN AI</strong></button>
+      <button type="button" class="menu-option" data-page="risale"><span class="menu-icon">📚</span><strong>Risale-i Nur Kütüphanesi</strong></button>
       <button type="button" class="menu-option" data-page="progress"><span class="menu-icon">📊</span><strong>Gelişimim</strong></button>
       <button type="button" class="menu-option" data-page="memorize"><span class="menu-icon">🧠</span><strong>Ezber Atölyesi</strong></button>
       <button type="button" class="menu-option" data-page="quiz"><span class="menu-icon">❔</span><strong>Bilgi Sınavı</strong></button>
@@ -571,7 +602,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
   </section>
   <div class="brand">
     <div class="logo"><img src="icon.svg" alt="Namaz Vakti GEN logosu"></div>
-    <div><h1>Namaz Vakti GEN</h1><small>İbadet ve öğrenme alanı</small></div>
+    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.10</span></h1><small>İbadet ve öğrenme alanı</small></div>
   </div>
   <div class="header-date-wrap"><div class="header-date" id="headerDate">Tarih yükleniyor</div><div class="header-date hijri-header-date" id="headerHijriDate">Hicrî tarih yükleniyor</div></div>
 </header>
@@ -595,7 +626,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
               </div>
             </div>
             <p id="forcedUpdateMessage">Yeni sürüm yüklenmeye hazır.</p>
-            <ul class="forced-update-notes"><li>Mavi arayüz ve daha okunaklı metin renkleri</li><li>Ana sayfada beş hızlı erişim kartı</li><li>Modern Hicri takvim ve tarih düzeltmesi</li><li>Çeviri sistemi ve performans iyileştirmeleri</li></ul>
+            <h3 class="forced-update-notes-title" id="forcedUpdateNotesTitle">Yenilikler · 10.3.10</h3><ul class="forced-update-notes" id="forcedUpdateNotes"><li>Namaz GEN AI ücretli API yerine ücretsiz kota kullanan Cloudflare Workers AI altyapısına taşındı.</li><li>Ücretli kullanım açılmadan kota dolunca AI durur; otomatik ücretli geçiş yoktur.</li><li>Uygulama ve kullanıcı kayıtları korunarak AI sunucu kurulumu ayrıştırıldı.</li></ul>
             <div class="forced-update-progress" id="forcedUpdateProgress" hidden><span></span></div>
             <p id="forcedUpdateStatus" class="forced-update-status" role="status" aria-live="polite">Yeni sürüm kontrol edildi.</p>
             <button type="button" class="btn gold" id="retryForcedUpdate">⬇ Güncellemeyi yükle</button>
@@ -1049,7 +1080,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.8 · Güncelleme denetimi</p>
+        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.10 · Güncelleme denetimi</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -1102,6 +1133,36 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
       <p class="meaning">Bu bölüm başlangıç alıştırmasıdır; doğru mahreç için bir öğreticiden destek alabilirsin.</p>
     </div>
   </section>
+  <section class="page" id="ai">
+    <div class="panel ai-panel">
+      <div class="ai-heading"><div><h3>✧ Namaz GEN AI</h3><p class="muted">Dini sorular için yardımcı. Büyük-küçük harf, yazım ve noktalama hataları sorun değildir; sorununu doğal şekilde yazabilirsin.</p></div><span class="ai-pill">DİNÎ SORU-CEVAP</span></div>
+      <div class="ai-notice"><strong>Tarafsızlık:</strong> Mezhepler arasında taraf tutmaz. Görüş ayrılıklarını, biliniyorsa hangi mezhebin görüşü olduğunu belirterek açıklar. Kesin olmayan bilgiyi kesinmiş gibi sunmaz.</div>
+      <div class="ai-chat-log" id="aiChatLog" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="ai-message ai-assistant"><strong>Namaz GEN AI</strong><p>Selam! Namaz, abdest, oruç, zekât, hac, Kur’an, hadis ve İslam tarihi gibi dinî konularda soru sorabilirsin. Yazımın veya noktalamanın kusursuz olması gerekmez.</p></div>
+      </div>
+      <label for="aiQuestion">Sorun</label>
+      <textarea id="aiQuestion" rows="3" maxlength="1200" placeholder="Örneğin: abdest alırken sırayı karıştırsam ne olur?" autocomplete="off"></textarea>
+      <div class="ai-actions"><button class="btn gold" type="button" id="aiSend">Soruyu gönder</button><button class="btn secondary" type="button" id="aiClear">Sohbeti temizle</button></div>
+      <p class="status" id="aiStatus" role="status" aria-live="polite">AI, ücretsiz Cloudflare Worker kurulup adresi eklendiğinde kullanılabilir.</p>
+      <p class="ai-privacy">Gizlilik: Yalnızca yazdığın soru ve uygulamada seçili dil kodu, yanıt oluşturulması için Cloudflare Workers AI hizmetine gönderilir. Bu özellik cihazındaki dosyalara, kameralara, mikrofona veya diğer uygulamalara erişmez. Özel veya kişisel bilgilerini yazma. Ücretsiz günlük kullanım kotası dolarsa AI ertesi kota yenilenene kadar yanıt vermez. Yapay zekâ yanılabilir; kişisel dinî hükümler için ehil bir din görevlisine danış.</p>
+    </div>
+  </section>
+
+  <section class="page" id="risale">
+    <div class="panel risale-panel">
+      <h3>📚 Risale-i Nur Kütüphanesi</h3>
+      <p>İlk koleksiyon beş eserden oluşur. Eserlerin tam metinleri yalnızca doğruluğu ve yayın izni kontrol edilmiş dijital nüshalar bulunduğunda eklenir.</p>
+      <div class="risale-grid">
+        <article class="risale-book"><div class="risale-book-mark">01</div><div><h4>Sözler</h4><p>Risale-i Nur Külliyatı'nın temel eserlerinden.</p><span class="risale-status">Metin kaynağı bekleniyor</span></div></article>
+        <article class="risale-book"><div class="risale-book-mark">02</div><div><h4>Mektubat</h4><p>Mektuplar ve imanî konular üzerine eser.</p><span class="risale-status">Metin kaynağı bekleniyor</span></div></article>
+        <article class="risale-book"><div class="risale-book-mark">03</div><div><h4>Lem'alar</h4><p>Çeşitli imanî ve dinî konuları ele alan eser.</p><span class="risale-status">Metin kaynağı bekleniyor</span></div></article>
+        <article class="risale-book"><div class="risale-book-mark">04</div><div><h4>Şualar</h4><p>Kur'an hakikatleri ve iman konuları üzerine eser.</p><span class="risale-status">Metin kaynağı bekleniyor</span></div></article>
+        <article class="risale-book"><div class="risale-book-mark">05</div><div><h4>Asâ-yı Mûsâ</h4><p>Risale-i Nur Külliyatı'ndaki eserlerden.</p><span class="risale-status">Metin kaynağı bekleniyor</span></div></article>
+      </div>
+      <div class="ai-notice risale-notice"><strong>Metin doğruluğu:</strong> Bu bölümde henüz kitap metni yoktur. Said Nursi'nin yazmadığı, eksik, tahminî veya yapay zekâ tarafından tamamlanmış metinler onun eseri olarak gösterilmeyecek. Doğrulanmış ve kullanım izni bulunan nüshalar eklenene kadar kitaplar okunabilir olarak işaretlenmez.</div>
+    </div>
+  </section>
+
   <section class="page" id="progress">
     <div class="panel">
       <h3>📊 Kişisel Gelişim Takvimi</h3>
@@ -1247,7 +1308,7 @@ html[data-theme="light"] .hijri-day-detail,html[data-theme="light"] .calendar-we
 
 </main>
 
-<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.8 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
+<footer>© 2026 Namaz Vakti GEN · Sürüm 10.3.10 · Projeye ait özgün unsurlar saklıdır; üçüncü taraf içerikler kendi lisanslarına tabidir. İl/ilçe koordinat verisi: <a href="https://github.com/open-admin-data/turkey-administrative-divisions" target="_blank" rel="noopener noreferrer">Open Admin Data – Türkiye İdari Birimler (CC BY 4.0)</a>. Harita verisi: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL 1.0</a>. Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir. Kaynak ve lisans ayrıntıları: Ayarlar.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script>
@@ -1374,7 +1435,7 @@ const EN_TEXT={
 "Avatarını dilediğin zaman buradan değiştirebilirsin. Gerçek adını veya e-posta adresini lig adı olarak kullanma.":"You can change your avatar here at any time. Do not use your real name or email address as your league name.",
 "5, 6, 7 ve 8. sınıflar için sınıf düzeyine uygun 20 soruluk yazılı provası. Yalnızca sınıfını seç; ad, okul veya başka kişisel bilgi istenmez.":"A 20-question practice exam for grades 5, 6, 7 and 8, adapted to each grade level. Select only your grade; no name, school or other personal information is requested.",
 "Bu hafta güzel ahlak konusunda öğrendiğin bir davranışı not et. Bu alan kişisel not olarak cihazında saklanır.":"Write down one good-character practice you learned this week. This note is stored on your device.",
-"Namaz Vakti GEN · Sürüm 10.3.8 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.8 · Update checker"
+"Namaz GEN AI":"Namaz GEN AI","Risale-i Nur Kütüphanesi":"Risale-i Nur Library","DİNÎ SORU-CEVAP":"RELIGIOUS Q&A","Dini sorular için yardımcı. Büyük-küçük harf, yazım ve noktalama hataları sorun değildir; sorununu doğal şekilde yazabilirsin.":"A helper for religious questions. Capitalization, spelling and punctuation mistakes are okay; write naturally.","Tarafsızlık:":"Neutrality:","Mezhepler arasında taraf tutmaz. Görüş ayrılıklarını, biliniyorsa hangi mezhebin görüşü olduğunu belirterek açıklar. Kesin olmayan bilgiyi kesinmiş gibi sunmaz.":"It does not take sides between schools of thought. It identifies differences and labels a school when known. It does not present uncertain information as certain.","Sorun":"Your question","Soruyu gönder":"Send question","Sohbeti temizle":"Clear chat","Selam! Namaz, abdest, oruç, zekât, hac, Kur’an, hadis ve İslam tarihi gibi dinî konularda soru sorabilirsin. Yazımın veya noktalamanın kusursuz olması gerekmez.":"Hello! You can ask about prayer, ablution, fasting, charity, pilgrimage, the Quran, hadith and Islamic history. Perfect spelling or punctuation is not required.","İlk koleksiyon beş eserden oluşur. Eserlerin tam metinleri yalnızca doğruluğu ve yayın izni kontrol edilmiş dijital nüshalar bulunduğunda eklenir.":"The first collection contains five works. Full texts will be added only when a digital copy has been verified for accuracy and permission to publish.","Sözler":"The Words","Mektubat":"Letters","Lem'alar":"The Flashes","Şualar":"The Rays","Asâ-yı Mûsâ":"The Staff of Moses","Metin kaynağı bekleniyor":"Awaiting verified text source","Metin doğruluğu:":"Text accuracy:","Bu bölümde henüz kitap metni yoktur. Said Nursi'nin yazmadığı, eksik, tahminî veya yapay zekâ tarafından tamamlanmış metinler onun eseri olarak gösterilmeyecek. Doğrulanmış ve kullanım izni bulunan nüshalar eklenene kadar kitaplar okunabilir olarak işaretlenmez.":"No book texts are included yet. Texts not written by Said Nursi, incomplete or guessed texts, or AI-completed text will not be presented as his work. Books will remain unavailable to read until verified, permitted editions are added.","Yenilikler · 10.3.10":"What's new · 10.3.10","Namaz Vakti GEN · Sürüm 10.3.10 · Güncelleme denetimi":"Namaz Vakti GEN · Version 10.3.10 · Update checker"
 };
 const originalTextNodes=new WeakMap();
 const originalAttributes=new WeakMap();
@@ -2478,7 +2539,45 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.8";
+const APP_VERSION="10.3.10";
+
+const AI_WORKER_URL="https://namaz-vakti-gen-ai.muhammedtas2014.workers.dev"; // Ücretsiz Cloudflare Worker adresinle değiştir.
+const aiQuestionInput=$("aiQuestion");
+const aiChatLog=$("aiChatLog");
+const aiSendButton=$("aiSend");
+const aiStatus=$("aiStatus");
+function appendAIMessage(kind,label,message){
+ if(!aiChatLog)return;
+ const article=document.createElement("div");article.className="ai-message "+(kind==="user"?"ai-user":"ai-assistant");
+ const strong=document.createElement("strong");strong.textContent=label;
+ const paragraph=document.createElement("p");paragraph.textContent=message;
+ article.append(strong,paragraph);aiChatLog.appendChild(article);aiChatLog.scrollTop=aiChatLog.scrollHeight;
+}
+async function sendAIQuestion(){
+ if(!aiQuestionInput||!aiSendButton||!aiStatus)return;
+ const question=aiQuestionInput.value.trim();
+ if(!question){aiStatus.textContent="Önce dinî sorunuzu yazın.";aiQuestionInput.focus();return}
+ if(question.length>1200){aiStatus.textContent="Soru en fazla 1200 karakter olabilir.";return}
+ const code=SUPPORTED_APP_LANGUAGES.has(appLanguage)?appLanguage:"tr";
+ const languageOption=APP_LANGUAGE_OPTIONS.find(item=>item[0]===code);
+ const languageName=languageOption?languageOption[1]:"Türkçe";
+ appendAIMessage("user","Siz",question);aiQuestionInput.value="";aiSendButton.disabled=true;aiSendButton.textContent="Yanıt hazırlanıyor…";aiStatus.textContent="Dinî sorunuz yanıtlanıyor…";
+ try{
+  if(AI_WORKER_URL.includes("YOUR-SUBDOMAIN"))throw new Error("Ücretsiz AI sunucusu henüz bağlanmadı. Cloudflare Worker kurulumundaki adres index.html dosyasına eklenmeli.");
+  const response=await fetch(AI_WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,language:code})});
+  let payload={};try{payload=await response.json()}catch{}
+  if(!response.ok)throw new Error(payload.error||("Sunucu yanıt vermedi ("+response.status+")."));
+  const answer=typeof payload.answer==="string"?payload.answer.trim():"";
+  if(!answer)throw new Error("Yanıt alınamadı. Biraz sonra tekrar deneyin.");
+  appendAIMessage("assistant","Namaz GEN AI",answer);aiStatus.textContent="Yanıt hazır. Bilgiyi güvenilir kaynaklarla kontrol etmeyi unutma.";
+ }catch(error){
+  aiStatus.textContent="AI bağlantı hatası: "+(error?.message||"Bilinmeyen hata");
+ }finally{aiSendButton.disabled=false;aiSendButton.textContent="Soruyu gönder"}
+}
+if(aiSendButton)aiSendButton.addEventListener("click",sendAIQuestion);
+if(aiQuestionInput)aiQuestionInput.addEventListener("keydown",event=>{if(event.key==="Enter"&&(event.ctrlKey||event.metaKey)){event.preventDefault();sendAIQuestion()}});
+if($("aiClear"))$("aiClear").addEventListener("click",()=>{if(aiChatLog){aiChatLog.replaceChildren();appendAIMessage("assistant","Namaz GEN AI","Sohbet temizlendi. Dinî sorunuzu yazabilirsiniz.")}if(aiStatus)aiStatus.textContent="Sohbet bu oturumda tutulur; sayfayı kapatınca kaydedilmez."});
+
 // Existing installations keep their current controller until the user presses Update.
 // Only a first-time visit with no prior service worker reloads once after initial control.
 const hadControllerAtStartup=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -2506,11 +2605,28 @@ function hideForcedUpdate(){
  if(!forcedUpdateOverlay)return;
  forcedUpdateOverlay.hidden=true;
 }
+function renderReleaseMetadata(data){
+ if(!data||typeof data.version!=="string")return;
+ const brandVersion=$("brandVersion");
+ if(brandVersion)brandVersion.textContent="v"+APP_VERSION;
+ const title=$("forcedUpdateNotesTitle");
+ const list=$("forcedUpdateNotes");
+ if(title)title.textContent="Yenilikler · "+data.version;
+ if(list){
+  list.replaceChildren();
+  const notes=Array.isArray(data.notes)?data.notes.slice(0,12):[];
+  notes.forEach(note=>{if(typeof note!=="string"||!note.trim())return;const li=document.createElement("li");li.textContent=note;list.appendChild(li)});
+  if(!list.children.length){const li=document.createElement("li");li.textContent="Bu sürüm için ayrıca not belirtilmedi.";list.appendChild(li)}
+ }
+}
+if(window.__nvoReleaseMeta)renderReleaseMetadata(window.__nvoReleaseMeta);
+else if(window.__nvoInitialReleaseCheck)window.__nvoInitialReleaseCheck.then(()=>renderReleaseMetadata(window.__nvoReleaseMeta));
 async function fetchReleaseVersion(){
  const response=await fetch("./version.json?check="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
  if(!response.ok)throw new Error("Sürüm bilgisi alınamadı ("+response.status+").");
  const data=await response.json();
  if(!data||typeof data.version!=="string")throw new Error("Sürüm bilgisi geçersiz.");
+ window.__nvoReleaseMeta=data;renderReleaseMetadata(data);
  return data.version;
 }
 const INSTALLED_RELEASE_KEY="nvoInstalledReleaseV1";

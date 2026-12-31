@@ -1,0 +1,26 @@
+NAMAZ GEN AI — ÜCRETSİZ CLOUDFLARE KURULUMU
+
+ÖNEMLİ
+- Bu sürüm OpenAI API kullanmaz. OpenAI API anahtarı, ödeme yöntemi veya Supabase AI Edge Function gerekmez.
+- AI, Cloudflare Workers AI'ın ücretsiz tahsisatını kullanır: hesap başına günde toplam 10.000 Neuron. Bu kota sitenin bütün ziyaretçileri arasında ortaktır; kullanıcı başına ayrı kota değildir.
+- Kota dolarsa yanıtlar durur ve kota yenilenince devam eder. Bu pakette ücretli plana otomatik geçiş veya ücretli sağlayıcıya yedek bağlantı yoktur.
+- Cloudflare hesabını Workers Free planında tut. Workers Paid plana geçme, ücretli AI Gateway/kredi ekleme ve ödeme/faturalandırma etkinleştirme. Ücretli hesaba geçilirse ücretsiz kotayı aşan kullanım ücret doğurabilir.
+- Hesap ve ödeme ayarlarını bir veliyle birlikte kontrol et.
+
+KURULUM
+1) cloudflare klasöründeki worker.js ve wrangler.toml dosyaları ücretsiz AI sunucusudur.
+2) Cloudflare Workers panelinde yeni bir Worker oluştur; adı namaz-gen-ai olsun.
+3) Worker kod alanına cloudflare/worker.js dosyasının içeriğini koyup kaydet/yayınla.
+4) Worker ayarlarında Bindings / AI binding ekle. Binding adı tam olarak AI olmalı. Bu, wrangler.toml içindeki [ai] binding = "AI" ayarıyla aynıdır.
+5) Worker'ın verdiği https://...workers.dev adresini kopyala.
+6) index.html dosyasında şu satırı bul: const AI_WORKER_URL="https://namaz-gen-ai.YOUR-SUBDOMAIN.workers.dev";
+7) YOUR-SUBDOMAIN örneğini silip kendi Worker adresini yaz. URL'nin geri kalanını iki kez ekleme; tam URL tek bir kez bulunmalı.
+8) Düzenlenmiş index.html dosyasını diğer paket dosyalarıyla birlikte GitHub deposunun main dalındaki kök dizine yükle.
+
+NOTLAR
+- GitHub Pages yalnızca siteyi sunar; AI hesaplaması Cloudflare Worker üzerinde çalışır.
+- AI isteği yalnızca soru metnini ve uygulamanın seçili dil kodunu gönderir. Bu kod cihazdaki dosyalara, kameraya, mikrofona veya diğer uygulamalara erişmez.
+- Worker'da IP başına 10 dakikada 8 istek sınırı bulunur; bu bellek tabanlı en iyi çaba sınırıdır, kesin genel kota değildir. Cloudflare'ın ücretsiz günlük Neuron kotası asıl üst sınırdır.
+- Gemma 4 model sayfası 35+ dil için doğrudan çok dilli destek ve 140+ dil için ön eğitim bilgisi verir; uygulamadaki bütün dillerde aynı kalite garanti edilemez.
+- Dinî AI yanılabilir; ayet, hadis ve kişisel hükümler için güvenilir kaynaklarla doğrulama yapılmalıdır.
+- Risale metinleri kaynak doğruluğu ve yayın izni sağlanana kadar eklenmemiştir.
