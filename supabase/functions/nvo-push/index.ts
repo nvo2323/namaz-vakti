@@ -445,10 +445,17 @@ async function disableSubscription(installationId: string) {
     method: "PATCH",
     body: JSON.stringify({ enabled: false, updated_at: new Date().toISOString() })
   });
-  const del = new URL(SUPABASE_URL + "/rest/v1/nvo_push_reminders");
-  del.searchParams.set("subscription_id", "in.(select id from public.nvo_push_subscriptions where installation_id = '" + installationId + "')");
-  del.searchParams.set("status", "eq.pending");
-  await adminRequest(del.toString(), { method: "DELETE" });
+  const lookup = new URL(SUPABASE_URL + "/rest/v1/nvo_push_subscriptions");
+  lookup.searchParams.set("select", "id");
+  lookup.searchParams.set("installation_id", "eq." + installationId);
+  lookup.searchParams.set("limit", "1");
+  const subscriptions = await adminRequest(lookup.toString()) as Array<{ id: string }>;
+  if (subscriptions?.[0]?.id) {
+    const del = new URL(SUPABASE_URL + "/rest/v1/nvo_push_reminders");
+    del.searchParams.set("subscription_id", "eq." + subscriptions[0].id);
+    del.searchParams.set("status", "eq.pending");
+    await adminRequest(del.toString(), { method: "DELETE" });
+  }
   return { ok: true };
 }
 
