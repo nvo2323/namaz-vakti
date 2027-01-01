@@ -1,12 +1,12 @@
 {
-  "version": "10.3.22",
+  "version": "10.3.23",
   "maintenance": false,
   "title": "Namaz Vakti GEN",
   "notes": [
-    "Android ve masaüstü Chrome/Edge tarayıcılarında bildirim açmak için uygulamayı ana ekrana yükleme zorunluluğu kaldırıldı.",
-    "iPhone/iPad için Safari üzerinden Ana Ekrana Ekle şartı korundu.",
-    "Deneme bildirimi sunucuda cihaz kaydı bulamazsa eski etkin durumunu sıfırlar ve yeniden etkinleştirmeye izin verir.",
-    "Sunucu zamanlayıcısı beş namaz vakti için 10 dakika önceden bildirimleri takip etmeyi sürdürür."
+    "Ana sayfa, Windows 11 Fluent tasarım yaklaşımıyla yenilendi; açık tema varsayılan görünümünde sadeleştirildi.",
+    "Namaz öğrenme rehberi ana sayfanın en üst bölümüne taşındı ve doğrudan erişim eklendi.",
+    "Web Push aboneliğinde tek seferlik güvenli yeniden deneme ve Chrome Push hizmeti kaynaklı hatalar için açık tanılama mesajları eklendi.",
+    "Beş vakit için namazdan 10 dakika önce bildirim zamanlama sistemi korundu."
   ],
   "updatedAt": "2027-01-01"
 }
