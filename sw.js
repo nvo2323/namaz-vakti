@@ -1,5 +1,5 @@
 /* Namaz Vakti GEN 10.3.21 — özgün okuma metinleri. */
-const CACHE_NAME = "namaz-vakti-gen-v10-3-21-push";
+const CACHE_NAME = "namaz-vakti-gen-v10-3-21-shell";
 const CORE_ASSETS = [
   "./",
   "./index.html",
