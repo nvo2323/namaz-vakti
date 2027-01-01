@@ -133,7 +133,7 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("message", event => {
   if (event.data?.type === "GET_RELEASE_VERSION" && event.ports?.[0]) {
-    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.19" });
+    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.21" });
   }
 });
 
