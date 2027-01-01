@@ -74,11 +74,10 @@
     if (!location || !Number.isFinite(Number(location.latitude)) || !Number.isFinite(Number(location.longitude))) {
       throw new Error("Önce Ana Sayfa bölümünden il ve ilçe seçip namaz vakitlerini hesapla.");
     }
-    if (!isInstalledApp()) {
-      if (isIOS()) {
-        throw new Error("iPhone/iPad'de bildirim için önce Safari Paylaş menüsünden Ana Ekrana Ekle ile uygulamayı kurmalısın.");
-      }
-      throw new Error("Namaz vakti bildirimleri yalnızca ana ekrana uygulama olarak yüklediğinde etkinleştirilebilir.");
+    // Android ve masaüstü Chrome/Edge normal HTTPS sekmesinde de Web Push kullanabilir.
+    // Ana ekrana ekleme şartı yalnızca iOS/iPadOS içindir.
+    if (isIOS() && !isInstalledApp()) {
+      throw new Error("iPhone/iPad'de bildirim için önce Safari Paylaş menüsünden Ana Ekrana Ekle ile uygulamayı kurmalısın.");
     }
     if (!("Notification" in window)) throw new Error("Bu tarayıcı bildirim iznini desteklemiyor.");
 
@@ -141,7 +140,15 @@
 
   async function test(context) {
     setStatus(context, "Deneme bildirimi gönderiliyor...");
-    await callApi("test", { installationId: installationId() });
+    try {
+      await callApi("test", { installationId: installationId() });
+    } catch (error) {
+      if (error && /Aktif bildirim aboneliği bulunamadı/i.test(String(error.message || error))) {
+        try { localStorage.setItem(ENABLED_KEY, "0"); } catch (_) {}
+        setStatus(context, "Sunucuda bu cihaz için etkin bir kayıt bulunamadı. Bildirimleri yeniden açıp kaydı tamamla.");
+      }
+      throw error;
+    }
     setStatus(context, "Deneme bildirimi gönderildi. Telefonunun bildirim merkezini kontrol et.");
     return true;
   }
