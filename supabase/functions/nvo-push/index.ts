@@ -466,17 +466,32 @@ async function dispatch(body: Record<string, unknown>, req: Request) {
   if (valid !== true) return json({ error: "Unauthorized" }, 401, APP_ORIGIN);
 
   const refreshed = await refreshStaleSchedules();
+  const now = Date.now();
+  const nowIso = new Date(now).toISOString();
+
+  // Gönderim penceresi kapanan bekleyen veya yarım kalmış kayıtları sonlandır.
   const expireUrl = new URL(SUPABASE_URL + "/rest/v1/nvo_push_reminders");
-  expireUrl.searchParams.set("status", "eq.pending");
-  expireUrl.searchParams.set("send_at", "lt." + new Date(Date.now() - 5 * 60 * 1000).toISOString());
+  expireUrl.searchParams.set("status", "in.(pending,sending)");
+  expireUrl.searchParams.set("send_at", "lt." + new Date(now - 5 * 60 * 1000).toISOString());
   await adminRequest(expireUrl.toString(), {
     method: "PATCH",
     body: JSON.stringify({ status: "expired", last_error: "Gönderim aralığı aşıldı." })
   });
 
+  // Edge Function kesintisi yüzünden yarım kalan ve hâlâ zamanında olan işleri tekrar sıraya al.
+  const staleSendingUrl = new URL(SUPABASE_URL + "/rest/v1/nvo_push_reminders");
+  staleSendingUrl.searchParams.set("status", "eq.sending");
+  staleSendingUrl.searchParams.set("last_attempt_at", "lt." + new Date(now - 3 * 60 * 1000).toISOString());
+  staleSendingUrl.searchParams.set("send_at", "gt." + new Date(now - 5 * 60 * 1000).toISOString());
+  await adminRequest(staleSendingUrl.toString(), {
+    method: "PATCH",
+    body: JSON.stringify({ status: "pending", last_error: "Önceki gönderim yarıda kaldı; yeniden denenecek." })
+  });
+
+  // Anahtarları kayıtları kilitlemeden önce yükle; Vault hatası işleri 'sending' durumunda bırakmasın.
+  const config = await getVapidConfig();
   const due = await rpc("nvo_claim_due_push_reminders", { p_limit: 100 }) as Array<Record<string, unknown>>;
   if (!Array.isArray(due)) throw new Error("Bekleyen bildirimler alınamadı.");
-  const config = due.length ? await getVapidConfig() : null;
   let sent = 0;
   let failed = 0;
   for (const item of due) {
