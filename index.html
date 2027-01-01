@@ -3291,7 +3291,7 @@ function allowWorkerInstall(worker){
  if(!worker||worker.state==="installed"||worker.state==="activated")return false;
  try{worker.postMessage({type:"ALLOW_INSTALL"});return true}catch(error){console.warn("Güncelleme onay mesajı gönderilemedi:",error);return false}
 }
-function activateWorker(worker){function activateWorker(worker){
+function activateWorker(worker){
  if(!worker)return false;
  try{worker.postMessage({type:"SKIP_WAITING"});return true}catch(error){console.error("Yeni servis çalışanı etkinleştirilemedi:",error);return false}
 }
