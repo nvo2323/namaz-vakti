@@ -1,15 +1,14 @@
 {
-  "version": "10.3.19",
+  "version": "10.3.20",
   "name": "Namaz Vakti GEN",
   "released": "2027-01-01",
   "mandatory": true,
-  "update_mode": "user-confirmed-install-gate",
+  "maintenance": true,
+  "update_mode": "automatic-maintenance-activation",
   "notes": [
-    "Namaz GEN AI daha anlayışlı sohbet eder; bu oturumun son mesajlarını bağlam olarak kullanır.",
-    "Namaza başlamakta zorlananlar için yargılamayan başlangıç önerileri, sohbet başlatma düğmeleri ve kaynaklı ayet/hadis hatırlatmaları eklendi.",
-    "AI yanıt isteği 45 saniyelik zaman aşımıyla korunur.",
-    "Mobil kurulum ve güncelleme hızlandırıldı: büyük görseller ilk kurulumda topluca indirilmez; gerekli dosyalar zaman aşımıyla indirilir.",
-    "Güncelleme onayı yeni servis çalışanı beklerken önceden gönderilir; bekleme 60 saniyeyle sınırlandırılmıştır.",
-    "Kullanıcı Güncellemeyi yükle düğmesine basmadan yeni sürüm etkinleştirilmez."
+    "Namaz Vakti GEN planlı bakım moduna alındı. Site ve uygulama ekranı geçici olarak kullanıma kapatıldı.",
+    "Ekrandaki bilgilendirme: Lütfen 1 saat sonra tekrar gelin. Bakım süresi dolunca erişim kendiliğinden açılmaz.",
+    "Bakım sürümü eski uygulama önbelleklerini temizler ve çevrim içi açık uygulama pencerelerini bakım ekranına yönlendirir.",
+    "Bakım tamamlandıktan sonra güvenlik kontrolleri ve ilk kurulum Rehber / Hoş geldin akışı yeni sürümle birlikte yayımlanacaktır."
   ]
 }
