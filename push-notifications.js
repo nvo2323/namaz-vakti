@@ -5,7 +5,7 @@
   const SUPABASE_PUBLIC_KEY = "sb_publishable_xVjsaV5LP1nlq0zo6lBeZg_LlWDBTzr";
   const VAPID_PUBLIC_KEY = "BPXgDA-lZLy4YVEsSIzJFhz8lLBQFzWmeqUGXJtpUSHcH8-0kfJIo6qO1JOiyLY0OTvxYxvvgmx_XINwtDPm93A";
   const FUNCTION_URL = SUPABASE_URL + "/functions/v1/nvo-push";
-  const ENABLED_KEY = "nvoPrayerRemindersEnabledV2";
+  const ENABLED_KEY = "nvoPrayerPushEnabledV1";
   const INSTALLATION_KEY = "nvoPushInstallationIdV1";
 
   function setStatus(context, message) {
@@ -25,8 +25,8 @@
     let value = "";
     try { value = localStorage.getItem(INSTALLATION_KEY) || ""; } catch (_) {}
     if (/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)) return value;
-    if (!crypto || typeof crypto.randomUUID !== "function") throw new Error("Bu tarayıcı güvenli kurulum kimliği oluşturamıyor.");
-    value = crypto.randomUUID();
+    if (!window.crypto || typeof window.crypto.randomUUID !== "function") throw new Error("Bu tarayıcı güvenli kurulum kimliği oluşturamıyor.");
+    value = window.crypto.randomUUID();
     try { localStorage.setItem(INSTALLATION_KEY, value); } catch (_) {}
     return value;
   }
@@ -74,8 +74,11 @@
     if (!location || !Number.isFinite(Number(location.latitude)) || !Number.isFinite(Number(location.longitude))) {
       throw new Error("Önce Ana Sayfa bölümünden il ve ilçe seçip namaz vakitlerini hesapla.");
     }
-    if (isIOS() && !isInstalledApp()) {
-      throw new Error("iPhone/iPad'de bildirim için önce Safari Paylaş menüsünden Ana Ekrana Ekle ile uygulamayı kurmalısın.");
+    if (!isInstalledApp()) {
+      if (isIOS()) {
+        throw new Error("iPhone/iPad'de bildirim için önce Safari Paylaş menüsünden Ana Ekrana Ekle ile uygulamayı kurmalısın.");
+      }
+      throw new Error("Namaz vakti bildirimleri yalnızca ana ekrana uygulama olarak yüklediğinde etkinleştirilebilir.");
     }
     if (!("Notification" in window)) throw new Error("Bu tarayıcı bildirim iznini desteklemiyor.");
 
