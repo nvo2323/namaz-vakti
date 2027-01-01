@@ -46,7 +46,7 @@ async function fetchWithTimeout(request,timeoutMs=10000){
   try{return await fetch(new Request(request,{signal:controller.signal}));}
   finally{clearTimeout(timer);}
 }
-self.addEventListener("install", event => {self.addEventListener("install", event => {
+self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
  
