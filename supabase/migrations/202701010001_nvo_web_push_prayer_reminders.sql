@@ -28,6 +28,7 @@ create table if not exists public.nvo_push_reminders (
   send_at timestamptz not null,
   status text not null default 'pending' check (status in ('pending','sending','sent','failed','expired')),
   attempts integer not null default 0 check (attempts >= 0),
+  last_attempt_at timestamptz,
   sent_at timestamptz,
   last_error text,
   created_at timestamptz not null default now(),
@@ -91,7 +92,9 @@ as $function$
   ),
   claimed as (
     update public.nvo_push_reminders r
-       set status = 'sending', attempts = r.attempts + 1
+       set status = 'sending',
+           attempts = r.attempts + 1,
+           last_attempt_at = now()
       from due where r.id = due.id
       returning r.id, r.subscription_id, r.prayer_name, r.prayer_date, r.prayer_key
   )
