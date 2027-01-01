@@ -62,11 +62,33 @@
     if (!window.isSecureContext || !("serviceWorker" in navigator)) {
       throw new Error("Bildirimler için güvenli HTTPS bağlantısı ve Service Worker desteği gerekir.");
     }
+    const scopePath = new URL("./", document.baseURI).pathname;
+    await navigator.serviceWorker.register(
+      new URL("./sw.js", document.baseURI).href,
+      { scope: scopePath, updateViaCache: "none" }
+    );
     const registration = await navigator.serviceWorker.ready;
     if (!registration || !registration.pushManager) {
       throw new Error("Bu tarayıcı Web Push bildirimlerini desteklemiyor.");
     }
     return registration;
+  }
+
+  function describePushSubscriptionError(error) {
+    const name = error && error.name ? String(error.name) : "";
+    const message = error && error.message ? String(error.message) : "";
+    if (name === "AbortError" || /push service|registration failed/i.test(message)) {
+      return new Error(
+        "Chrome'un bildirim servisi bu cihaz için abonelik oluşturamadı. Bu hata, istek Namaz Vakti GEN sunucusuna ulaşmadan tarayıcının Push servisinde oluşuyor. Chrome'u yeniden başlatıp güncel olduğundan emin ol; farklı bir internet bağlantısında bir kez daha dene. Aynı hata sürerse cihazın Chrome/Google Push bağlantısı incelenmeli."
+      );
+    }
+    if (name === "NotAllowedError") {
+      return new Error("Tarayıcı bildirim aboneliğine izin vermedi. Chrome ve Android bildirim izinlerini kontrol et.");
+    }
+    if (name === "InvalidStateError") {
+      return new Error("Bildirim servisi henüz hazır değil. Sayfayı bir kez yenileyip yeniden dene.");
+    }
+    return error instanceof Error ? error : new Error("Bildirim aboneliği oluşturulamadı.");
   }
 
   async function enable(context) {
@@ -90,10 +112,30 @@
     const registration = await getReadyRegistration();
     let subscription = await registration.pushManager.getSubscription();
     if (!subscription) {
-      subscription = await registration.pushManager.subscribe({
+      const subscribeOptions = {
         userVisibleOnly: true,
         applicationServerKey: applicationServerKey(VAPID_PUBLIC_KEY)
-      });
+      };
+      try {
+        subscription = await registration.pushManager.subscribe(subscribeOptions);
+      } catch (firstError) {
+        // Tarayıcı aboneliği oluşturup yanıtı kaybettiyse önce mevcut kaydı yeniden oku.
+        try { subscription = await registration.pushManager.getSubscription(); } catch (_) {}
+        if (!subscription) {
+          const retryable = firstError && (
+            firstError.name === "AbortError" ||
+            /push service|registration failed/i.test(String(firstError.message || ""))
+          );
+          if (!retryable) throw firstError;
+          // Geçici push-servisi hatalarında yalnızca bir kez tekrar dene.
+          await new Promise(resolve => setTimeout(resolve, 800));
+          try {
+            subscription = await registration.pushManager.subscribe(subscribeOptions);
+          } catch (retryError) {
+            throw describePushSubscriptionError(retryError);
+          }
+        }
+      }
     }
 
     await callApi("register", {
