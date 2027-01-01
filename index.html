@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#edf3fb">
-<meta name="application-name" content="Namaz Vakti GEN v10.3.21">
+<meta name="application-name" content="Namaz Vakti GEN v10.3.22">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Namaz Vakti GEN">
@@ -712,7 +712,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
       <button type="button" class="install-button" id="prayerNotifyButton">🔔 Vakit bildirimlerini aç</button>
       <button type="button" class="btn secondary" id="prayerNotifyTestButton" hidden>Deneme bildirimi gönder</button>
     </div>
-    <p id="installHelpStatus" role="status" aria-live="polite" style="margin:8px 0 0;color:var(--muted);font-size:13px">Android ve bilgisayar: Chrome/Edge üzerinden yükleyebilirsin. iPhone/iPad: Safari → Paylaş → Ana Ekrana Ekle.</p>
+    <p id="installHelpStatus" role="status" aria-live="polite" style="margin:8px 0 0;color:var(--muted);font-size:13px">Android ve bilgisayar: Chrome/Edge’de site açıkken bildirimleri açabilirsin; ana ekrana yüklemek zorunlu değil. iPhone/iPad: Safari → Paylaş → Ana Ekrana Ekle.</p>
     <p id="prayerNotifyStatus" role="status" aria-live="polite" style="margin:8px 0 0;color:var(--muted);font-size:13px"></p>
     <p class="status" style="margin:6px 0 0">Bildirimleri açtığında seçtiğin ilçenin merkez koordinatları ve bu cihaza ait bildirim aboneliği zamanlama için sunucuda saklanır. Hassas GPS konumun gönderilmez. Bildirimleri kapattığında sunucu aboneliği devre dışı bırakılır. Bildirim saati ilçe merkezine göre hesaplanır; GPS ile ekranda hesaplanan vakitlerden küçük fark oluşabilir.</p>
 <svg class="ramadan-art" viewBox="0 0 480 150" role="img" aria-label="Ramazan fenerleri ve cami silüeti" xmlns="http://www.w3.org/2000/svg">
@@ -1232,7 +1232,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.14 · Güncelleme denetimi</p>
+        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.22 · Güncelleme denetimi</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -2901,7 +2901,7 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.21";
+const APP_VERSION="10.3.22";
 
 /* Cuma günü bildirimi ve özgün TXT hutbe arşivi */
 function updateFridayGreeting(){
@@ -3462,7 +3462,7 @@ if(prayerNotifyTestButton){
   prayerNotifyTestButton.addEventListener("click",async()=>{
     try{
       await window.NVOPush.test({setStatus:setPrayerNotifyStatus});
-    }catch(error){setPrayerNotifyStatus(error.message||"Deneme bildirimi gönderilemedi.")}
+    }catch(error){setPrayerNotifyStatus(error.message||"Deneme bildirimi gönderilemedi.");updatePrayerNotifyButton()}
   });
 }
 renderMemoryCard();renderQuiz();updateQuizProgress();updateDevelopmentDashboard();
