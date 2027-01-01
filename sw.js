@@ -1,5 +1,5 @@
 /* Namaz Vakti GEN 10.3.18 — özgün okuma metinleri. */
-const CACHE_NAME = "namaz-vakti-gen-v10-3-18-r1-shell";
+const CACHE_NAME = "namaz-vakti-gen-v10-3-18-r2-shell";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -69,9 +69,12 @@ self.addEventListener("install", event => {
       }
     }));
 
-    // İlk kurulumda engel yoktur. Güncellemede kurulumun tamamlanması için
-    // kullanıcıdan ALLOW_INSTALL mesajı beklenir; pencere kapansa da otomatik açılmaz.
-    if (self.registration.active && !installAllowed) {
+    // 10.3.17'den geçişte eski uygulamanın güncelleme düğmesi ALLOW_INSTALL
+    // mesajını henüz tanımaz; bu tek geçiş uyumlu tamamlanır.
+    // 10.3.18 ve sonraki sürümlerde yeni worker, kullanıcı onayı olmadan kurulmaz.
+    const existingCaches = await caches.keys();
+    const legacyBridge = existingCaches.some(name => /-v10-3-17(?:-r\\d+)?-shell$/.test(name));
+    if (self.registration.active && !legacyBridge && !installAllowed) {
       await new Promise(resolve => {
         releaseInstallGate = resolve;
         if (installAllowed) {
