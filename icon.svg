@@ -1,17 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Namaz Vakti GEN app icon">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#164638"/><stop offset="1" stop-color="#061b17"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1">
-      <stop offset="0" stop-color="#fff0b2"/><stop offset="1" stop-color="#d5ad58"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d5942"/><stop offset="1" stop-color="#052c22"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5df9d"/><stop offset="1" stop-color="#c69a46"/></linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <rect x="14" y="14" width="484" height="484" rx="101" fill="none" stroke="#d5ad58" stroke-width="10" opacity=".9"/>
-  <path d="M350 82 C255 91 182 166 182 256 C182 346 255 421 350 430 C302 386 274 324 274 256 C274 188 302 126 350 82 Z" fill="url(#gold)"/>
-  <path d="M397 112l13 29 32 3-24 21 7 31-28-17-28 17 7-31-24-21 32-3z" fill="#fff0b2"/>
-  <circle cx="116" cy="385" r="7" fill="#e6c77b" opacity=".72"/>
-  <circle cx="396" cy="386" r="6" fill="#e6c77b" opacity=".6"/>
+  <rect width="512" height="512" rx="104" fill="url(#bg)"/>
+  <path d="M76 414H436" stroke="#d8b66c" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+  <g fill="url(#gold)">
+    <path d="M105 395V164l25-48 25 48v231h-18V187h-14v208z"/>
+    <path d="M357 395V164l25-48 25 48v231h-18V187h-14v208z"/>
+    <rect x="101" y="235" width="58" height="9" rx="4"/>
+    <rect x="353" y="235" width="58" height="9" rx="4"/>
+    <path d="M105 164h50v12h-50zM357 164h50v12h-50z"/>
+    <path d="M177 264c0-58 35-94 79-112 44 18 79 54 79 112z"/>
+    <path d="M146 292c0-33 26-58 58-58s58 25 58 58z" opacity=".92"/>
+    <path d="M250 292c0-33 26-58 58-58s58 25 58 58z" opacity=".92"/>
+    <path d="M132 285h248v112H132z"/>
+    <path d="M218 397v-67c0-24 17-42 38-42s38 18 38 42v67z" fill="#073629"/>
+    <path d="M166 330h22v42h-22zM324 330h22v42h-22z" fill="#073629"/>
+    <path d="M249 150h14V92l-7-20-7 20z"/>
+    <circle cx="256" cy="62" r="8"/>
+  </g>
+  <g fill="#f7e7bd" opacity=".9"><path d="M164 302h10v7h-10zM338 302h10v7h-10zM247 255h18v8h-18z"/></g>
 </svg>

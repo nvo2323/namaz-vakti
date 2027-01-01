@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#edf3fb">
-<meta name="application-name" content="Namaz Vakti GEN v10.3.15">
+<meta name="application-name" content="Namaz Vakti GEN v10.3.16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Namaz Vakti GEN">
@@ -509,6 +509,29 @@ html[data-theme="dark"] .calendar-day.holiday-day{background:#5a4720;color:#fff1
 html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;color:#e4ffec}
 @media(max-width:700px){.daily-wisdom-grid{grid-template-columns:1fr}}
 
+
+/* 10.3.16: mobil vakit widget'ı ve Cuma hutbesi okuyucusu */
+.mobile-prayer-widget{display:none}
+.friday-greeting{margin:0 0 16px;padding:17px 19px;border:1px solid #c6a45c;border-radius:17px;background:linear-gradient(115deg,#0a4937,#0b3026);color:#fff;box-shadow:0 8px 24px #06261d20}
+.friday-greeting strong{display:block;color:#f3d995;font-size:clamp(20px,4vw,25px);margin-bottom:4px}
+.friday-greeting p{margin:0;color:#e4efe8;font-size:13px;line-height:1.5}
+.friday-greeting[hidden],.friday-sermon-reader[hidden]{display:none!important}
+.friday-sermon-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.friday-sermon-controls select{flex:1 1 190px;min-width:0}
+.friday-sermon-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.85;color:var(--text)}
+.friday-sermon-reader{margin-top:16px}
+.friday-sermon-meta{color:var(--muted);font-size:13px;line-height:1.55}
+@media(max-width:600px){
+ .mobile-prayer-widget{display:grid;grid-template-columns:minmax(0,1fr) 104px;align-items:center;gap:12px;margin:0 0 16px;padding:13px;border:1px solid #b99a58;border-radius:18px;background:linear-gradient(120deg,#08392d,#0c503b);color:#fff;box-shadow:0 8px 22px #06261d24;min-height:126px}
+ .mobile-prayer-widget-copy{min-width:0}
+ .mobile-prayer-widget-copy small{display:block;color:#e8d6a8;font-size:11px;font-weight:700;letter-spacing:.4px}
+ .mobile-prayer-widget-copy strong{display:block;margin:7px 0 4px;color:#fff;font-size:clamp(22px,7vw,31px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+ .mobile-prayer-widget-copy span{display:block;color:#e1eee7;font-size:12px;line-height:1.4}
+ .mobile-prayer-widget-image{width:104px;height:104px;border-radius:14px;overflow:hidden;background:#0b5942;border:1px solid #d4b76f;display:grid;place-items:center}
+ .mobile-prayer-widget-image img{width:100%;height:100%;object-fit:cover}
+ .friday-sermon-controls{display:grid;grid-template-columns:1fr}
+ .friday-sermon-controls .btn{width:100%}
+}
 </style>
 <script>
 /* Sürüm bilgisi erken alınır; ana sayfa gizlenmez, güncelleme kartı yükleme düğmesinin altında gösterilir. */
@@ -650,7 +673,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
   </section>
   <div class="brand">
     <div class="logo"><img src="icon.svg" alt="Namaz Vakti GEN logosu"></div>
-    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.15</span></h1><small>İbadet ve öğrenme alanı</small></div>
+    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.16</span></h1><small>İbadet ve öğrenme alanı</small></div>
   </div>
   <div class="header-date-wrap"><div class="header-date" id="headerDate">Tarih yükleniyor</div><div class="header-date hijri-header-date" id="headerHijriDate">Hicrî tarih yükleniyor</div></div>
 </header>
@@ -710,6 +733,22 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
   </nav>
 
   <section class="page active" id="home">
+    <div class="friday-greeting" id="fridayGreeting" hidden role="status" aria-live="polite">
+      <strong>Hayırlı Cumalar</strong>
+      <p>Gününüz hayırlı, dualarınız kabul olsun. Cumanız mübarek olsun.</p>
+    </div>
+    <div class="mobile-prayer-widget" id="mobilePrayerWidget" aria-label="Sıradaki namaz vaktine kalan süre">
+      <div class="mobile-prayer-widget-copy">
+        <small>NAMAZ VAKTİ GEN</small>
+        <span id="mobilePrayerWidgetName">Sıradaki vakit</span>
+        <strong id="mobilePrayerWidgetRemaining">--:--:--</strong>
+        <span id="mobilePrayerWidgetHint">Vakit bilgisi bekleniyor.</span>
+      </div>
+      <div class="mobile-prayer-widget-image">
+        <img src="./icon-192.png" alt="Namaz Vakti GEN cami simgesi" width="104" height="104">
+      </div>
+    </div>
+
     <section class="home-shortcuts" aria-label="Hızlı erişim">
       <button type="button" class="home-shortcut active" data-page="home"><span class="shortcut-icon" aria-hidden="true">⌂</span><span class="shortcut-label">Ana Sayfa</span><span class="shortcut-caption">Namaz vakitlerin ve özetin</span></button>
       <button type="button" class="home-shortcut" data-page="prayerLearn"><span class="shortcut-icon" aria-hidden="true">📖</span><span class="shortcut-label">Namazı Öğren</span><span class="shortcut-caption">Adım adım namaz rehberi</span></button>
@@ -1092,7 +1131,42 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
     </div>
   </section>
   <section class="page" id="friday">
-    <div class="panel friday-panel"><h3>🕌 Cuma Köşesi</h3><p>Cuma günü, Müslümanlar için haftalık bir araya gelme, dua, hatırlama ve dayanışma vaktidir.</p><div class="article"><h4>Cuma günü için hatırlatmalar</h4><ul class="list"><li>Cuma namazı için bulunduğun yerdeki resmî vakti kontrol et.</li><li>Temizliğe ve camiye zamanında gitmeye özen göster.</li><li>Salavat, dua ve Kur’an okumaya vakit ayır.</li><li>Yakınlarınla ve ihtiyaç sahipleriyle dayanışmayı hatırla.</li></ul></div><div class="article"><h4>Kehf Suresi</h4><p class="meaning">Kehf Suresi'ni okumak, cuma günüyle ilişkilendirilen güzel ameller arasında anılır. Okuma ve anlamını öğrenme için güvenilir bir mushaf veya meal kullanabilirsin.</p></div><p class="status">Açık veya koyu temayı Ayarlar bölümünden seçebilirsin.</p></div>
+    <div class="panel friday-panel">
+      <h3>🕌 Cuma Köşesi</h3>
+      <p>Cuma günü; dua, hatırlama, kardeşlik ve dayanışma vaktidir.</p>
+      <div class="article" id="fridaySermonCard">
+        <h4>📖 Haftanın Cuma Hutbesi</h4>
+        <strong id="fridaySermonTitle">Hutbe yükleniyor...</strong>
+        <p class="friday-sermon-meta" id="fridaySermonDate">Tarih bilgisi yükleniyor.</p>
+        <p class="meaning">Hutbeyi uygulama içinde, internet bağlantısı veya önbellekteki metin üzerinden okuyabilirsin.</p>
+        <div class="friday-sermon-controls">
+          <select id="fridaySermonSelect" aria-label="Cuma hutbesi arşivi">
+            <option value="">Hutbe arşivi yükleniyor...</option>
+          </select>
+          <button type="button" class="btn gold" id="readFridaySermon">Hutbeyi Oku</button>
+        </div>
+        <p class="status" id="fridaySermonStatus" role="status" aria-live="polite">Hutbe arşivi hazırlanıyor...</p>
+        <article class="article friday-sermon-reader" id="fridaySermonReader" hidden>
+          <h4 id="fridaySermonReaderTitle">Cuma Hutbesi</h4>
+          <pre class="friday-sermon-text" id="fridaySermonText"></pre>
+        </article>
+        <p class="status">Bilgilendirme: Bu metin Namaz Vakti GEN için özgün olarak hazırlanmıştır; Diyanet'in resmî hutbe metni değildir.</p>
+      </div>
+      <div class="article">
+        <h4>Cuma günü için hatırlatmalar</h4>
+        <ul class="list">
+          <li>Cuma namazı için bulunduğun yerdeki resmî vakti kontrol et.</li>
+          <li>Temizliğe ve camiye zamanında gitmeye özen göster.</li>
+          <li>Salavat, dua ve Kur’an okumaya vakit ayır.</li>
+          <li>Yakınlarınla ve ihtiyaç sahipleriyle dayanışmayı hatırla.</li>
+        </ul>
+      </div>
+      <div class="article">
+        <h4>Kehf Suresi</h4>
+        <p class="meaning">Kehf Suresi'ni okumak, cuma günüyle ilişkilendirilen güzel ameller arasında anılır. Okuma ve anlamını öğrenme için güvenilir bir mushaf veya meal kullanabilirsin.</p>
+      </div>
+      <p class="status">Açık veya koyu temayı Ayarlar bölümünden seçebilirsin.</p>
+    </div>
   </section>
   <section class="page" id="threemonths">
     <div class="panel"><h3>🌙 Mübarek Üç Aylar</h3><p>Recep, Şaban ve Ramazan aylarını tanı, önemli günleri takip et ve kendine güzel hedefler belirle.</p><div class="article"><h4 id="hijriMonthNow">Hicrî ay bilgisi</h4><p id="hijriMonthMessage" class="meaning">Hicrî tarih bilgisi yükleniyor.</p></div><div class="grid"><div class="article"><h4>🌿 Recep</h4><p class="meaning">Manevî hazırlık, dua ve iyilikleri artırmak için bir fırsat. Regaib ve Miraç geceleri bu ayla ilişkilendirilir; tarihleri resmî takvimden kontrol et.</p></div><div class="article"><h4>🤍 Şaban</h4><p class="meaning">Ramazan'a hazırlık ayı. İbadet düzenini gözden geçirmek, Kur'an okumaya ve yardımlaşmaya zaman ayırmak için değerlendirilebilir. Berat gecesi bu ayda yer alır.</p></div><div class="article"><h4>🌙 Ramazan</h4><p class="meaning">Oruç, Kur'an, dua, paylaşma ve dayanışma ayı. İmsak ve iftar saatlerini bulunduğun yerin resmî takviminden doğrula.</p></div></div><div class="article"><h4>Küçük hedefler</h4><ul class="list"><li>Her gün kısa bir Kur'an okuma zamanı ayır.</li><li>Düzenli dua ve zikir alışkanlığı oluştur.</li><li>İhtiyaç sahiplerine yardım et ve güzel davranışları çoğalt.</li><li>Önemli dinî günlerin tarihlerini resmî takvimden kontrol et.</li></ul></div><p class="status">Hicrî ay başlangıçları hilal gözlemi ve resmî takvimlere göre değişebilir.</p></div>
@@ -1903,6 +1977,12 @@ function getNextCountdownEvent(now){
   while(low<high){const mid=(low+high)>>1;if(countdownSchedule[mid].date.getTime()<=now)low=mid+1;else high=mid;}
   return countdownSchedule[low]||null;
 }
+function syncMobilePrayerWidget(){
+ const name=$("mobilePrayerWidgetName"),remaining=$("mobilePrayerWidgetRemaining"),hint=$("mobilePrayerWidgetHint");
+ if(name)name.textContent=$("nextName")?.textContent||"Sıradaki vakit";
+ if(remaining)remaining.textContent=$("remaining")?.textContent||"--:--:--";
+ if(hint)hint.textContent=$("nextHint")?.textContent||"Vakit bilgisi bekleniyor.";
+}
 function updateCountdown(){
   if(!prayerRecords.length){
     $("nextPrayerLabel").textContent="Vakit bekleniyor";
@@ -1910,17 +1990,19 @@ function updateCountdown(){
     $("remaining").textContent="--:--:--";
     $("nextHint").textContent="Vakit bilgisi bekleniyor.";
     document.querySelectorAll(".prayer[data-prayer]").forEach(card=>card.classList.remove("next"));
+    syncMobilePrayerWidget();
     return;
   }
   const now=Date.now();
   const upcoming=getNextCountdownEvent(now);
-  if(!upcoming){$("nextPrayerLabel").textContent="Vakit verisi sona erdi";$("nextName").textContent="Sıradaki vakit";$("remaining").textContent="--:--:--";$("nextHint").textContent="Yeni vakit verisi henüz bulunamadı.";return}
+  if(!upcoming){$("nextPrayerLabel").textContent="Vakit verisi sona erdi";$("nextName").textContent="Sıradaki vakit";$("remaining").textContent="--:--:--";$("nextHint").textContent="Yeni vakit verisi henüz bulunamadı.";syncMobilePrayerWidget();return}
   const diff=Math.max(0,upcoming.date.getTime()-now);const hours=Math.floor(diff/3600000),minutes=Math.floor((diff%3600000)/60000),seconds=Math.floor((diff%60000)/1000);
   $("nextPrayerLabel").textContent=upcoming.name;
   $("nextName").textContent=upcoming.label;
   $("remaining").textContent=String(hours).padStart(2,"0")+":"+String(minutes).padStart(2,"0")+(showSeconds?":"+String(seconds).padStart(2,"0"):"");
   $("nextHint").textContent=recordDate(upcoming.record)!==todayInTurkey()?"Bir sonraki günün vakti.":"Vaktin başlamasına kalan süre.";
   document.querySelectorAll(".prayer[data-prayer]").forEach(card=>card.classList.toggle("next",card.dataset.prayer===upcoming.key));
+  syncMobilePrayerWidget();
 }
 function saveLocation(){if(province.value&&district.value)safeSet("namazLocation",JSON.stringify({city:String(province.value),district:String(district.value),cityName:province.options[province.selectedIndex]?.textContent,districtName:district.options[district.selectedIndex]?.textContent}))}
 function refreshSavedLocationLabel(){const saved=safeGet("namazLocation");let label="Seçilmedi";try{const p=JSON.parse(saved||"null");if(p)label=(p.districtName||"")+(p.cityName?", "+p.cityName:"")}catch{};if($("savedLocationLabel"))$("savedLocationLabel").textContent=label}
@@ -2804,7 +2886,84 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.15";
+const APP_VERSION="10.3.16";
+
+/* Cuma günü bildirimi ve özgün TXT hutbe arşivi */
+function updateFridayGreeting(){
+ const banner=$("fridayGreeting");
+ if(!banner)return;
+ try{
+  banner.hidden=new Intl.DateTimeFormat("en-US",{weekday:"short",timeZone:"Europe/Istanbul"}).format(new Date())!=="Fri";
+ }catch(_){banner.hidden=new Date().getDay()!==5}
+}
+updateFridayGreeting();
+setInterval(updateFridayGreeting,60000);
+
+let fridaySermonIndex=[];
+function selectedFridaySermon(){
+ const select=$("fridaySermonSelect");
+ return fridaySermonIndex.find(item=>item.date===select?.value)||null;
+}
+function formatFridaySermonDate(value){
+ const date=new Date(String(value)+"T12:00:00+03:00");
+ if(Number.isNaN(date.getTime()))return String(value||"");
+ return new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Istanbul"}).format(date);
+}
+function updateFridaySermonSelection(){
+ const item=selectedFridaySermon();
+ const title=$("fridaySermonTitle"),date=$("fridaySermonDate"),reader=$("fridaySermonReader");
+ if(title)title.textContent=item?item.title:"Hutbe bulunamadı";
+ if(date)date.textContent=item?formatFridaySermonDate(item.date):"";
+ if(reader)reader.hidden=true;
+}
+async function loadFridaySermonIndex(){
+ const status=$("fridaySermonStatus"),select=$("fridaySermonSelect");
+ if(!select)return;
+ try{
+  const response=await fetch("./hutbeler/index.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Hutbe listesi alınamadı ("+response.status+").");
+  const data=await response.json();
+  if(!Array.isArray(data))throw new Error("Hutbe listesi biçimi geçersiz.");
+  fridaySermonIndex=data.filter(item=>item&&/^\\d{4}-\\d{2}-\\d{2}$/.test(item.date||"")&&typeof item.title==="string"&&typeof item.file==="string").sort((a,b)=>b.date.localeCompare(a.date));
+  if(!fridaySermonIndex.length)throw new Error("Henüz hutbe eklenmemiş.");
+  select.replaceChildren();
+  fridaySermonIndex.forEach(item=>{
+   const option=document.createElement("option");
+   option.value=item.date;
+   option.textContent=formatFridaySermonDate(item.date)+" — "+item.title;
+   select.appendChild(option);
+  });
+  const today=todayISOInTurkey();
+  const latest=fridaySermonIndex.find(item=>item.date<=today)||fridaySermonIndex[0];
+  select.value=latest.date;
+  updateFridaySermonSelection();
+  if(status)status.textContent="Hutbe arşivi hazır. İstediğin haftayı seçip okuyabilirsin.";
+ }catch(error){
+  if(status)status.textContent="Hutbe yüklenemedi: "+(error?.message||"Bilinmeyen hata");
+ }
+}
+async function readFridaySermon(){
+ const item=selectedFridaySermon(),status=$("fridaySermonStatus"),reader=$("fridaySermonReader");
+ if(!item){if(status)status.textContent="Önce arşivden bir hutbe seç.";return}
+ if(status)status.textContent="Hutbe metni açılıyor...";
+ try{
+  const response=await fetch(item.file,{cache:"no-store"});
+  if(!response.ok)throw new Error("Metin dosyası alınamadı ("+response.status+").");
+  const text=await response.text();
+  if(!text.trim())throw new Error("Hutbe metni boş.");
+  $("fridaySermonReaderTitle").textContent=item.title+" · "+formatFridaySermonDate(item.date);
+  $("fridaySermonText").textContent=text;
+  reader.hidden=false;
+  if(status)status.textContent="Hutbe hazır. İyi okumalar.";
+ }catch(error){
+  if(status)status.textContent="Hutbe açılamadı: "+(error?.message||"Bilinmeyen hata");
+ }
+}
+if($("fridaySermonSelect"))$("fridaySermonSelect").addEventListener("change",updateFridaySermonSelection);
+if($("readFridaySermon"))$("readFridaySermon").addEventListener("click",readFridaySermon);
+loadFridaySermonIndex();
+
+
 
 const RISaleBooks = [
   {id:"sozler", title:"Kâinatı Okumak", file:"./risaleler/ozgun_01_kainati_okumak.txt"},

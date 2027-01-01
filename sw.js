@@ -1,5 +1,5 @@
-/* Namaz Vakti GEN 10.3.15 — özgün okuma metinleri. */
-const CACHE_NAME = "namaz-vakti-gen-v10-3-15-r3-shell";
+/* Namaz Vakti GEN 10.3.16 — özgün okuma metinleri. */
+const CACHE_NAME = "namaz-vakti-gen-v10-3-16-r1-shell";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -13,6 +13,8 @@ const CORE_ASSETS = [
 // Özgün okuma TXT dosyaları isteğe bağlı varlıklardır.
 // Kurulum bunları indirip önbelleğe alır; geçici ağ hatası uygulamanın kurulmasını engellemez.
 const OPTIONAL_ASSETS = [
+  "./hutbeler/index.json",
+  "./hutbeler/2027-01-01-iyilikte-sebat-ve-sorumluluk.txt",
   "./rehber-3d.png",
   "./namaz-3d-kiyam.jpg",
   "./namaz-3d-ruku.jpg",
@@ -98,7 +100,7 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("message", event => {
   if (event.data?.type === "GET_RELEASE_VERSION" && event.ports?.[0]) {
-    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.15" });
+    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.16" });
   }
 });
 
@@ -108,8 +110,8 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || url.pathname.endsWith("/sw.js")) return;
 
-  const risalePath = url.pathname.includes("/risaleler/");
-  if (risalePath) {
+  const offlineTextPath = url.pathname.includes("/risaleler/") || url.pathname.includes("/hutbeler/");
+  if (offlineTextPath) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       try {
@@ -119,7 +121,7 @@ self.addEventListener("fetch", event => {
       } catch (_) {
         const cached = await cache.match(request);
         if (cached) return cached;
-        return new Response("Risaleler metin dosyası bulunamadı.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+        return new Response("Metin dosyası bulunamadı.", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
       }
     })());
     return;

@@ -1,14 +1,15 @@
 {
-  "version": "10.3.15",
+  "version": "10.3.16",
   "name": "Namaz Vakti GEN",
-  "released": "2026-12-31",
+  "released": "2027-01-01",
   "mandatory": true,
   "update_mode": "button-confirmed-service-worker-migration",
   "notes": [
-    "Beş özgün Türkçe okuma metni uygulama içi okuyucuya eklendi: Kâinatı Okumak, Dua ve İçtenlik, İlim-Akıl-Ahlak, Sabır-Umut-İrade, Kardeşlik ve Sorumluluk.",
-    "Bu içerikler Namaz Vakti GEN için sıfırdan yazılmıştır; Risale-i Nur Külliyatı'nın asıl eserleri veya Said Nursî'nin metinleri değildir.",
-    "TXT dosyaları risaleler klasörüne eklendi ve çevrim dışı kullanım için isteğe bağlı önbelleğe alınıyor.",
-    "PWA önbellek revizyonu yenilendi; GitHub Pages proje yolu ve uygulama manifesti korundu.",
-    "Takva Ligi, namaz vakitleri, kişisel kayıtlar ve mevcut uygulama bölümleri korunmuştur."
+    "Uygulama logosu, tarayıcı simgesi ve telefona yükleme simgeleri sade, yazısız cami tasarımıyla yenilendi.",
+    "Cuma günleri ana sayfada Hayırlı Cumalar mesajı gösterilir.",
+    "Cuma Köşesi'ne uygulama içinde açılan TXT hutbe okuyucusu ve geçmiş hutbe arşivi eklendi.",
+    "1 Ocak 2027 tarihli ilk hutbe metni Namaz Vakti GEN için özgün olarak yazıldı; resmî Diyanet metni değildir.",
+    "Yalnızca telefon ekranlarında görünen yeni widget eklendi: solda sıradaki vakit ve canlı geri sayım, sağda cami simgesi.",
+    "Yeni ikonlar ve hutbe metinleri çevrim dışı kullanım için önbelleğe alınır; mevcut namaz vakitleri, kayıtlar ve diğer bölümler korunur."
   ]
 }
