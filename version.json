@@ -1,14 +1,12 @@
 {
-  "version": "10.3.20",
-  "name": "Namaz Vakti GEN",
-  "released": "2027-01-01",
-  "mandatory": true,
-  "maintenance": true,
-  "update_mode": "automatic-maintenance-activation",
+  "version": "10.3.21",
+  "maintenance": false,
+  "title": "Namaz Vakti GEN",
   "notes": [
-    "Namaz Vakti GEN planlı bakım moduna alındı. Site ve uygulama ekranı geçici olarak kullanıma kapatıldı.",
-    "Ekrandaki bilgilendirme: Lütfen 1 saat sonra tekrar gelin. Bakım süresi dolunca erişim kendiliğinden açılmaz.",
-    "Bakım sürümü eski uygulama önbelleklerini temizler ve çevrim içi açık uygulama pencerelerini bakım ekranına yönlendirir.",
-    "Bakım tamamlandıktan sonra güvenlik kontrolleri ve ilk kurulum Rehber / Hoş geldin akışı yeni sürümle birlikte yayımlanacaktır."
-  ]
+    "Telefon ekranı kapalıyken de çalışabilen sunucu tabanlı namaz vakti bildirimleri eklendi.",
+    "Bildirimler her namaz vaktinden 10 dakika önce gönderilecek şekilde hazırlandı.",
+    "Deneme bildirimi ve bildirimleri kapatma seçenekleri eklendi.",
+    "Bildirim takvimi seçilen konumun mevcut astronomik vakit hesaplamasıyla hazırlanır."
+  ],
+  "updatedAt": "2027-01-01"
 }
