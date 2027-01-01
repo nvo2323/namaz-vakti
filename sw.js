@@ -73,7 +73,7 @@ self.addEventListener("install", event => {
     // mesajını henüz tanımaz; bu tek geçiş uyumlu tamamlanır.
     // 10.3.18 ve sonraki sürümlerde yeni worker, kullanıcı onayı olmadan kurulmaz.
     const existingCaches = await caches.keys();
-    const legacyBridge = existingCaches.some(name => /-v10-3-17(?:-r\\d+)?-shell$/.test(name));
+    const legacyBridge = existingCaches.some(name => /-v10-3-17(?:-r\d+)?-shell$/.test(name));
     if (self.registration.active && !legacyBridge && !installAllowed) {
       await new Promise(resolve => {
         releaseInstallGate = resolve;
