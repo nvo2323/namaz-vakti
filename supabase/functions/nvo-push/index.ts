@@ -15,18 +15,32 @@ class PushDeliveryError extends Error {
   }
 }
 
-function json(data: unknown, status = 200, origin = APP_ORIGIN) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      "Access-Control-Allow-Origin": origin,
-      "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Vary": "Origin"
-    }
+class RequestGuardError extends Error {
+  status: number;
+  retryAfter?: number;
+  constructor(status: number, message: string, retryAfter?: number) {
+    super(message);
+    this.status = status;
+    this.retryAfter = retryAfter;
+  }
+}
+
+function json(
+  data: unknown,
+  status = 200,
+  origin = APP_ORIGIN,
+  extraHeaders: Record<string, string> = {}
+) {
+  const headers = new Headers({
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin"
   });
+  if (origin) headers.set("Access-Control-Allow-Origin", origin);
+  for (const [key, value] of Object.entries(extraHeaders)) headers.set(key, value);
+  return new Response(JSON.stringify(data), { status, headers });
 }
 
 function corsOrigin(req: Request) {
@@ -50,6 +64,75 @@ async function adminRequest(pathOrUrl: string, init: RequestInit = {}) {
 
 async function rpc(name: string, args: Record<string, unknown> = {}) {
   return await adminRequest("rpc/" + name, { method: "POST", body: JSON.stringify(args) });
+}
+
+async function readRequestJson(req: Request, maxBytes: number): Promise<Record<string, unknown>> {
+  const contentType = (req.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  if (contentType !== "application/json") {
+    throw new RequestGuardError(415, "İstek JSON biçiminde olmalı.");
+  }
+  const declaredLength = req.headers.get("content-length");
+  if (declaredLength !== null) {
+    const length = Number(declaredLength);
+    if (Number.isFinite(length) && length > maxBytes) {
+      throw new RequestGuardError(413, "İstek boyutu izin verilen sınırı aşıyor.");
+    }
+  }
+  const reader = req.body?.getReader();
+  if (!reader) throw new RequestGuardError(400, "İstek gövdesi boş.");
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      try { await reader.cancel(); } catch (_) {}
+      throw new RequestGuardError(413, "İstek boyutu izin verilen sınırı aşıyor.");
+    }
+    chunks.push(value);
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(new TextDecoder().decode(concatBytes(...chunks)));
+  } catch (_) {
+    throw new RequestGuardError(400, "Geçersiz JSON isteği.");
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new RequestGuardError(400, "İstek biçimi geçersiz.");
+  }
+  return parsed as Record<string, unknown>;
+}
+
+async function enforceRateLimit(req: Request, action: "register" | "test") {
+  // Supabase'in Cloudflare geçidinin eklediği istemci IP başlığını kullan.
+  // Ham IP saklanmaz; yalnızca sunucu anahtarıyla HMAC özeti veritabanına gider.
+  const clientIp = req.headers.get("cf-connecting-ip")?.trim() || "";
+  if (!clientIp || clientIp.length > 64) {
+    throw new RequestGuardError(503, "İstek kaynağı doğrulanamadı. Lütfen tekrar dene.");
+  }
+  const hmacKey = await crypto.subtle.importKey(
+    "raw",
+    ENCODER.encode(SERVICE_KEY),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const digest = new Uint8Array(await crypto.subtle.sign("HMAC", hmacKey, ENCODER.encode(clientIp)));
+  const ipHash = Array.from(digest, byte => byte.toString(16).padStart(2, "0")).join("");
+  const allowed = await rpc("nvo_consume_push_rate_limit", {
+    p_ip_hash: ipHash,
+    p_action: action
+  });
+  if (allowed !== true) {
+    throw new RequestGuardError(
+      429,
+      action === "register"
+        ? "Çok sık bildirim kaydı isteği gönderildi. Biraz bekleyip yeniden dene."
+        : "Çok sık deneme bildirimi istendi. Daha sonra yeniden dene.",
+      action === "register" ? 60 : 3600
+    );
+  }
 }
 
 function b64url(bytes: Uint8Array) {
@@ -547,17 +630,39 @@ Deno.serve(async (req: Request) => {
       }
     });
   }
-  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405, origin || "");
+
+  // Tarayıcıdan gelen herkese açık işlemler yalnızca uygulama kaynağından kabul edilir.
+  // Sunucudan gelen dispatch ise aşağıda ayrı cron token'ıyla doğrulanır.
+  const authorization = req.headers.get("authorization") || "";
+  if (!origin && !authorization.startsWith("Bearer ")) {
+    return json({ error: "Bu kaynağa izin verilmiyor." }, 403, "");
+  }
+
   let body: Record<string, unknown>;
-  try { body = await req.json(); } catch { return json({ error: "Geçersiz istek." }, 400); }
+  try {
+    body = await readRequestJson(req, 16 * 1024);
+  } catch (error) {
+    const guard = error instanceof RequestGuardError ? error : null;
+    return json(
+      { error: guard ? guard.message : "Geçersiz istek." },
+      guard ? guard.status : 400,
+      origin || "",
+      guard?.retryAfter ? { "Retry-After": String(guard.retryAfter) } : {}
+    );
+  }
 
   try {
     const action = String(body.action || "");
     if (action === "dispatch") return await dispatch(body, req);
-    if (!origin) return json({ error: "Bu kaynağa izin verilmiyor." }, 403);
-    if (action === "register") return json(await registerSubscription(body), 200, origin);
+    if (!origin) return json({ error: "Bu kaynağa izin verilmiyor." }, 403, "");
+    if (action === "register") {
+      await enforceRateLimit(req, "register");
+      return json(await registerSubscription(body), 200, origin);
+    }
     if (action === "test") {
       if (!validInstallationId(body.installationId)) throw new Error("Kurulum kimliği geçersiz.");
+      await enforceRateLimit(req, "test");
       return json(await sendTestNotification(body.installationId), 200, origin);
     }
     if (action === "remove") {
@@ -567,6 +672,12 @@ Deno.serve(async (req: Request) => {
     return json({ error: "Bilinmeyen işlem." }, 400, origin);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Beklenmeyen sunucu hatası.";
-    return json({ error: message.slice(0, 220) }, 400, origin || APP_ORIGIN);
+    const guard = error instanceof RequestGuardError ? error : null;
+    return json(
+      { error: message.slice(0, 220) },
+      guard ? guard.status : 400,
+      origin || "",
+      guard?.retryAfter ? { "Retry-After": String(guard.retryAfter) } : {}
+    );
   }
 });
