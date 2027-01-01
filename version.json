@@ -1,12 +1,12 @@
 {
-  "version": "10.3.21",
+  "version": "10.3.22",
   "maintenance": false,
   "title": "Namaz Vakti GEN",
   "notes": [
-    "Telefon ekranı kapalıyken de çalışabilen sunucu tabanlı namaz vakti bildirimleri eklendi.",
-    "Bildirimler her namaz vaktinden 10 dakika önce gönderilecek şekilde hazırlandı.",
-    "Deneme bildirimi ve bildirimleri kapatma seçenekleri eklendi.",
-    "Bildirim takvimi seçilen konumun mevcut astronomik vakit hesaplamasıyla hazırlanır."
+    "Android ve masaüstü Chrome/Edge tarayıcılarında bildirim açmak için uygulamayı ana ekrana yükleme zorunluluğu kaldırıldı.",
+    "iPhone/iPad için Safari üzerinden Ana Ekrana Ekle şartı korundu.",
+    "Deneme bildirimi sunucuda cihaz kaydı bulamazsa eski etkin durumunu sıfırlar ve yeniden etkinleştirmeye izin verir.",
+    "Sunucu zamanlayıcısı beş namaz vakti için 10 dakika önceden bildirimleri takip etmeyi sürdürür."
   ],
   "updatedAt": "2027-01-01"
 }
