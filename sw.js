@@ -1,5 +1,5 @@
-/* Namaz Vakti GEN 10.3.21 — özgün okuma metinleri. */
-const CACHE_NAME = "namaz-vakti-gen-v10-3-22-shell";
+/* Namaz Vakti GEN 10.3.23 — Fluent arayüz ve rehber başlangıcı. */
+const CACHE_NAME = "namaz-vakti-gen-v10-3-23-shell";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -133,7 +133,7 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("message", event => {
   if (event.data?.type === "GET_RELEASE_VERSION" && event.ports?.[0]) {
-    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.22" });
+    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.23" });
   }
 });
 
