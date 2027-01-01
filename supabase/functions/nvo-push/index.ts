@@ -193,7 +193,7 @@ async function sendWebPush(
     redirect: "error",
     headers: {
       "Authorization": "vapid t=" + vapid.token + ", k=" + vapid.publicKey,
-      "TTL": "86400",
+      "TTL": "600",
       "Content-Encoding": "aes128gcm",
       "Content-Type": "application/octet-stream",
       "Urgency": "normal"
