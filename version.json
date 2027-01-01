@@ -1,15 +1,12 @@
 {
-  "version": "10.3.16",
+  "version": "10.3.17",
   "name": "Namaz Vakti GEN",
   "released": "2027-01-01",
   "mandatory": true,
   "update_mode": "button-confirmed-service-worker-migration",
   "notes": [
-    "Uygulama logosu, tarayıcı simgesi ve telefona yükleme simgeleri sade, yazısız cami tasarımıyla yenilendi.",
-    "Cuma günleri ana sayfada Hayırlı Cumalar mesajı gösterilir.",
-    "Cuma Köşesi'ne uygulama içinde açılan TXT hutbe okuyucusu ve geçmiş hutbe arşivi eklendi.",
-    "1 Ocak 2027 tarihli ilk hutbe metni Namaz Vakti GEN için özgün olarak yazıldı; resmî Diyanet metni değildir.",
-    "Yalnızca telefon ekranlarında görünen yeni widget eklendi: solda sıradaki vakit ve canlı geri sayım, sağda cami simgesi.",
-    "Yeni ikonlar ve hutbe metinleri çevrim dışı kullanım için önbelleğe alınır; mevcut namaz vakitleri, kayıtlar ve diğer bölümler korunur."
+    "İstenmeyen 1 Ocak tam ekran mesajı ve bu ekranı açan tarih kontrolü tamamen kaldırıldı.",
+    "Uygulama artık tarih ne olursa olsun normal ana sayfayı açar.",
+    "10.3.16 sürümünde eklenen yazısız cami logosu, Cuma hutbesi okuyucusu, özgün TXT hutbe arşivi ve sadece mobilde görünen vakit widget'ı korunmuştur."
   ]
 }
