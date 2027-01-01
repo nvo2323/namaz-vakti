@@ -1,12 +1,13 @@
 {
-  "version": "10.3.17",
+  "version": "10.3.18",
   "name": "Namaz Vakti GEN",
   "released": "2027-01-01",
   "mandatory": true,
-  "update_mode": "button-confirmed-service-worker-migration",
+  "update_mode": "user-confirmed-install-gate",
   "notes": [
-    "İstenmeyen 1 Ocak tam ekran mesajı ve bu ekranı açan tarih kontrolü tamamen kaldırıldı.",
-    "Uygulama artık tarih ne olursa olsun normal ana sayfayı açar.",
-    "10.3.16 sürümünde eklenen yazısız cami logosu, Cuma hutbesi okuyucusu, özgün TXT hutbe arşivi ve sadece mobilde görünen vakit widget'ı korunmuştur."
+    "Yeni sürümler, kullanıcı Güncellemeyi yükle düğmesine basana kadar etkinleşmez.",
+    "Uygulama pencereleri kapatılsa bile bekleyen yeni sürüm otomatik devreye girmez.",
+    "İlk kez uygulama açan kullanıcıların ilk kurulum akışı korunmuştur.",
+    "Önceki sürümdeki yazısız cami logosu, Cuma hutbesi okuyucusu, TXT hutbe arşivi ve yalnızca mobilde görünen vakit widget'ı korunmuştur."
   ]
 }

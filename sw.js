@@ -1,5 +1,5 @@
-/* Namaz Vakti GEN 10.3.17 — özgün okuma metinleri. */
-const CACHE_NAME = "namaz-vakti-gen-v10-3-17-r1-shell";
+/* Namaz Vakti GEN 10.3.18 — özgün okuma metinleri. */
+const CACHE_NAME = "namaz-vakti-gen-v10-3-18-r1-shell";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -31,6 +31,9 @@ const OPTIONAL_ASSETS = [
   "./risaleler/ozgun_05_kardeslik_sorumluluk.txt"
 ];
 const scopeURL = new URL(self.registration.scope);
+// İlk kurulum normal tamamlanır; sonraki sürümlerin kurulumu kullanıcı onayını bekler.
+let installAllowed = !self.registration.active;
+let releaseInstallGate = null;
 const cacheablePaths = new Set([...CORE_ASSETS, ...OPTIONAL_ASSETS].map(path => new URL(path, scopeURL).pathname));
 const versionURL = new URL("./version.json", scopeURL);
 
@@ -66,11 +69,29 @@ self.addEventListener("install", event => {
       }
     }));
 
-    // Yeni sürüm indirilir; etkinleştirme Güncelle düğmesine basılana kadar bekler.
+    // İlk kurulumda engel yoktur. Güncellemede kurulumun tamamlanması için
+    // kullanıcıdan ALLOW_INSTALL mesajı beklenir; pencere kapansa da otomatik açılmaz.
+    if (self.registration.active && !installAllowed) {
+      await new Promise(resolve => {
+        releaseInstallGate = resolve;
+        if (installAllowed) {
+          releaseInstallGate = null;
+          resolve();
+        }
+      });
+    }
   })());
 });
 
 self.addEventListener("message", event => {
+  if (event.data?.type === "ALLOW_INSTALL") {
+    installAllowed = true;
+    if (releaseInstallGate) {
+      const release = releaseInstallGate;
+      releaseInstallGate = null;
+      release();
+    }
+  }
   if (event.data?.type === "SKIP_WAITING") {
     event.waitUntil(self.skipWaiting());
   }
@@ -100,7 +121,7 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("message", event => {
   if (event.data?.type === "GET_RELEASE_VERSION" && event.ports?.[0]) {
-    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.17" });
+    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.18" });
   }
 });
 

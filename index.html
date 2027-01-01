@@ -664,7 +664,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
   </section>
   <div class="brand">
     <div class="logo"><img src="icon.svg" alt="Namaz Vakti GEN logosu"></div>
-    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.17</span></h1><small>İbadet ve öğrenme alanı</small></div>
+    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.18</span></h1><small>İbadet ve öğrenme alanı</small></div>
   </div>
   <div class="header-date-wrap"><div class="header-date" id="headerDate">Tarih yükleniyor</div><div class="header-date hijri-header-date" id="headerHijriDate">Hicrî tarih yükleniyor</div></div>
 </header>
@@ -688,7 +688,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
               </div>
             </div>
             <p id="forcedUpdateMessage">Yeni sürüm yüklenmeye hazır.</p>
-            <h3 class="forced-update-notes-title" id="forcedUpdateNotesTitle">Yenilikler · 10.3.17</h3><ul class="forced-update-notes" id="forcedUpdateNotes"><li>İstenmeyen 1 Ocak tam ekran mesajı ve bu ekranı açan tarih kontrolü tamamen kaldırıldı.</li><li>Uygulama artık tarih ne olursa olsun normal ana sayfayı açar.</li><li>10.3.16 sürümündeki yazısız cami simgesi, Cuma hutbesi okuyucusu ve mobil vakit widget'ı korunmuştur.</li></ul>
+            <h3 class="forced-update-notes-title" id="forcedUpdateNotesTitle">Yenilikler · 10.3.18</h3><ul class="forced-update-notes" id="forcedUpdateNotes"><li>Yeni sürümler, kullanıcı Güncellemeyi yükle düğmesine basana kadar etkinleşmez.</li><li>Uygulama pencereleri kapatılsa bile bekleyen yeni sürüm otomatik devreye girmez.</li><li>İlk kez uygulama açan kullanıcıların ilk kurulum akışı korunmuştur.</li><li>Önceki sürümdeki logo, Cuma hutbesi okuyucusu ve mobil sayaç widget'ı korunmuştur.</li></ul>
             <div class="forced-update-progress" id="forcedUpdateProgress" hidden><span></span></div>
             <p id="forcedUpdateStatus" class="forced-update-status" role="status" aria-live="polite">Yeni sürüm kontrol edildi.</p>
             <button type="button" class="btn gold" id="retryForcedUpdate">⬇ Güncellemeyi yükle</button>
@@ -2872,7 +2872,7 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.17";
+const APP_VERSION="10.3.18";
 
 /* Cuma günü bildirimi ve özgün TXT hutbe arşivi */
 function updateFridayGreeting(){
@@ -3244,11 +3244,8 @@ function attachRegistration(reg){
   if(!installing)return;
   installing.addEventListener("statechange",()=>{
    if(installing.state==="installed"&&reg.waiting){
-    if(updateRequested){
-     if(forcedUpdateStatus)forcedUpdateStatus.textContent="Yeni sürüm indirildi. Uygulama şimdi yenileniyor…";
-     activateWorker(reg.waiting);
-    }else if(forcedUpdateStatus&&forcedUpdateOverlay&&!forcedUpdateOverlay.hidden){
-     forcedUpdateStatus.textContent="Güncelleme hazır ve beklemede. Sen Güncelle düğmesine basana kadar mevcut sürüm çalışmaya devam eder.";
+    if(forcedUpdateStatus&&forcedUpdateOverlay&&!forcedUpdateOverlay.hidden){
+     forcedUpdateStatus.textContent="Güncelleme hazır. Yalnızca sen Güncellemeyi yükle düğmesine bastığında etkinleşecek.";
     }
    }
    if(installing.state==="redundant"&&updateRequested){
@@ -3261,9 +3258,17 @@ function attachRegistration(reg){
 }
 async function waitForWaitingWorker(reg,timeoutMs=90000){
  const started=Date.now();
+ let approvedWorker=null;
  while(Date.now()-started<timeoutMs){
   if(reg.waiting)return reg.waiting;
   const worker=reg.installing;
+  if(worker&&worker!==approvedWorker){
+   approvedWorker=worker;
+   // A newly downloaded worker stays in its install phase until the user
+   // presses the update button. This also prevents auto-activation after all
+   // old app windows have been closed.
+   try{worker.postMessage({type:"ALLOW_INSTALL"})}catch(error){console.error("Güncelleme onayı yeni servise iletilemedi:",error)}
+  }
   if(worker&&worker.state==="redundant")throw new Error("Yeni sürüm indirilemedi. Bağlantını kontrol edip yeniden dene.");
   await new Promise(resolve=>window.setTimeout(resolve,300));
  }
