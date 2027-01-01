@@ -1305,7 +1305,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
         <div class="ai-message ai-assistant"><strong>Namaz GEN AI</strong><p>Selam! Dinî sorularını sorabilir, namaza başlamakta ya da düzenli devam etmekte zorlandığın konuları da paylaşabilirsin. Seni yargılamadan dinlemeye ve anlaşılır, kısa, kaynaklı cevap vermeye çalışırım. İstersen önce tek bir küçük adımdan konuşalım.</p></div>
       </div>
       <label for="aiQuestion">Mesajın</label>
-      <textarea id="aiQuestion" rows="3" maxlength="1200" placeholder="Aklındakini kendi cümlelerinle yazabilirsin..." autocomplete="off"></textarea>
+      <textarea id="aiQuestion" rows="3" maxlength="900" placeholder="Aklındakini kendi cümlelerinle yazabilirsin..." autocomplete="off"></textarea>
       <div class="ai-actions"><button class="btn gold" type="button" id="aiSend">Mesajı gönder</button><button class="btn secondary" type="button" id="aiClear">Sohbeti temizle</button></div>
       <p class="status" id="aiStatus" role="status" aria-live="polite">Namaz GEN AI hazır. Sohbetin son mesajları yanıt bağlamı için AI hizmetine gönderilir.</p>
       <p class="ai-privacy">Gizlilik: Yazdığın mesaj, uygulamanın seçili dil kodu ve bu oturumdaki önceki altı sohbet mesajı yanıt oluşturulması için Cloudflare Workers AI hizmetine gönderilir. Bu özellik cihazındaki dosyalara, kameralara, mikrofona veya diğer uygulamalara erişmez. Özel veya kişisel bilgilerini yazma. Ücretsiz günlük kullanım kotası dolarsa AI ertesi kota yenilenene kadar yanıt vermez. Yapay zekâ yanılabilir; kişisel dinî hükümler için ehil bir din görevlisine danış.</p>
@@ -3113,17 +3113,20 @@ function appendAIMessage(kind,label,message){
 }
 function buildAIConversationPrompt(question,languageName){
  const recent=aiConversationHistory.slice(-6).map(item=>{
-  const role=item.role==="assistant"?"Namaz GEN AI":"Kullanıcı";
-  return role+": "+String(item.text||"").slice(0,260);
- }).join("\n");
- const guidance="Yanıt dili "+languageName+" olsun. Kısa, açık, nazik ve yargılamayan bir üslup kullan. Namaza başlamakta zorlanan kişiye suçluluk veya korku yükleme; onu dinle, umut ver ve isterse uygulanabilir tek bir küçük adım öner. Ayet ve hadisleri uydurma; emin değilsen kaynak iddiasında bulunma. Mezhep farklılıklarını açıkça ayır. Kişisel fetva gerekiyorsa ehil bir din görevlisine danışılmasını söyle.";
- return guidance+(recent?"\n\nÖNCEKİ SOHBET:\n"+recent:"")+"\n\nKULLANICININ YENİ MESAJI:\n"+question;
+  const role=item.role==="assistant"?"AI":"K";
+  return role+": "+String(item.text||"").slice(0,220);
+ }).join(" | ");
+ const guidance="Yanıt dili "+languageName+". Kısa, nazik ve yargılamayan cevap ver. Namaza başlamakta zorlanana umut ver, isterse tek küçük adım öner. Ayet/hadis uydurma; emin değilsen kaynak iddiasında bulunma. Mezhep farklarını ayır.";
+ const current="Yeni mesaj: "+question;
+ const room=Math.max(0,1200-guidance.length-current.length-28);
+ const context=recent.slice(-room);
+ return guidance+(context?"\nÖnceki sohbet: "+context:"")+"\n"+current;
 }
 async function sendAIQuestion(){
  if(!aiQuestionInput||!aiSendButton||!aiStatus)return;
  const question=aiQuestionInput.value.trim();
  if(!question){aiStatus.textContent="Önce mesajını yaz.";aiQuestionInput.focus();return}
- if(question.length>1200){aiStatus.textContent="Mesaj en fazla 1200 karakter olabilir.";return}
+ if(question.length>900){aiStatus.textContent="Mesaj en fazla 900 karakter olabilir.";return}
  const code=SUPPORTED_APP_LANGUAGES.has(appLanguage)?appLanguage:"tr";
  const languageOption=APP_LANGUAGE_OPTIONS.find(item=>item[0]===code);
  const languageName=languageOption?languageOption[1]:"Türkçe";
