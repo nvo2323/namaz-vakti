@@ -108,18 +108,26 @@
     });
 
     try { localStorage.setItem(ENABLED_KEY, "1"); } catch (_) {}
-    setStatus(context, "Bildirimler etkin. Sunucu seçtiğin konuma göre beş vakti takip edecek ve her namazdan 10 dakika önce bildirim gönderecek.");
+    setStatus(context, "Bildirimler etkin. Sunucu seçtiğin ilçe merkezine göre beş vakti takip edecek ve her namazdan 10 dakika önce bildirim gönderecek.");
     return true;
   }
 
   async function disable(context) {
     const id = installationId();
     await callApi("remove", { installationId: id });
-    const registration = await getReadyRegistration();
-    const subscription = await registration.pushManager.getSubscription();
-    if (subscription) await subscription.unsubscribe();
+    let browserSubscriptionRemoved = true;
+    try {
+      const registration = await getReadyRegistration();
+      const subscription = await registration.pushManager.getSubscription();
+      if (subscription) browserSubscriptionRemoved = await subscription.unsubscribe();
+    } catch (error) {
+      browserSubscriptionRemoved = false;
+      console.warn("Tarayıcı aboneliği kaldırılamadı; sunucu tarafında kapatma tamamlandı:", error);
+    }
     try { localStorage.setItem(ENABLED_KEY, "0"); } catch (_) {}
-    setStatus(context, "Namaz vakti bildirimleri kapatıldı. Tarayıcı bildirim iznini ayrıca değiştirmedik.");
+    setStatus(context, browserSubscriptionRemoved
+      ? "Namaz vakti bildirimleri kapatıldı. Tarayıcı bildirim iznini ayrıca değiştirmedik."
+      : "Sunucuda bildirimler kapatıldı. Tarayıcı aboneliğini bu kez kaldıramadık; yeniden etkinleştirmen gerekirse tekrar deneyebilirsin.");
     return false;
   }
 
