@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#071c17",
-  "theme_color": "#0b3027",
+  "background_color": "#f3f6fb",
+  "theme_color": "#2563eb",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -24,5 +24,5 @@
       "purpose": "any maskable"
     }
   ],
-  "version": "10.3.22"
+  "version": "10.3.23"
 }
