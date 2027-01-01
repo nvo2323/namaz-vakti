@@ -1,13 +1,15 @@
 {
-  "version": "10.3.18",
+  "version": "10.3.19",
   "name": "Namaz Vakti GEN",
   "released": "2027-01-01",
   "mandatory": true,
   "update_mode": "user-confirmed-install-gate",
   "notes": [
-    "Yeni sürümler, kullanıcı Güncellemeyi yükle düğmesine basana kadar etkinleşmez.",
-    "Uygulama pencereleri kapatılsa bile bekleyen yeni sürüm otomatik devreye girmez.",
-    "İlk kez uygulama açan kullanıcıların ilk kurulum akışı korunmuştur.",
-    "Önceki sürümdeki yazısız cami logosu, Cuma hutbesi okuyucusu, TXT hutbe arşivi ve yalnızca mobilde görünen vakit widget'ı korunmuştur."
+    "Namaz GEN AI daha anlayışlı sohbet eder; bu oturumun son mesajlarını bağlam olarak kullanır.",
+    "Namaza başlamakta zorlananlar için yargılamayan başlangıç önerileri, sohbet başlatma düğmeleri ve kaynaklı ayet/hadis hatırlatmaları eklendi.",
+    "AI yanıt isteği 45 saniyelik zaman aşımıyla korunur.",
+    "Mobil kurulum ve güncelleme hızlandırıldı: büyük görseller ilk kurulumda topluca indirilmez; gerekli dosyalar zaman aşımıyla indirilir.",
+    "Güncelleme onayı yeni servis çalışanı beklerken önceden gönderilir; bekleme 60 saniyeyle sınırlandırılmıştır.",
+    "Kullanıcı Güncellemeyi yükle düğmesine basmadan yeni sürüm etkinleştirilmez."
   ]
 }

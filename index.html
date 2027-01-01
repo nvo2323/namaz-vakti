@@ -588,7 +588,19 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
 .ai-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
 .ai-actions .btn{min-width:130px}
 .ai-privacy{font-size:11px;line-height:1.55;color:var(--muted);margin-top:10px}
-.risale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+
+.ai-support-card{margin:14px 0;padding:15px;border:1px solid var(--gold);border-radius:15px;background:linear-gradient(135deg,var(--panel),var(--panel2))}
+.ai-support-card h4{margin:4px 0 8px;color:var(--text)}
+.ai-support-card p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.65}
+.ai-support-kicker{font-size:10px;letter-spacing:1.4px;font-weight:900;color:var(--gold)}
+.ai-support-quote{margin:9px 0;padding:10px 12px;border-left:3px solid var(--gold);background:var(--bg);border-radius:8px;color:var(--text);font-size:13px;line-height:1.65}
+.ai-support-source{font-size:11px!important}
+.ai-support-card a{color:var(--gold);text-underline-offset:3px}
+.ai-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.ai-suggestion{border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--text);padding:9px 12px;font-size:12px;line-height:1.35;text-align:left;cursor:pointer}
+.ai-suggestion:hover,.ai-suggestion:focus-visible{border-color:var(--gold)}
+@media(max-width:560px){.ai-support-card{padding:12px}.ai-suggestions{display:grid;grid-template-columns:1fr}.ai-suggestion{width:100%;border-radius:11px}}
+.risale-grid{display:grid;.risale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
 .risale-book{display:flex;gap:13px;align-items:flex-start;padding:15px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .risale-book-content{min-width:0;flex:1}.risale-read-link{display:inline-flex;align-items:center;margin-top:7px;text-decoration:none;font-size:12px;line-height:1.25}.risale-read-link:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .risale-book-mark{width:42px;height:56px;flex:0 0 42px;display:grid;place-items:center;border-radius:6px 10px 10px 6px;background:linear-gradient(135deg,#315844,#173728);color:#f7e5b3;font-weight:900;box-shadow:2px 3px 7px #0002}
@@ -664,7 +676,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
   </section>
   <div class="brand">
     <div class="logo"><img src="icon.svg" alt="Namaz Vakti GEN logosu"></div>
-    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.18</span></h1><small>İbadet ve öğrenme alanı</small></div>
+    <div><h1>Namaz Vakti GEN <span class="brand-version" id="brandVersion">v10.3.19</span></h1><small>İbadet ve öğrenme alanı</small></div>
   </div>
   <div class="header-date-wrap"><div class="header-date" id="headerDate">Tarih yükleniyor</div><div class="header-date hijri-header-date" id="headerHijriDate">Hicrî tarih yükleniyor</div></div>
 </header>
@@ -688,7 +700,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
               </div>
             </div>
             <p id="forcedUpdateMessage">Yeni sürüm yüklenmeye hazır.</p>
-            <h3 class="forced-update-notes-title" id="forcedUpdateNotesTitle">Yenilikler · 10.3.18</h3><ul class="forced-update-notes" id="forcedUpdateNotes"><li>Yeni sürümler, kullanıcı Güncellemeyi yükle düğmesine basana kadar etkinleşmez.</li><li>Uygulama pencereleri kapatılsa bile bekleyen yeni sürüm otomatik devreye girmez.</li><li>İlk kez uygulama açan kullanıcıların ilk kurulum akışı korunmuştur.</li><li>Önceki sürümdeki logo, Cuma hutbesi okuyucusu ve mobil sayaç widget'ı korunmuştur.</li></ul>
+            <h3 class="forced-update-notes-title" id="forcedUpdateNotesTitle">Yenilikler · 10.3.19</h3><ul class="forced-update-notes" id="forcedUpdateNotes"><li>Namaz GEN AI daha anlayışlı sohbet eder; son konuşma mesajlarını bağlam olarak kullanır.</li><li>Namaza başlamakta zorlananlar için yargılamayan öneriler, sohbet başlatma düğmeleri ve kaynaklı ayet/hadis hatırlatmaları eklendi.</li><li>AI isteği zaman aşımına karşı korundu; yanıt beklerken düğme sonsuza kadar kilitli kalmaz.</li><li>Mobil PWA kurulumu hızlandırıldı: büyük görseller ilk kurulum/güncelleme sırasında topluca indirilmez.</li><li>Güncelleme onayı, yeni servis çalışanı kurulum bekleyişinden önce gönderilir; indirme beklemesi 60 saniyeyle sınırlandırıldı.</li><li>Mevcut kayıtlar, namaz vakitleri, hutbe arşivi ve uygulama simgeleri korunur.</li></ul>
             <div class="forced-update-progress" id="forcedUpdateProgress" hidden><span></span></div>
             <p id="forcedUpdateStatus" class="forced-update-status" role="status" aria-live="polite">Yeni sürüm kontrol edildi.</p>
             <button type="button" class="btn gold" id="retryForcedUpdate">⬇ Güncellemeyi yükle</button>
@@ -1274,15 +1286,29 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
   <section class="page" id="ai">
     <div class="panel ai-panel">
       <div class="ai-heading"><div><h3>✧ Namaz GEN AI</h3><p class="muted">Dini sorular için yardımcı. Büyük-küçük harf, yazım ve noktalama hataları sorun değildir; sorununu doğal şekilde yazabilirsin.</p></div><span class="ai-pill">DİNÎ SORU-CEVAP</span></div>
-      <div class="ai-notice"><strong>Tarafsızlık:</strong> Mezhepler arasında taraf tutmaz. Görüş ayrılıklarını, biliniyorsa hangi mezhebin görüşü olduğunu belirterek açıklar. Kesin olmayan bilgiyi kesinmiş gibi sunmaz.</div>
-      <div class="ai-chat-log" id="aiChatLog" role="log" aria-live="polite" aria-relevant="additions">
-        <div class="ai-message ai-assistant"><strong>Namaz GEN AI</strong><p>Selam! Namaz, abdest, oruç, zekât, hac, Kur’an, hadis ve İslam tarihi gibi dinî konularda soru sorabilirsin. Yazımın veya noktalamanın kusursuz olması gerekmez.</p></div>
+      <div class="ai-notice"><strong>Yanıt yaklaşımı:</strong> Mezhepler arasında taraf tutmaz; farklı görüşleri açıkça belirtir. Namaza başlamakta zorlanan kişiyi yargılamaz veya suçluluk hissettirmeye çalışmaz. Bilmediği bir rivayeti hadis diye sunmaz; mümkün olduğunda kaynak belirtir.</div>
+      <div class="ai-support-card">
+        <span class="ai-support-kicker">KISA BİR MANEVÎ HATIRLATMA</span>
+        <h4>Az ama devamlı bir adım</h4>
+        <div class="ai-support-quote">“Allah katında en sevimli amel, az da olsa devamlı olandır.”</div>
+        <p class="ai-support-source">Hadis anlamı · Sahih Buhârî, Rikāk, 18; 6464 · <a href="https://sunnah.com/bukhari:6464" target="_blank" rel="noopener noreferrer">Kaynağı gör</a></p>
+        <div class="ai-support-quote">“Allah’ın rahmetinden ümit kesmeyin.”</div>
+        <p class="ai-support-source">Zümer Suresi, 39/53 · <a href="https://kuran.diyanet.gov.tr/kuran?ayet=53&mode=kuran-meal&sure=39" target="_blank" rel="noopener noreferrer">Diyanet mealini gör</a></p>
+        <p>Her şeyi bir anda düzeltmek zorunda değilsin. İstersen küçük ve sürdürülebilir bir başlangıç adımını birlikte düşünebilirsin.</p>
       </div>
-      <label for="aiQuestion">Sorun</label>
-      <textarea id="aiQuestion" rows="3" maxlength="1200" placeholder="Örneğin: abdest alırken sırayı karıştırsam ne olur?" autocomplete="off"></textarea>
-      <div class="ai-actions"><button class="btn gold" type="button" id="aiSend">Soruyu gönder</button><button class="btn secondary" type="button" id="aiClear">Sohbeti temizle</button></div>
-      <p class="status" id="aiStatus" role="status" aria-live="polite">AI, ücretsiz Cloudflare Worker kurulup adresi eklendiğinde kullanılabilir.</p>
-      <p class="ai-privacy">Gizlilik: Yalnızca yazdığın soru ve uygulamada seçili dil kodu, yanıt oluşturulması için Cloudflare Workers AI hizmetine gönderilir. Bu özellik cihazındaki dosyalara, kameralara, mikrofona veya diğer uygulamalara erişmez. Özel veya kişisel bilgilerini yazma. Ücretsiz günlük kullanım kotası dolarsa AI ertesi kota yenilenene kadar yanıt vermez. Yapay zekâ yanılabilir; kişisel dinî hükümler için ehil bir din görevlisine danış.</p>
+      <div class="ai-suggestions" id="aiSuggestions" aria-label="Sohbet başlatma önerileri">
+        <button class="ai-suggestion" type="button" data-ai-prompt="Namaza başlamak istiyorum ama bir türlü başlayamıyorum. Bana yargılamadan yardımcı olur musun?">Namaza başlamak istiyorum ama zorlanıyorum.</button>
+        <button class="ai-suggestion" type="button" data-ai-prompt="Namazlarımı aksattım. Yeniden başlamak için küçük bir adım önerir misin?">Aksattım, yeniden başlamak istiyorum.</button>
+        <button class="ai-suggestion" type="button" data-ai-prompt="Bana namaza başlama konusunda kısa, umut veren bir ayet veya sahih hadis paylaşır mısın? Kaynağını da yaz.">Bana kısa bir ayet veya hadis paylaş.</button>
+      </div>
+      <div class="ai-chat-log" id="aiChatLog" role="log" aria-live="polite" aria-relevant="additions">
+        <div class="ai-message ai-assistant"><strong>Namaz GEN AI</strong><p>Selam! Dinî sorularını sorabilir, namaza başlamakta ya da düzenli devam etmekte zorlandığın konuları da paylaşabilirsin. Seni yargılamadan dinlemeye ve anlaşılır, kısa, kaynaklı cevap vermeye çalışırım. İstersen önce tek bir küçük adımdan konuşalım.</p></div>
+      </div>
+      <label for="aiQuestion">Mesajın</label>
+      <textarea id="aiQuestion" rows="3" maxlength="1200" placeholder="Aklındakini kendi cümlelerinle yazabilirsin..." autocomplete="off"></textarea>
+      <div class="ai-actions"><button class="btn gold" type="button" id="aiSend">Mesajı gönder</button><button class="btn secondary" type="button" id="aiClear">Sohbeti temizle</button></div>
+      <p class="status" id="aiStatus" role="status" aria-live="polite">Namaz GEN AI hazır. Sohbetin son mesajları yanıt bağlamı için AI hizmetine gönderilir.</p>
+      <p class="ai-privacy">Gizlilik: Yazdığın mesaj, uygulamanın seçili dil kodu ve yalnızca bu oturumdaki son altı sohbet mesajı yanıt oluşturulması için Cloudflare Workers AI hizmetine gönderilir. Bu özellik cihazındaki dosyalara, kameralara, mikrofona veya diğer uygulamalara erişmez. Özel veya kişisel bilgilerini yazma. Ücretsiz günlük kullanım kotası dolarsa AI ertesi kota yenilenene kadar yanıt vermez. Yapay zekâ yanılabilir; kişisel dinî hükümler için ehil bir din görevlisine danış.</p>
     </div>
   </section>
 
@@ -2872,7 +2898,7 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.18";
+const APP_VERSION="10.3.19";
 
 /* Cuma günü bildirimi ve özgün TXT hutbe arşivi */
 function updateFridayGreeting(){
@@ -3077,6 +3103,7 @@ const aiQuestionInput=$("aiQuestion");
 const aiChatLog=$("aiChatLog");
 const aiSendButton=$("aiSend");
 const aiStatus=$("aiStatus");
+let aiConversationHistory=[];
 function appendAIMessage(kind,label,message){
  if(!aiChatLog)return;
  const article=document.createElement("div");article.className="ai-message "+(kind==="user"?"ai-user":"ai-assistant");
@@ -3084,31 +3111,60 @@ function appendAIMessage(kind,label,message){
  const paragraph=document.createElement("p");paragraph.textContent=message;
  article.append(strong,paragraph);aiChatLog.appendChild(article);aiChatLog.scrollTop=aiChatLog.scrollHeight;
 }
+function buildAIConversationPrompt(question,languageName){
+ const recent=aiConversationHistory.slice(-6).map(item=>{
+  const role=item.role==="assistant"?"Namaz GEN AI":"Kullanıcı";
+  return role+": "+String(item.text||"").slice(0,260);
+ }).join("\n");
+ const guidance="Yanıt dili "+languageName+" olsun. Kısa, açık, nazik ve yargılamayan bir üslup kullan. Namaza başlamakta zorlanan kişiye suçluluk veya korku yükleme; onu dinle, umut ver ve isterse uygulanabilir tek bir küçük adım öner. Ayet ve hadisleri uydurma; emin değilsen kaynak iddiasında bulunma. Mezhep farklılıklarını açıkça ayır. Kişisel fetva gerekiyorsa ehil bir din görevlisine danışılmasını söyle.";
+ return guidance+(recent?"\n\nÖNCEKİ SOHBET:\n"+recent:"")+"\n\nKULLANICININ YENİ MESAJI:\n"+question;
+}
 async function sendAIQuestion(){
  if(!aiQuestionInput||!aiSendButton||!aiStatus)return;
  const question=aiQuestionInput.value.trim();
- if(!question){aiStatus.textContent="Önce dinî sorunuzu yazın.";aiQuestionInput.focus();return}
- if(question.length>1200){aiStatus.textContent="Soru en fazla 1200 karakter olabilir.";return}
+ if(!question){aiStatus.textContent="Önce mesajını yaz.";aiQuestionInput.focus();return}
+ if(question.length>1200){aiStatus.textContent="Mesaj en fazla 1200 karakter olabilir.";return}
  const code=SUPPORTED_APP_LANGUAGES.has(appLanguage)?appLanguage:"tr";
  const languageOption=APP_LANGUAGE_OPTIONS.find(item=>item[0]===code);
  const languageName=languageOption?languageOption[1]:"Türkçe";
- appendAIMessage("user","Siz",question);aiQuestionInput.value="";aiSendButton.disabled=true;aiSendButton.textContent="Yanıt hazırlanıyor…";aiStatus.textContent="Dinî sorunuz yanıtlanıyor…";
+ const contextualQuestion=buildAIConversationPrompt(question,languageName);
+ aiConversationHistory.push({role:"user",text:question});
+ aiConversationHistory=aiConversationHistory.slice(-8);
+ appendAIMessage("user","Siz",question);
+ aiQuestionInput.value="";aiSendButton.disabled=true;aiSendButton.textContent="Yanıt hazırlanıyor…";aiStatus.textContent="Mesajın yanıtlanıyor…";
+ let requestTimer=null;
  try{
-  if(AI_WORKER_URL.includes("YOUR-SUBDOMAIN"))throw new Error("Ücretsiz AI sunucusu henüz bağlanmadı. Cloudflare Worker kurulumundaki adres index.html dosyasına eklenmeli.");
-  const response=await fetch(AI_WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,language:code})});
+  const controller=new AbortController();
+  requestTimer=window.setTimeout(()=>controller.abort(),45000);
+  const response=await fetch(AI_WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:contextualQuestion,language:code}),signal:controller.signal});
   let payload={};try{payload=await response.json()}catch{}
   if(!response.ok)throw new Error(payload.error||("Sunucu yanıt vermedi ("+response.status+")."));
   const answer=typeof payload.answer==="string"?payload.answer.trim():"";
   if(!answer)throw new Error("Yanıt alınamadı. Biraz sonra tekrar deneyin.");
-  appendAIMessage("assistant","Namaz GEN AI",answer);aiStatus.textContent="Yanıt hazır. Bilgiyi güvenilir kaynaklarla kontrol etmeyi unutma.";
+  appendAIMessage("assistant","Namaz GEN AI",answer);
+  aiConversationHistory.push({role:"assistant",text:answer});
+  aiConversationHistory=aiConversationHistory.slice(-8);
+  aiStatus.textContent="Yanıt hazır. İstersen aynı sohbetten devam edebilirsin.";
  }catch(error){
-  aiStatus.textContent="AI bağlantı hatası: "+(error?.message||"Bilinmeyen hata");
- }finally{aiSendButton.disabled=false;aiSendButton.textContent="Soruyu gönder"}
+  aiStatus.textContent=error?.name==="AbortError"?"Yanıt isteği zaman aşımına uğradı. Bağlantını kontrol edip tekrar deneyebilirsin.":"AI bağlantı hatası: "+(error?.message||"Bilinmeyen hata");
+ }finally{
+  if(requestTimer!==null)clearTimeout(requestTimer);
+  aiSendButton.disabled=false;aiSendButton.textContent="Mesajı gönder";
+ }
 }
 if(aiSendButton)aiSendButton.addEventListener("click",sendAIQuestion);
 if(aiQuestionInput)aiQuestionInput.addEventListener("keydown",event=>{if(event.key==="Enter"&&(event.ctrlKey||event.metaKey)){event.preventDefault();sendAIQuestion()}});
-if($("aiClear"))$("aiClear").addEventListener("click",()=>{if(aiChatLog){aiChatLog.replaceChildren();appendAIMessage("assistant","Namaz GEN AI","Sohbet temizlendi. Dinî sorunuzu yazabilirsiniz.")}if(aiStatus)aiStatus.textContent="Sohbet bu oturumda tutulur; sayfayı kapatınca kaydedilmez."});
-
+document.querySelectorAll("[data-ai-prompt]").forEach(button=>button.addEventListener("click",()=>{
+ if(!aiQuestionInput)return;
+ aiQuestionInput.value=button.dataset.aiPrompt||"";
+ aiQuestionInput.focus();
+ aiQuestionInput.setSelectionRange(aiQuestionInput.value.length,aiQuestionInput.value.length);
+}));
+if($("aiClear"))$("aiClear").addEventListener("click",()=>{
+ aiConversationHistory=[];
+ if(aiChatLog){aiChatLog.replaceChildren();appendAIMessage("assistant","Namaz GEN AI","Sohbet temizlendi. İstersen yeni bir soruyla başlayabiliriz.");}
+ if(aiStatus)aiStatus.textContent="Sohbet bu oturumda tutulur; sayfayı kapatınca kaydedilmez.";
+});
 // Existing installations keep their current controller until the user presses Update.
 // Only a first-time visit with no prior service worker reloads once after initial control.
 const hadControllerAtStartup=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
@@ -3231,7 +3287,11 @@ function setUpdateButtonBusy(busy,label){
  if(retryForcedUpdate){retryForcedUpdate.disabled=busy;retryForcedUpdate.textContent=label||(busy?"Güncelleme indiriliyor…":"⬇ Güncellemeyi yükle")}
  if(forcedUpdateProgress)forcedUpdateProgress.hidden=!busy;
 }
-function activateWorker(worker){
+function allowWorkerInstall(worker){
+ if(!worker||worker.state==="installed"||worker.state==="activated")return false;
+ try{worker.postMessage({type:"ALLOW_INSTALL"});return true}catch(error){console.warn("Güncelleme onay mesajı gönderilemedi:",error);return false}
+}
+function activateWorker(worker){function activateWorker(worker){
  if(!worker)return false;
  try{worker.postMessage({type:"SKIP_WAITING"});return true}catch(error){console.error("Yeni servis çalışanı etkinleştirilemedi:",error);return false}
 }
@@ -3242,6 +3302,7 @@ function attachRegistration(reg){
  reg.addEventListener("updatefound",()=>{
   const installing=reg.installing;
   if(!installing)return;
+  if(updateRequested)allowWorkerInstall(installing);
   installing.addEventListener("statechange",()=>{
    if(installing.state==="installed"&&reg.waiting){
     if(forcedUpdateStatus&&forcedUpdateOverlay&&!forcedUpdateOverlay.hidden){
@@ -3256,23 +3317,18 @@ function attachRegistration(reg){
   });
  });
 }
-async function waitForWaitingWorker(reg,timeoutMs=90000){
+async function waitForWaitingWorker(reg,timeoutMs=60000,getUpdateError=()=>null){
  const started=Date.now();
- let approvedWorker=null;
  while(Date.now()-started<timeoutMs){
   if(reg.waiting)return reg.waiting;
+  const updateError=getUpdateError();
+  if(updateError)throw updateError;
   const worker=reg.installing;
-  if(worker&&worker!==approvedWorker){
-   approvedWorker=worker;
-   // A newly downloaded worker stays in its install phase until the user
-   // presses the update button. This also prevents auto-activation after all
-   // old app windows have been closed.
-   try{worker.postMessage({type:"ALLOW_INSTALL"})}catch(error){console.error("Güncelleme onayı yeni servise iletilemedi:",error)}
-  }
-  if(worker&&worker.state==="redundant")throw new Error("Yeni sürüm indirilemedi. Bağlantını kontrol edip yeniden dene.");
-  await new Promise(resolve=>window.setTimeout(resolve,300));
+  if(worker)allowWorkerInstall(worker);
+  if(worker&&worker.state==="redundant")throw new Error("Yeni sürüm indirilemedi. Bağlantını kontrol edip tekrar dene.");
+  await new Promise(resolve=>window.setTimeout(resolve,250));
  }
- throw new Error("Güncelleme indirmesi zaman aşımına uğradı. Tekrar deneyebilirsin.");
+ throw new Error("Güncelleme 60 saniyede tamamlanamadı. İnternet bağlantını kontrol edip tekrar deneyebilirsin.");
 }
 async function retryMandatoryUpdate(){
  if(updateButtonBusy)return;
@@ -3303,8 +3359,12 @@ async function retryMandatoryUpdate(){
    activateWorker(reg.waiting);
    return;
   }
-  await reg.update();
-  const waiting=await waitForWaitingWorker(reg,90000);
+  if(reg.installing)allowWorkerInstall(reg.installing);
+  let updateError=null;
+  const updateCheck=reg.update().catch(error=>{updateError=error});
+  const waiting=await waitForWaitingWorker(reg,60000,()=>updateError);
+  await updateCheck;
+  if(updateError)throw updateError;
   if(forcedUpdateStatus)forcedUpdateStatus.textContent="Güncelleme indirildi. Yeni sürüm etkinleştiriliyor…";
   activateWorker(waiting);
  }catch(error){

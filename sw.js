@@ -1,5 +1,5 @@
-/* Namaz Vakti GEN 10.3.18 — özgün okuma metinleri. */
-const CACHE_NAME = "namaz-vakti-gen-v10-3-18-r2-shell";
+/* Namaz Vakti GEN 10.3.19 — özgün okuma metinleri. */
+const CACHE_NAME = "namaz-vakti-gen-v10-3-19-r1-shell";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -10,11 +10,19 @@ const CORE_ASSETS = [
   "./icon-512.png"
 ];
 
-// Özgün okuma TXT dosyaları isteğe bağlı varlıklardır.
-// Kurulum bunları indirip önbelleğe alır; geçici ağ hatası uygulamanın kurulmasını engellemez.
+// Küçük metinler çevrim dışı kullanım için isteğe bağlı indirilir.
 const OPTIONAL_ASSETS = [
   "./hutbeler/index.json",
   "./hutbeler/2027-01-01-iyilikte-sebat-ve-sorumluluk.txt",
+  "./risaleler/ozgun_01_kainati_okumak.txt",
+  "./risaleler/ozgun_02_dua_ve_icsellik.txt",
+  "./risaleler/ozgun_03_ilim_akil_ahlak.txt",
+  "./risaleler/ozgun_04_sabir_umut_irade.txt",
+  "./risaleler/ozgun_05_kardeslik_sorumluluk.txt"
+];
+
+// Büyük görseller ilk kurulumda topluca indirilmez; ilk istendiğinde önbelleğe alınır.
+const RUNTIME_ASSETS = [
   "./rehber-3d.png",
   "./namaz-3d-kiyam.jpg",
   "./namaz-3d-ruku.jpg",
@@ -23,55 +31,50 @@ const OPTIONAL_ASSETS = [
   "./tema-klasik-yesil.jpg",
   "./tema-mavi-gokyuzu.jpg",
   "./tema-gun-batimi.jpg",
-  "./tema-gece-mavisi.jpg",
-  "./risaleler/ozgun_01_kainati_okumak.txt",
-  "./risaleler/ozgun_02_dua_ve_icsellik.txt",
-  "./risaleler/ozgun_03_ilim_akil_ahlak.txt",
-  "./risaleler/ozgun_04_sabir_umut_irade.txt",
-  "./risaleler/ozgun_05_kardeslik_sorumluluk.txt"
+  "./tema-gece-mavisi.jpg"
 ];
 const scopeURL = new URL(self.registration.scope);
 // İlk kurulum normal tamamlanır; sonraki sürümlerin kurulumu kullanıcı onayını bekler.
 let installAllowed = !self.registration.active;
 let releaseInstallGate = null;
-const cacheablePaths = new Set([...CORE_ASSETS, ...OPTIONAL_ASSETS].map(path => new URL(path, scopeURL).pathname));
+const cacheablePaths = new Set([...CORE_ASSETS, ...OPTIONAL_ASSETS, ...RUNTIME_ASSETS].map(path => new URL(path, scopeURL).pathname));
 const versionURL = new URL("./version.json", scopeURL);
 
-self.addEventListener("install", event => {
+async function fetchWithTimeout(request,timeoutMs=10000){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
+  try{return await fetch(new Request(request,{signal:controller.signal}));}
+  finally{clearTimeout(timer);}
+}
+self.addEventListener("install", event => {self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-
-    // Her çekirdek dosyayı ayrı indir. Tek bir ikon/manifest yanıtı başarısız
-    // olduğunda tüm güncellemenin kurulumu iptal edilmesin.
+ 
+    // Yalnızca açılış için gerekli küçük dosyalar kurulum sırasında alınır.
+    // Her istek zaman aşımına sahiptir; yavaş mobil bağlantı kurulumu kilitlemez.
     await Promise.all(CORE_ASSETS.map(async path => {
       const request = new Request(new URL(path, scopeURL), { cache: "reload" });
       try {
-        const response = await fetch(request);
-        if (!response.ok || response.type === "opaque") {
-          throw new Error("HTTP " + response.status + " — " + path);
-        }
+        const response = await fetchWithTimeout(request, 12000);
+        if (!response.ok || response.type === "opaque") throw new Error("HTTP " + response.status + " — " + path);
         await cache.put(request, response);
       } catch (error) {
-        // Uygulamanın yeni HTML'si veya sürüm bilgisi yoksa güncelleme güvenle
-        // devreye alınamaz. Diğer yardımcı dosyalar engelleyici değildir.
         if (path === "./index.html" || path === "./version.json") throw error;
         console.warn("Çekirdek olmayan dosya önbelleğe alınamadı:", path, error);
       }
     }));
 
+    // TXT metinleri küçük dosyalardır; her biri en fazla 5 saniye bekletilir.
     await Promise.all(OPTIONAL_ASSETS.map(async path => {
       try {
         const request = new Request(new URL(path, scopeURL), { cache: "reload" });
-        const response = await fetch(request);
+        const response = await fetchWithTimeout(request, 5000);
         if (response.ok && response.type !== "opaque") await cache.put(request, response);
       } catch (_) {
-        // İsteğe bağlı görsellerin indirilememesi güncellemeyi engellemez.
+        // İsteğe bağlı metinler sonradan ağdan alınabilir; kurulum devam eder.
       }
     }));
 
-    // 10.3.17'den geçişte eski uygulamanın güncelleme düğmesi ALLOW_INSTALL
-    // mesajını henüz tanımaz; bu tek geçiş uyumlu tamamlanır.
-    // 10.3.18 ve sonraki sürümlerde yeni worker, kullanıcı onayı olmadan kurulmaz.
     const existingCaches = await caches.keys();
     const legacyBridge = existingCaches.some(name => /-v10-3-17(?:-r\d+)?-shell$/.test(name));
     if (self.registration.active && !legacyBridge && !installAllowed) {
@@ -124,7 +127,7 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("message", event => {
   if (event.data?.type === "GET_RELEASE_VERSION" && event.ports?.[0]) {
-    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.18" });
+    event.ports[0].postMessage({ cacheName: CACHE_NAME, version: "10.3.19" });
   }
 });
 
