@@ -714,6 +714,7 @@ html[data-theme="dark"] .calendar-day.holiday-day.kurban{background:#1b5132;colo
     </div>
     <p id="installHelpStatus" role="status" aria-live="polite" style="margin:8px 0 0;color:var(--muted);font-size:13px">Android ve bilgisayar: Chrome/Edge üzerinden yükleyebilirsin. iPhone/iPad: Safari → Paylaş → Ana Ekrana Ekle.</p>
     <p id="prayerNotifyStatus" role="status" aria-live="polite" style="margin:8px 0 0;color:var(--muted);font-size:13px"></p>
+    <p class="status" style="margin:6px 0 0">Bildirimleri açtığında seçtiğin ilçenin merkez koordinatları ve bu cihaza ait bildirim aboneliği zamanlama için sunucuda saklanır. Hassas GPS konumun gönderilmez. Bildirimleri kapattığında sunucu aboneliği devre dışı bırakılır.</p>
 <svg class="ramadan-art" viewBox="0 0 480 150" role="img" aria-label="Ramazan fenerleri ve cami silüeti" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="lanternGlow" x2="0" y2="1"><stop stop-color="#fff2ad"/><stop offset="1" stop-color="#d89838"/></linearGradient></defs>
 <g stroke="#d5a84e" stroke-width="2" fill="none"><path d="M0 5 Q240 43 480 5"/><path d="M42 13v27 M102 21v33 M378 21v33 M438 13v27"/></g>
@@ -3423,20 +3424,20 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){
 }
 
 /* Sunucu tabanlı Web Push namaz hatırlatmaları. */
-const PRAYER_REMINDER_SETTING="nvoPrayerRemindersEnabledV2";
+const PRAYER_REMINDER_SETTING="nvoPrayerPushEnabledV1";
 const prayerNotifyButton=$("prayerNotifyButton");
 const prayerNotifyStatus=$("prayerNotifyStatus");
 const prayerNotifyTestButton=$("prayerNotifyTestButton");
 function setPrayerNotifyStatus(message){if(prayerNotifyStatus)prayerNotifyStatus.textContent=message}
 function isPrayerReminderEnabled(){return window.NVOPush?window.NVOPush.isEnabled():safeGet(PRAYER_REMINDER_SETTING)==="1"}
 function currentPushLocation(){
+  // Web Push için yalnızca açık veri kaynağındaki ilçe merkezi gönderilir.
+  // Cihazın GPS koordinatları bildirim sunucusuna aktarılmaz.
   const chosen=districts.find(item=>String(item.IlceID)===String(district.value));
-  const coords=currentPosition&&Number.isFinite(currentPosition.lat)&&Number.isFinite(currentPosition.lon)
-    ?currentPosition:chosen;
-  if(!coords||!Number.isFinite(Number(coords.lat))||!Number.isFinite(Number(coords.lon)))return null;
+  if(!chosen||!Number.isFinite(Number(chosen.lat))||!Number.isFinite(Number(chosen.lon)))return null;
   const cityName=province.options[province.selectedIndex]?.textContent||"";
   const districtName=district.options[district.selectedIndex]?.textContent||"";
-  return {latitude:Number(coords.lat),longitude:Number(coords.lon),name:(districtName+", "+cityName).slice(0,100)};
+  return {latitude:Number(chosen.lat),longitude:Number(chosen.lon),name:(districtName+", "+cityName).slice(0,100)};
 }
 function updatePrayerNotifyButton(){
   if(!prayerNotifyButton)return;
