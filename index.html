@@ -804,6 +804,27 @@ html[data-theme="dark"] .push-diagnostics-output{background:#0d1c30;border-color
  .push-diagnostics-heading{align-items:center}
 }
 
+
+/* 10.3.25 — Kıble oku daha görünür ve yön değeri okunabilir */
+.compass-needle{
+  width:10px!important;height:48%!important;left:calc(50% - 5px)!important;top:2%!important;
+  z-index:3;transform-origin:50% 100%;will-change:transform;pointer-events:none;
+  transition:transform .12s linear!important
+}
+.compass-needle:before{
+  border-left-width:5px!important;border-right-width:5px!important;
+  border-bottom-width:54px!important;border-bottom-color:#e34f55!important;
+  filter:drop-shadow(0 2px 3px #0007)
+}
+.compass-center{position:relative;z-index:4}
+.qibla-heading-readout{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:34px;padding:6px 12px;margin:4px 0 2px;
+  border:1px solid var(--line);border-radius:999px;
+  background:var(--panel2);color:var(--text);
+  font-size:13px;font-weight:700;font-variant-numeric:tabular-nums
+}
+
 </style>
 
 </head>
@@ -1246,7 +1267,8 @@ html[data-theme="dark"] .push-diagnostics-output{background:#0d1c30;border-color
           <div class="compass-needle" id="qiblaNeedle"></div><div class="compass-center"></div>
         </div>
         <div class="angle-value" id="qiblaAngle">—°</div>
-        <p class="status" id="qiblaStatus">Konum bekleniyor.</p>
+        <p class="qibla-heading-readout" id="qiblaHeadingReadout" aria-live="polite">Telefon yönü: Sensör kapalı</p>
+        <p class="status" id="qiblaStatus" role="status" aria-live="polite">Konum bekleniyor.</p>
         <button class="btn gold" id="qiblaLocate">Konumumu Kullan</button>
         <button class="btn secondary" id="enableCompass" style="margin-left:5px">Pusulayı Etkinleştir</button>
       </div>
@@ -2411,12 +2433,171 @@ $("locate").addEventListener("click",locateUser);
 $("qiblaLocate").addEventListener("click",locateUser);
 $("settingsLocate").addEventListener("click",async()=>{try{const p=await findLocation();currentPosition=p;updateQibla(p);setStatus("Konum izni çalışıyor.");updatePermissionLabel()}catch(e){setStatus(e.message,true);updatePermissionLabel()}});
 
-/* Kıble: büyük daire yön açısı coğrafi kuzeye göre hesaplanır. */
-function calculateQibla(lat,lon){const rad=x=>x*Math.PI/180;const phi1=rad(lat),phi2=rad(21.422487),dl=rad(39.826206-lon);const y=Math.sin(dl),x=Math.cos(phi1)*Math.tan(phi2)-Math.sin(phi1)*Math.cos(dl);return (Math.atan2(y,x)*180/Math.PI+360)%360}
-function updateQibla(pos){qiblaBearing=calculateQibla(pos.lat,pos.lon);$("qiblaAngle").textContent=qiblaBearing.toFixed(1)+"°";$("qiblaStatus").textContent="Kıble açısı kuzeyden saat yönünde ölçülür. GPS doğruluğu: yaklaşık "+Math.round(pos.accuracy||0)+" m.";rotateQiblaNeedle()}
-function rotateQiblaNeedle(){if(qiblaBearing===null)return;const relative=compassHeading===null?qiblaBearing:(qiblaBearing-compassHeading+360)%360;$("qiblaNeedle").style.transform=`rotate(${relative}deg)`}
-async function enableCompass(){try{if(typeof DeviceOrientationEvent==="undefined")throw new Error("Bu cihazda yön sensörü bulunmuyor. Kıble açısını derece olarak kullanabilirsin.");if(typeof DeviceOrientationEvent.requestPermission==="function"){const permission=await DeviceOrientationEvent.requestPermission();if(permission!=="granted")throw new Error("Pusula sensörü izni verilmedi.")}window.addEventListener("deviceorientationabsolute",handleOrientation,true);window.addEventListener("deviceorientation",handleOrientation,true);$("qiblaStatus").textContent="Pusula sensörü bekleniyor..."}catch(e){$("qiblaStatus").textContent=e.message}}
-function handleOrientation(e){let heading=null;if(typeof e.webkitCompassHeading==="number")heading=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==="number")heading=(360-e.alpha)%360;if(heading!==null){compassHeading=heading;rotateQiblaNeedle();$("qiblaStatus").textContent="Pusula etkin. Kıble yön oku telefon yönüne göre hareket eder."}}
+/* Kıble: coğrafi kıble açısı ve cihazın mutlak yön sensörü. */
+let compassLastRawHeading=null;
+let compassMovementDetected=false;
+let compassEventSeen=false;
+let compassRelativeDataSeen=false;
+let compassWaitTimer=null;
+let compassLastSource="";
+
+function normalizeCompassAngle(value){
+  return ((value%360)+360)%360;
+}
+function compassAngleDifference(a,b){
+  return Math.abs(((a-b+540)%360)-180);
+}
+function calculateQibla(lat,lon){
+  const rad=x=>x*Math.PI/180;
+  const phi1=rad(lat),phi2=rad(21.422487),dl=rad(39.826206-lon);
+  const y=Math.sin(dl),x=Math.cos(phi1)*Math.tan(phi2)-Math.sin(phi1)*Math.cos(dl);
+  return normalizeCompassAngle(Math.atan2(y,x)*180/Math.PI);
+}
+function updateQibla(pos){
+  qiblaBearing=calculateQibla(pos.lat,pos.lon);
+  $("qiblaAngle").textContent=qiblaBearing.toFixed(1)+"°";
+  const accuracy=Number.isFinite(Number(pos.accuracy))?Math.round(pos.accuracy):null;
+  const base="Kıble açısı kuzeyden saat yönünde ölçülür.";
+  $("qiblaStatus").textContent=base+(accuracy!==null&&accuracy>0?" GPS doğruluğu: yaklaşık "+accuracy+" m.":"");
+  rotateQiblaNeedle();
+}
+function rotateQiblaNeedle(){
+  const needle=$("qiblaNeedle");
+  if(!needle||qiblaBearing===null)return;
+  const relative=compassHeading===null?qiblaBearing:normalizeCompassAngle(qiblaBearing-compassHeading);
+  needle.style.transform="rotate("+relative.toFixed(1)+"deg)";
+  needle.setAttribute("aria-label","Kıble oku: "+relative.toFixed(1)+" derece");
+}
+function headingFromAbsoluteOrientation(event){
+  if(typeof event.webkitCompassHeading==="number"&&Number.isFinite(event.webkitCompassHeading)){
+    return {heading:normalizeCompassAngle(event.webkitCompassHeading),source:"Cihaz pusula sensörü"};
+  }
+  const absolute=event.absolute===true||event.type==="deviceorientationabsolute";
+  if(!absolute||!Number.isFinite(event.alpha))return null;
+
+  // W3C Device Orientation hesabı: alpha, beta ve gamma birlikte
+  // kullanılır. Böylece telefon eğik veya yatay tutulduğunda da
+  // ekranın üst kenarına ait mutlak yön hesaplanır.
+  const toRad=Math.PI/180;
+  const alpha=event.alpha*toRad;
+  const beta=(Number.isFinite(event.beta)?event.beta:0)*toRad;
+  const gamma=(Number.isFinite(event.gamma)?event.gamma:0)*toRad;
+  const cA=Math.cos(alpha),sA=Math.sin(alpha);
+  const cB=Math.cos(beta),sB=Math.sin(beta);
+  const cG=Math.cos(gamma),sG=Math.sin(gamma);
+
+  const vx=-cA*sG-sA*sB*cG;
+  const vy=-sA*sG+cA*sB*cG;
+
+  // Telefon neredeyse tam yatayken üst kenarın yönü beta/gamma
+  // bileşenlerinden tek başına çıkarılamaz; bu durumda alpha kullanılır.
+  if(Math.hypot(vx,vy)<1e-7){
+    return {heading:normalizeCompassAngle(360-event.alpha),source:"Mutlak yön sensörü"};
+  }
+  return {
+    heading:normalizeCompassAngle(Math.atan2(vx,vy)/toRad),
+    source:"Mutlak yön sensörü"
+  };
+}
+function updateCompassReadout(){
+  const readout=$("qiblaHeadingReadout");
+  if(!readout)return;
+  readout.textContent=compassHeading===null
+    ?"Telefon yönü: Sensör verisi bekleniyor"
+    :"Telefon yönü: "+compassHeading.toFixed(0)+"°";
+}
+function showCompassState(){
+  const status=$("qiblaStatus");
+  if(!status)return;
+  if(!compassEventSeen){
+    status.textContent=compassRelativeDataSeen
+      ?"Hareket sensörü veri veriyor ancak mutlak kuzey bilgisi alınamıyor. Bu nedenle kıble oku güvenilir şekilde döndürülemez."
+      :"Mutlak pusula verisi bekleniyor. Telefonu dik tutup yavaşça sağa-sola çevir.";
+    return;
+  }
+  const direction=compassHeading===null?"": " Telefon yönü: "+compassHeading.toFixed(0)+"°.";
+  if(qiblaBearing===null){
+    status.textContent="Pusula sensöründen mutlak yön verisi alındı; kıble okunu göstermek için önce konumunu belirle."+direction;
+  }else if(compassMovementDetected){
+    status.textContent="Telefonun yön değişimi algılandı; kıble oku güncelleniyor."+direction;
+  }else{
+    status.textContent="Mutlak yön verisi alındı. Okun hareketini görmek için telefonu yavaşça sağa-sola çevir."+direction;
+  }
+}
+function handleOrientation(event){
+  const result=headingFromAbsoluteOrientation(event);
+  if(!result){
+    if(Number.isFinite(event.alpha))compassRelativeDataSeen=true;
+    return;
+  }
+  const rawHeading=result.heading;
+  if(compassLastRawHeading!==null&&compassAngleDifference(rawHeading,compassLastRawHeading)>=2){
+    compassMovementDetected=true;
+  }
+  compassLastRawHeading=rawHeading;
+  compassLastSource=result.source;
+  compassEventSeen=true;
+
+  if(compassHeading===null){
+    compassHeading=rawHeading;
+  }else{
+    const delta=((rawHeading-compassHeading+540)%360)-180;
+    compassHeading=normalizeCompassAngle(compassHeading+delta*0.35);
+  }
+  rotateQiblaNeedle();
+  updateCompassReadout();
+  showCompassState();
+}
+function stopCompassListening(){
+  window.removeEventListener("deviceorientationabsolute",handleOrientation,true);
+  window.removeEventListener("deviceorientation",handleOrientation,true);
+  if(compassWaitTimer!==null){
+    window.clearTimeout(compassWaitTimer);
+    compassWaitTimer=null;
+  }
+}
+async function enableCompass(){
+  try{
+    if(!window.isSecureContext)throw new Error("Pusula sensörü için HTTPS bağlantısı gerekir.");
+    if(typeof DeviceOrientationEvent==="undefined")throw new Error("Bu tarayıcı yön sensörünü desteklemiyor. Kıble açısını derece olarak kullanabilirsin.");
+
+    if(typeof DeviceOrientationEvent.requestPermission==="function"){
+      let permission;
+      try{
+        // true, destekleyen tarayıcılarda mutlak yön/manyetometre iznini ister.
+        permission=await DeviceOrientationEvent.requestPermission(true);
+      }catch(permissionError){
+        permission=await DeviceOrientationEvent.requestPermission();
+      }
+      if(permission!=="granted")throw new Error("Pusula sensörü izni verilmedi. Tarayıcı izinlerinden Hareket ve yön erişimini açmalısın.");
+    }
+
+    stopCompassListening();
+    compassHeading=null;
+    compassLastRawHeading=null;
+    compassMovementDetected=false;
+    compassEventSeen=false;
+    compassRelativeDataSeen=false;
+    compassLastSource="";
+    updateCompassReadout();
+    window.addEventListener("deviceorientationabsolute",handleOrientation,{capture:true,passive:true});
+    window.addEventListener("deviceorientation",handleOrientation,{capture:true,passive:true});
+    showCompassState();
+
+    compassWaitTimer=window.setTimeout(()=>{
+      compassWaitTimer=null;
+      if(!compassEventSeen){
+        $("qiblaStatus").textContent=compassRelativeDataSeen
+          ?"Cihaz hareket verisi gönderiyor ancak mutlak pusula/kuzey verisi sağlamıyor. Kıble oku bu veriyle doğru hizalanamaz."
+          :"8 saniyedir pusula verisi alınamadı. Tarayıcı/cihaz sensör iznini ve telefonun yön sensörünü kontrol et.";
+      }
+    },8000);
+  }catch(error){
+    stopCompassListening();
+    $("qiblaStatus").textContent=error&&error.message?error.message:"Pusula başlatılamadı.";
+    updateCompassReadout();
+  }
+}
 $("enableCompass").addEventListener("click",enableCompass);
 
 /* Ramazan sayacı */
@@ -3110,7 +3291,7 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.24";
+const APP_VERSION="10.3.25";
 
 /* Cuma günü bildirimi ve özgün TXT hutbe arşivi */
 function updateFridayGreeting(){
