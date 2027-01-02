@@ -7,6 +7,121 @@
   const FUNCTION_URL = SUPABASE_URL + "/functions/v1/nvo-push";
   const ENABLED_KEY = "nvoPrayerPushEnabledV1";
   const INSTALLATION_KEY = "nvoPushInstallationIdV1";
+  const LAST_ERROR_KEY = "nvoPushLastErrorV1";
+
+  function rememberLastError(error) {
+    try {
+      const original = error && error.cause instanceof Error ? error.cause : error;
+      localStorage.setItem(LAST_ERROR_KEY, JSON.stringify({
+        name: String(original && original.name || "Error").slice(0, 60),
+        message: String(original && original.message || error || "Bilinmeyen hata").slice(0, 220),
+        at: new Date().toISOString()
+      }));
+    } catch (_) {}
+  }
+
+  function clearLastError() {
+    try { localStorage.removeItem(LAST_ERROR_KEY); } catch (_) {}
+  }
+
+  function readLastError() {
+    try {
+      const value = JSON.parse(localStorage.getItem(LAST_ERROR_KEY) || "null");
+      if (!value || typeof value !== "object") return null;
+      return {
+        name: String(value.name || "").slice(0, 60),
+        message: String(value.message || "").slice(0, 220),
+        at: String(value.at || "").slice(0, 40)
+      };
+    } catch (_) { return null; }
+  }
+
+  function browserSummary() {
+    const ua = navigator.userAgent || "";
+    const match = ua.match(/(Edg|OPR|CriOS|Chrome|Firefox|Version)\/([0-9.]+)/);
+    let name = "Bilinmeyen tarayıcı";
+    if (match) {
+      const labels = { Edg: "Edge", OPR: "Opera", CriOS: "Chrome iOS", Chrome: "Chrome", Firefox: "Firefox", Version: "Safari" };
+      name = (labels[match[1]] || match[1]) + " " + match[2].split(".").slice(0, 2).join(".");
+    }
+    let platform = "Bilinmeyen sistem";
+    if (/Android/i.test(ua)) platform = "Android";
+    else if (/iPhone|iPad|iPod/i.test(ua)) platform = "iOS/iPadOS";
+    else if (/Windows/i.test(ua)) platform = "Windows";
+    else if (/Mac OS X|Macintosh/i.test(ua)) platform = "macOS";
+    else if (/Linux/i.test(ua)) platform = "Linux";
+    return { browser: name, platform: platform };
+  }
+
+  async function getDiagnostics() {
+    const info = browserSummary();
+    const report = {
+      checkedAt: new Date().toISOString(),
+      browser: info.browser,
+      platform: info.platform,
+      secureContext: !!window.isSecureContext,
+      notificationApi: "Notification" in window,
+      notificationPermission: ("Notification" in window) ? Notification.permission : "Desteklenmiyor",
+      serviceWorkerApi: "serviceWorker" in navigator,
+      serviceWorkerRegistered: false,
+      serviceWorkerState: "",
+      serviceWorkerScope: "",
+      pushManagerAvailable: false,
+      subscriptionExists: false,
+      pushEndpointHost: "",
+      installedApp: isInstalledApp(),
+      localSettingEnabled: false,
+      lastErrorName: "",
+      lastErrorMessage: "",
+      lastErrorAt: ""
+    };
+    try { report.localSettingEnabled = localStorage.getItem(ENABLED_KEY) === "1"; } catch (_) {}
+    const last = readLastError();
+    if (last) {
+      report.lastErrorName = last.name;
+      report.lastErrorMessage = last.message;
+      report.lastErrorAt = last.at;
+    }
+    if (!report.secureContext || !report.serviceWorkerApi) return report;
+    try {
+      const registration = await navigator.serviceWorker.getRegistration(document.location.href);
+      if (!registration) return report;
+      report.serviceWorkerRegistered = true;
+      report.serviceWorkerScope = new URL(registration.scope).pathname;
+      report.serviceWorkerState = registration.active ? registration.active.state :
+        (registration.installing ? "Kuruluyor" : (registration.waiting ? "Bekliyor" : "Etkin değil"));
+      report.pushManagerAvailable = !!registration.pushManager;
+      if (registration.pushManager) {
+        const subscription = await registration.pushManager.getSubscription();
+        report.subscriptionExists = !!subscription;
+        if (subscription && subscription.endpoint) {
+          try { report.pushEndpointHost = new URL(subscription.endpoint).hostname; } catch (_) {}
+        }
+      }
+    } catch (error) {
+      report.lastErrorName = String(error && error.name || "Error").slice(0, 60);
+      report.lastErrorMessage = String(error && error.message || "Service Worker durumu okunamadı").slice(0, 220);
+    }
+    return report;
+  }
+
+  async function testLocal(context) {
+    if (!("Notification" in window)) throw new Error("Bu tarayıcı yerel bildirimleri desteklemiyor.");
+    if (Notification.permission !== "granted") {
+      throw new Error("Önce “Vakit bildirimlerini aç” düğmesiyle bildirim iznini vermelisin.");
+    }
+    const registration = await getReadyRegistration();
+    await registration.showNotification("Namaz Vakti GEN — Cihaz testi", {
+      body: "Bu yerel test bildirimi cihazın bildirim gösterebildiğini kontrol eder. Uzak namaz vakti aboneliğini test etmez.",
+      icon: "./icon-192.png",
+      badge: "./icon-192.png",
+      tag: "nvo-local-notification-test",
+      renotify: false,
+      data: { url: "./" }
+    });
+    setStatus(context, "Yerel test bildirimi tarayıcıya gösterilmek üzere gönderildi. Uzak Push aboneliği ayrıca test edilmelidir.");
+    return true;
+  }
 
   function setStatus(context, message) {
     if (context && typeof context.setStatus === "function") context.setStatus(message);
@@ -132,7 +247,9 @@
           try {
             subscription = await registration.pushManager.subscribe(subscribeOptions);
           } catch (retryError) {
-            throw describePushSubscriptionError(retryError);
+            const described = describePushSubscriptionError(retryError);
+            described.cause = retryError;
+            throw described;
           }
         }
       }
@@ -173,11 +290,17 @@
   }
 
   async function toggle(context) {
-    const enabled = (() => {
-      try { return localStorage.getItem(ENABLED_KEY) === "1"; } catch (_) { return false; }
-    })();
-    if (enabled) return await disable(context);
-    return await enable(context);
+    try {
+      const enabled = (() => {
+        try { return localStorage.getItem(ENABLED_KEY) === "1"; } catch (_) { return false; }
+      })();
+      const result = enabled ? await disable(context) : await enable(context);
+      clearLastError();
+      return result;
+    } catch (error) {
+      rememberLastError(error);
+      throw error;
+    }
   }
 
   async function test(context) {
@@ -185,6 +308,7 @@
     try {
       await callApi("test", { installationId: installationId() });
     } catch (error) {
+      rememberLastError(error);
       if (error && /Aktif bildirim aboneliği bulunamadı/i.test(String(error.message || error))) {
         try { localStorage.setItem(ENABLED_KEY, "0"); } catch (_) {}
         setStatus(context, "Sunucuda bu cihaz için etkin bir kayıt bulunamadı. Bildirimleri yeniden açıp kaydı tamamla.");
@@ -223,6 +347,8 @@
   window.NVOPush = {
     toggle: toggle,
     test: test,
+    testLocal: testLocal,
+    getDiagnostics: getDiagnostics,
     refreshSchedule: refreshSchedule,
     isEnabled: function () {
       try { return localStorage.getItem(ENABLED_KEY) === "1"; } catch (_) { return false; }

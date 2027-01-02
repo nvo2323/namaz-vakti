@@ -785,6 +785,25 @@ html[data-theme="light"] .mobile-prayer-widget{
 }
 @media(prefers-reduced-motion:reduce){.home-guide-entry img{animation:none!important}}
 
+
+/* 10.3.24 — Bildirim tanılama paneli */
+.push-diagnostics-panel{min-width:0}
+.push-diagnostics-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.push-diagnostics-heading h3{margin:5px 0 10px}
+.push-diagnostics-badge{display:inline-flex;align-items:center;padding:6px 9px;border-radius:999px;background:#edf4ff;border:1px solid #d9e8fc;color:#315b91;font-size:11px;font-weight:800;white-space:nowrap}
+.push-diagnostics-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.push-diagnostics-actions .btn{min-height:42px}
+.push-diagnostics-output{display:block;max-width:100%;max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:13px;margin:12px 0 0;border:1px solid #dce4ef;border-radius:12px;background:#f7f9fc;color:#263449;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.push-diagnostics-output[hidden]{display:none}
+.push-diagnostics-footnote{font-size:12px!important;line-height:1.55;color:var(--muted)}
+html[data-theme="dark"] .push-diagnostics-badge{background:#1b365d;border-color:#3d5e88;color:#d9eaff}
+html[data-theme="dark"] .push-diagnostics-output{background:#0d1c30;border-color:#354c69;color:#e6eef9}
+@media(max-width:520px){
+ .push-diagnostics-actions{display:grid;grid-template-columns:1fr}
+ .push-diagnostics-actions .btn{width:100%}
+ .push-diagnostics-heading{align-items:center}
+}
+
 </style>
 
 </head>
@@ -1386,6 +1405,25 @@ html[data-theme="light"] .mobile-prayer-widget{
         <div class="preference-row"><span>Konum izni durumu</span><strong id="permissionLabel">Kontrol ediliyor</strong></div>
         <button class="btn gold" id="settingsLocate" style="margin-top:14px">Konum İznini Kontrol Et</button>
       </div>
+      <div class="panel push-diagnostics-panel">
+        <div class="push-diagnostics-heading">
+          <div>
+            <div class="eyebrow">CİHAZ KONTROLÜ</div>
+            <h3>🔔 Bildirim Tanılama</h3>
+          </div>
+          <span class="push-diagnostics-badge">Yerel kontrol</span>
+        </div>
+        <p>Bildirim iznini, Service Worker durumunu ve Push aboneliğini kontrol et. Tanılama raporu yalnızca bu cihazda hazırlanır; konum koordinatın, abonelik adresin veya hesap bilgilerin gönderilmez.</p>
+        <div class="push-diagnostics-actions">
+          <button type="button" class="btn" id="runPushDiagnostics">Kontrolü çalıştır</button>
+          <button type="button" class="btn secondary" id="localPushNotificationTest">Cihazda bildirim dene</button>
+          <button type="button" class="btn secondary" id="copyPushDiagnostics" disabled>Raporu kopyala</button>
+        </div>
+        <p class="status" id="pushDiagnosticsStatus" role="status" aria-live="polite">Kontrol henüz çalıştırılmadı.</p>
+        <pre class="push-diagnostics-output" id="pushDiagnosticsOutput" hidden aria-label="Bildirim tanılama raporu"></pre>
+        <p class="push-diagnostics-footnote">“Cihazda bildirim dene” yalnızca tarayıcının yerel bildirim gösterebildiğini sınar. Uzak Push aboneliğini veya namaz vakti sunucusunu test etmez.</p>
+      </div>
+
       <div class="panel">
         <h3>Bağlantı ve veriler</h3>
         <p>İl ve ilçe adları ile yaklaşık merkez koordinatları açık veri kaynağından indirilir ve bu tarayıcıda önbelleğe alınır. Namaz vakitleri hiçbir namaz vakti API'sinden alınmaz; bu cihazda özgün astronomik hesaplama koduyla üretilir.</p>
@@ -1403,7 +1441,7 @@ html[data-theme="light"] .mobile-prayer-widget{
         <div class="status" id="supabaseStatus" role="status" aria-live="polite">Supabase henüz bağlanmadı. Üyelik isteğe bağlıdır.</div>
         <p class="muted" id="accountSessionLabel">Oturum açılmadı. İlk girişinden sonra bu tarayıcıda oturumun korunur.</p>
         <hr>
-        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.22 · Güncelleme denetimi</p>
+        <p class="muted">Namaz Vakti GEN · Sürüm 10.3.24 · Güncelleme denetimi</p>
         <p class="muted">Uygulama, Diyanet İşleri Başkanlığı'nın resmî uygulaması değildir ve kurum tarafından onaylandığı anlamına gelmez. Vakitler bu cihazda Türkiye için ayarlanmış yaklaşık astronomik yöntemle hesaplanır; resmî Diyanet verisi değildir ve birebir aynı olacağı garanti edilmez. Saat dilimi Europe/Istanbul (UTC+3) olarak kullanılır.</p>
         <div class="policy-note">
           <h3>Kaynaklar ve lisanslar</h3>
@@ -3072,7 +3110,7 @@ if(moralDailyAction&&savedMoralAction&&[...moralDailyAction.options].some(option
 if(moralActionStatus&&savedMoralAction)moralActionStatus.textContent="Kaydedilmiş hedefin: "+savedMoralAction;
 if($("saveMoralAction"))$("saveMoralAction").addEventListener("click",()=>{if(!moralDailyAction)return;safeSet("nvoMoralDailyActionV1",moralDailyAction.value);if(moralActionStatus)moralActionStatus.textContent="Bugünün hedefi kaydedildi: "+moralDailyAction.value});
 
-const APP_VERSION="10.3.23";
+const APP_VERSION="10.3.24";
 
 /* Cuma günü bildirimi ve özgün TXT hutbe arşivi */
 function updateFridayGreeting(){
@@ -3636,6 +3674,90 @@ if(prayerNotifyTestButton){
     }catch(error){setPrayerNotifyStatus(error.message||"Deneme bildirimi gönderilemedi.");updatePrayerNotifyButton()}
   });
 }
+
+/* 10.3.24 — Cihaz içi bildirim tanılama; rapor kullanıcı isteği olmadan gönderilmez. */
+const runPushDiagnosticsButton=$("runPushDiagnostics");
+const localPushNotificationTestButton=$("localPushNotificationTest");
+const copyPushDiagnosticsButton=$("copyPushDiagnostics");
+const pushDiagnosticsStatus=$("pushDiagnosticsStatus");
+const pushDiagnosticsOutput=$("pushDiagnosticsOutput");
+let lastPushDiagnosticsText="";
+function pushDiagnosticYesNo(value){return value?"Evet":"Hayır"}
+async function runPushDiagnostics(){
+ if(!pushDiagnosticsStatus||!pushDiagnosticsOutput)return;
+ pushDiagnosticsStatus.textContent="Tarayıcı ve bildirim özellikleri kontrol ediliyor…";
+ if(runPushDiagnosticsButton)runPushDiagnosticsButton.disabled=true;
+ try{
+  if(!window.NVOPush)throw new Error("Bildirim modülü yüklenemedi.");
+  const d=await window.NVOPush.getDiagnostics();
+  const locationReady=!!currentPushLocation();
+  const lines=[
+   "NAMAZ VAKTİ GEN — BİLDİRİM TANI RAPORU",
+   "Kontrol zamanı: "+d.checkedAt,
+   "Uygulama sürümü: "+APP_VERSION,
+   "Tarayıcı: "+d.browser,
+   "Platform: "+d.platform,
+   "Güvenli HTTPS bağlamı: "+pushDiagnosticYesNo(d.secureContext),
+   "Notification API: "+pushDiagnosticYesNo(d.notificationApi),
+   "Bildirim izni: "+d.notificationPermission,
+   "Service Worker desteği: "+pushDiagnosticYesNo(d.serviceWorkerApi),
+   "Service Worker kaydı: "+pushDiagnosticYesNo(d.serviceWorkerRegistered),
+   "Service Worker durumu: "+(d.serviceWorkerState||"Bulunamadı"),
+   "Service Worker kapsamı: "+(d.serviceWorkerScope||"—"),
+   "PushManager desteği: "+pushDiagnosticYesNo(d.pushManagerAvailable),
+   "Mevcut Push aboneliği: "+pushDiagnosticYesNo(d.subscriptionExists),
+   "Push sunucusu alan adı: "+(d.pushEndpointHost||"—"),
+   "Ana ekrana yüklenmiş görünüm: "+pushDiagnosticYesNo(d.installedApp),
+   "İl ve ilçe seçimi: "+pushDiagnosticYesNo(locationReady),
+   "Bu cihazdaki bildirim tercihi: "+pushDiagnosticYesNo(d.localSettingEnabled),
+   "Son kayıt hatası: "+(d.lastErrorName||"Yok"),
+   "Son hata zamanı: "+(d.lastErrorAt||"—"),
+   "Son hata açıklaması: "+(d.lastErrorMessage||"Yok"),
+   "",
+   "Gizlilik: Bu raporda koordinat, tam Push adresi, abonelik anahtarları, kurulum kimliği veya hesap bilgisi bulunmaz."
+  ];
+  lastPushDiagnosticsText=lines.join("\n");
+  pushDiagnosticsOutput.textContent=lastPushDiagnosticsText;
+  pushDiagnosticsOutput.hidden=false;
+  if(copyPushDiagnosticsButton)copyPushDiagnosticsButton.disabled=false;
+  pushDiagnosticsStatus.textContent="Kontrol tamamlandı. Rapor yalnızca bu cihazda oluşturuldu; sunucuya gönderilmedi.";
+ }catch(error){
+  pushDiagnosticsStatus.textContent="Tanılama yapılamadı: "+(error&&error.message?error.message:"Bilinmeyen hata");
+ }finally{
+  if(runPushDiagnosticsButton)runPushDiagnosticsButton.disabled=false;
+ }
+}
+if(runPushDiagnosticsButton)runPushDiagnosticsButton.addEventListener("click",runPushDiagnostics);
+if(localPushNotificationTestButton){
+ localPushNotificationTestButton.addEventListener("click",async()=>{
+  localPushNotificationTestButton.disabled=true;
+  pushDiagnosticsStatus.textContent="Yerel bildirim testi çalıştırılıyor…";
+  try{
+   if(!window.NVOPush)throw new Error("Bildirim modülü yüklenemedi.");
+   await window.NVOPush.testLocal();
+   pushDiagnosticsStatus.textContent="Yerel test bildirimi tarayıcıya gösterilmek üzere gönderildi. Bu, uzak Push kaydının başarılı olduğunu kanıtlamaz.";
+   await runPushDiagnostics();
+  }catch(error){
+   pushDiagnosticsStatus.textContent=error&&error.message?error.message:"Yerel bildirim testi başarısız.";
+   await runPushDiagnostics();
+  }finally{
+   localPushNotificationTestButton.disabled=false;
+  }
+ });
+}
+if(copyPushDiagnosticsButton){
+ copyPushDiagnosticsButton.addEventListener("click",async()=>{
+  if(!lastPushDiagnosticsText)return;
+  try{
+   if(!navigator.clipboard||typeof navigator.clipboard.writeText!=="function")throw new Error("Bu tarayıcı kopyalama özelliğini desteklemiyor.");
+   await navigator.clipboard.writeText(lastPushDiagnosticsText);
+   pushDiagnosticsStatus.textContent="Tanılama raporu panoya kopyalandı. Dilersen raporu destek için buraya yapıştırabilirsin.";
+  }catch(error){
+   pushDiagnosticsStatus.textContent=error&&error.message?error.message:"Rapor kopyalanamadı.";
+  }
+ });
+}
+
 renderMemoryCard();renderQuiz();updateQuizProgress();updateDevelopmentDashboard();
 
 /* Başlangıç */

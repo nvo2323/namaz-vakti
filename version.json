@@ -1,12 +1,13 @@
 {
-  "version": "10.3.23",
+  "version": "10.3.24",
   "maintenance": false,
   "title": "Namaz Vakti GEN",
   "notes": [
-    "Ana sayfa, Windows 11 Fluent tasarım yaklaşımıyla yenilendi; açık tema varsayılan görünümünde sadeleştirildi.",
-    "Namaz öğrenme rehberi ana sayfanın en üst bölümüne taşındı ve doğrudan erişim eklendi.",
-    "Web Push aboneliğinde tek seferlik güvenli yeniden deneme ve Chrome Push hizmeti kaynaklı hatalar için açık tanılama mesajları eklendi.",
-    "Beş vakit için namazdan 10 dakika önce bildirim zamanlama sistemi korundu."
+    "Ayarlar bölümüne cihaz içi Bildirim Tanılama paneli eklendi; izin, Service Worker ve Push aboneliği durumları görüntülenebilir.",
+    "Cihazda yerel bildirim testi eklendi; bu test uzak sunucuya veri göndermez ve Push aboneliğinin yerine geçmez.",
+    "Tanılama raporu kullanıcı isteğiyle kopyalanabilir; konum koordinatları, tam Push adresi, abonelik anahtarları ve hesap bilgileri rapora eklenmez.",
+    "Bildirim kayıt hatalarının türü ve zamanı yalnızca bu cihazda saklanır; başarılı etkinleştirmede temizlenir.",
+    "Ayarlar sayfasındaki sürüm bilgisi ve PWA önbelleği 10.3.24 ile eşitlendi."
   ],
-  "updatedAt": "2027-01-01"
+  "updatedAt": "2027-01-02"
 }
