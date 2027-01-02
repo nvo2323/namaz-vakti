@@ -1,13 +1,13 @@
 {
-  "version": "10.3.24",
+  "version": "10.3.25",
   "maintenance": false,
   "title": "Namaz Vakti GEN",
   "notes": [
-    "Ayarlar bölümüne cihaz içi Bildirim Tanılama paneli eklendi; izin, Service Worker ve Push aboneliği durumları görüntülenebilir.",
-    "Cihazda yerel bildirim testi eklendi; bu test uzak sunucuya veri göndermez ve Push aboneliğinin yerine geçmez.",
-    "Tanılama raporu kullanıcı isteğiyle kopyalanabilir; konum koordinatları, tam Push adresi, abonelik anahtarları ve hesap bilgileri rapora eklenmez.",
-    "Bildirim kayıt hatalarının türü ve zamanı yalnızca bu cihazda saklanır; başarılı etkinleştirmede temizlenir.",
-    "Ayarlar sayfasındaki sürüm bilgisi ve PWA önbelleği 10.3.24 ile eşitlendi."
+    "Kıble pusulası, telefon eğik veya farklı yönde tutulduğunda da mutlak yönü hesaplamak için alpha, beta ve gamma sensör açılarını birlikte kullanacak şekilde düzeltildi.",
+    "iOS yön izninde destekleyen tarayıcılara mutlak yön/manyetometre izni isteği gönderiliyor.",
+    "Pusula ekranında telefonun okuduğu yön derecesi gösteriliyor; sensör verisi gelmezse veya yalnızca göreli hareket verisi gelirse yanıltıcı biçimde 'Pusula etkin' yazılmıyor.",
+    "Kıble oku daha görünür hâle getirildi ve yön güncellemeleri daha akıcı yapıldı.",
+    "Uygulama sürümü ve PWA önbelleği 10.3.25 olarak eşitlendi."
   ],
   "updatedAt": "2027-01-02"
 }
